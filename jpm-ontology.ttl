@@ -541,7 +541,7 @@ jpm:var2 a jpm:VariantReading ; rdfs:label "回目句式與風格"@zh ; jpm:inCh
 jpm:var3 a jpm:VariantReading ; rdfs:label "第五十三至五十七回補配差異"@zh ; jpm:inChapter jpm:ch53 ; jpm:cihuaReading "萬曆詞話本第53–57回語言風格與前後略異，學界多認為萬曆刊刻時曾有補配，保留較多江南吳語與說唱套語。"@zh ; jpm:chongzhenReading "崇禎本對該五回文字有較多潤飾刪削，使前後文氣更趨統一。"@zh .
 jpm:var4 a jpm:VariantReading ; rdfs:label "詞曲韻文存刪"@zh ; jpm:inChapter jpm:ch79 ; jpm:cihuaReading "詞話本夾雜大量完整明代散曲套數、寶卷、說唱韻文與俚語，字數較多（約87萬字）。"@zh ; jpm:chongzhenReading "崇禎本刪削大量冗長詞曲與重複套話，精簡敘事節奏，同時補入部分人物心理與細節描寫（約78萬字）。"@zh .
 jpm:var5 a jpm:VariantReading ; rdfs:label "結尾與評語層次"@zh ; jpm:inChapter jpm:ch100 ; jpm:cihuaReading "詞話本無回評夾批，結尾樸直收束於永福寺超度與孝哥出家。"@zh ; jpm:chongzhenReading "崇禎本附精刻繡像二百幅及眉批回評，張竹坡本更在此基礎上增寫《讀法》百餘條與詳密夾批。"@zh .
-jpm:gap1 a jpm:EditionGap ; rdfs:label "萬曆丁巳刊《新刻金瓶梅詞話》（臺灣國家圖書館藏本 NCL-08629，全34卷PDF）"@zh ; jpm:gapAvailability "已下載並識讀"@zh ; rdfs:comment "《金瓶梅》現存最重要、最完整之萬曆原刊祖本。站內已下載34卷高清PDF，並由原生多模態VLM視覺識讀欣欣子序、廿公跋、東吳弄珠客序及第一回原刊正文，持續擴展校勘。"@zh .
+jpm:gap1 a jpm:EditionGap ; rdfs:label "萬曆丁巳刊《新刻金瓶梅詞話》（臺灣國家圖書館藏本 NCL-08629，全34卷PDF）"@zh ; jpm:gapAvailability "已全卷下載並識讀"@zh ; rdfs:comment "《金瓶梅》現存最重要、最完整之萬曆原刊祖本。站內已下載全部34卷高清PDF（1.60GB），並由原生多模態VLM視覺識讀欣欣子序、廿公跋、東吳弄珠客序及第一回原刊正文，持續擴展校勘。"@zh .
 jpm:gap2 a jpm:EditionGap ; rdfs:label "清康熙乙亥《皋鶴堂批評第一奇書金瓶梅》（早稻田大學藏本 WUL-he21 03765，全20冊PDF）"@zh ; jpm:gapAvailability "已下載並識讀"@zh ; rdfs:comment "清代金學集大成之作。張竹坡以精密之小說美學細剖金瓶章法。本項目已完整下載20冊PDF古籍，由多模態VLM直接對版心、行格、眉批與雙行夾批進行視覺比勘轉錄。"@zh .
 jpm:gap3 a jpm:EditionGap ; rdfs:label "日本德山毛利家棲息堂藏萬曆《金瓶梅詞話》"@zh ; jpm:gapAvailability "僅在線瀏覽"@zh ; rdfs:comment "海內外存世三部半萬曆詞話本之一，與大安本、慈眼堂本存在字句剜改異文，極具版本校勘價值。"@zh .
 jpm:gap4 a jpm:EditionGap ; rdfs:label "明崇禎刊《新刻繡像批評金瓶梅》原刻二百幅繡像版畫"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "站內已接入崇禎原刻批評本百回全文與《崇禎本眉批旁批輯錄》，後續可再補充崇禎原刻二百幅繡像插圖關聯至百回回目。"@zh .
