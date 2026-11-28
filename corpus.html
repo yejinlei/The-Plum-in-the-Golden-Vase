@@ -99,8 +99,9 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const state = { ed: 'cihua', idx: 0, units: [], onlyText: false, compareEd: '' };
+const state = { ed: 'cihua', idx: 0, units: [], onlyText: false, compareEd: '', critic: '' };
 const textCache = {};
+const criticCache = {};
 
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
 
@@ -206,6 +207,8 @@ async function renderEdition(it){
   const cur=state.units[state.idx]||{title:'',paras:[]};
   const bodyEds=JPM_CORPUS.items.filter(x=>x.category==='body' && x.id!==it.id);
   const canCompare=it.category==='body' && bodyEds.length>0;
+  const criticOpts=(JPM_CORPUS.commentaries||[]).map(c=>`<option value="${c.id}" ${state.critic===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+  const showCritic=it.category==='body' && criticOpts.length>0;
 
   let compareHtml='';
   if(canCompare && state.compareEd){
@@ -243,9 +246,11 @@ async function renderEdition(it){
       <button id="prev">← 上一</button><button id="next">下一 →</button>
       <label><input type="checkbox" id="onlyText" ${state.onlyText?'checked':''}> 隱藏夾注／批語</label>
       ${canCompare?`<label>並排對讀：</label><select id="cmp"><option value="">單欄閱讀</option>${bodyEds.map(b=>`<option value="${b.id}" ${state.compareEd===b.id?'selected':''}>對讀 ${esc(b.title)}</option>`).join('')}</select>`:''}
+      ${showCritic?`<label>批語對照：</label><select id="critic"><option value="">不顯示</option>${criticOpts}</select>`:''}
       <span class="meta">${state.idx+1} / ${n}</span>
     </div>
     ${compareHtml || `<div class="body-text ${state.onlyText?'hide-anno':''}" id="content">${cur.paras.length?cur.paras.map(fmtPara).join(''):'<div class="empty">本篇暫無正文段落。</div>'}</div>`}
+    <div class="critic" id="critic-panel"></div>
     <div class="pager">
       <button id="prev2" ${state.idx===0?'disabled':''}>← ${state.idx>0?esc(state.units[state.idx-1].title).slice(0,28):'已是首篇'}</button>
       <span>${it.units} ${it.unitLabel||'回'} · 約 ${(it.chars).toLocaleString()} 字</span>
@@ -258,8 +263,30 @@ async function renderEdition(it){
   $('prev2').onclick=()=>go(-1); $('next2').onclick=()=>go(1);
   const ot=$('onlyText'); if(ot) ot.onchange=e=>{ state.onlyText=e.target.checked; document.querySelectorAll('.body-text').forEach(el=>el.classList.toggle('hide-anno',state.onlyText)); };
   const cmp=$('cmp'); if(cmp) cmp.onchange=e=>{ state.compareEd=e.target.value; renderEdition(it); };
+  const cs=$('critic'); if(cs) cs.onchange=e=>{ state.critic=e.target.value; renderCritic(it); };
+  renderCritic(it);
   location.hash=`ed=${it.id}&c=${state.idx+1}`;
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function renderCritic(it){
+  const panel=$('critic-panel'); if(!panel) return;
+  if(!state.critic || it.category!=='body'){ panel.innerHTML=''; return; }
+  const meta=(JPM_CORPUS.commentaries||[]).find(c=>c.id===state.critic);
+  if(!meta){ panel.innerHTML=''; return; }
+  panel.innerHTML='<div class="meta">正在載入批語…</div>';
+  try{
+    if(!criticCache[meta.id]){
+      const r=await fetch('texts/'+encodeURIComponent(meta.file));
+      criticCache[meta.id]=splitMarker(await r.text());
+    }
+    const units=criticCache[meta.id];
+    const chapIdx = it.id==='kanseki' ? Math.max(0, state.idx-1) : state.idx;
+    const u=units[chapIdx];
+    if(!u){ panel.innerHTML=`<h3>${esc(meta.name)}</h3><div class="meta">本回未輯得批語。</div>`; return; }
+    panel.innerHTML=`<h3>${esc(meta.name)} · ${esc(u.title)}</h3>`+
+      (u.paras.length?u.paras.map(p=>`<div class="cmt">${esc(p)}</div>`).join(''):'<div class="meta">本回未輯得批語。</div>');
+  }catch(e){ panel.innerHTML=`<div class="meta">批語載入失敗：${esc(e.message)}</div>`; }
 }
 
 function selectEdition(id){
