@@ -382,6 +382,9 @@ def main():
         ("VariantReading", None, "異文"),
         ("Commentary", None, "評點"),
         ("EditionGap", None, "古本版本缺口"),
+        ("SilverEntry", None, "白銀帳目"),
+        ("CulinaryItem", None, "飲食酒饌"),
+        ("TuneTitle", None, "曲牌詞調"),
     ]
     for cname, parent, label in classes:
         if parent:
@@ -455,6 +458,13 @@ def main():
         ("chongzhenReading", "xsd:string", "崇禎本異文"),
         ("editionYear", "xsd:integer", "刊刻年份"),
         ("gapAvailability", "xsd:string", "古本可得性"),
+        ("taelAmount", "xsd:decimal", "銀兩數額（兩）"),
+        ("ledgerCategory", "xsd:string", "帳目分類"),
+        ("sourceExcerpt", "xsd:string", "原文摘錄"),
+        ("cihuaChars", "xsd:integer", "詞話本字數"),
+        ("chongzhenChars", "xsd:integer", "崇禎本字數"),
+        ("chongzhenCommentCount", "xsd:integer", "崇禎原刻批語數"),
+        ("heatScore", "xsd:decimal", "回目冷熱指數"),
     ]
     for pname, rng, label in data_props:
         ttl.append(f'jpm:{pname} a owl:DatatypeProperty ; rdfs:range {rng} ; rdfs:label "{label}"@zh .')
@@ -609,6 +619,38 @@ def main():
             f'jpm:gap{idx} a jpm:EditionGap ; rdfs:label {ttl_str(g["edition"])}@zh ; '
             f'jpm:gapAvailability {ttl_str(g["tier"])}@zh ; rdfs:comment {ttl_str(g["detail"])}@zh .'
         )
+
+    # 十二、深度挖掘實例（白銀帳目、飲食酒饌、曲牌詞調、百回定量指標）
+    deep_path = ROOT / "tools" / "_deep_data.json"
+    if deep_path.exists():
+        deep = json.loads(deep_path.read_text(encoding="utf-8"))
+        ttl.append("")
+        ttl.append("################################")
+        ttl.append("# 十二、深度挖掘實例（SilverEntry / CulinaryItem / TuneTitle / Chapter Metrics）")
+        ttl.append("################################")
+        for cp in deep.get("chapterProfiles", []):
+            ttl.append(
+                f'jpm:ch{cp["chapter"]} jpm:cihuaChars {cp["cihuaChars"]} ; '
+                f'jpm:chongzhenChars {cp["czChars"]} ; '
+                f'jpm:chongzhenCommentCount {cp["czComments"]} ; '
+                f'jpm:heatScore {cp["heatScore"]} .'
+            )
+        for idx, se in enumerate(deep.get("silverSamples", []), 1):
+            ttl.append(
+                f'jpm:silver{idx} a jpm:SilverEntry ; rdfs:label {ttl_str(se["raw"])}@zh ; '
+                f'jpm:taelAmount {se["taels"]} ; jpm:ledgerCategory {ttl_str(se["category"])}@zh ; '
+                f'jpm:inChapter jpm:ch{se["chapter"]} ; jpm:sourceExcerpt {ttl_str(se["excerpt"])}@zh .'
+            )
+        for idx, cu in enumerate(deep.get("culinary", []), 1):
+            ttl.append(
+                f'jpm:food{idx} a jpm:CulinaryItem ; rdfs:label {ttl_str(cu["name"])}@zh ; '
+                f'jpm:artifactType {ttl_str(cu["category"])}@zh ; jpm:mentionCount {cu["count"]} .'
+            )
+        for idx, tu in enumerate(deep.get("tunes", []), 1):
+            ttl.append(
+                f'jpm:tune{idx} a jpm:TuneTitle ; rdfs:label {ttl_str(tu["name"])}@zh ; '
+                f'jpm:artifactType {ttl_str(tu["category"])}@zh ; jpm:mentionCount {tu["count"]} .'
+            )
 
     ttl_text = "\n".join(ttl) + "\n"
     (ROOT / "jpm-ontology.ttl").write_text(ttl_text, encoding="utf-8")

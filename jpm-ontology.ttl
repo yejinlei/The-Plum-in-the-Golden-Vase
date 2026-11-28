@@ -49,6 +49,9 @@ jpm:Chapter a owl:Class ; rdfs:label "回目"@zh .
 jpm:VariantReading a owl:Class ; rdfs:label "異文"@zh .
 jpm:Commentary a owl:Class ; rdfs:label "評點"@zh .
 jpm:EditionGap a owl:Class ; rdfs:label "古本版本缺口"@zh .
+jpm:SilverEntry a owl:Class ; rdfs:label "白銀帳目"@zh .
+jpm:CulinaryItem a owl:Class ; rdfs:label "飲食酒饌"@zh .
+jpm:TuneTitle a owl:Class ; rdfs:label "曲牌詞調"@zh .
 
 ################################
 # 二、對象屬性（owl:ObjectProperty）
@@ -107,6 +110,13 @@ jpm:cihuaReading a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "�
 jpm:chongzhenReading a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "崇禎本異文"@zh .
 jpm:editionYear a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "刊刻年份"@zh .
 jpm:gapAvailability a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "古本可得性"@zh .
+jpm:taelAmount a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "銀兩數額（兩）"@zh .
+jpm:ledgerCategory a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "帳目分類"@zh .
+jpm:sourceExcerpt a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "原文摘錄"@zh .
+jpm:cihuaChars a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "詞話本字數"@zh .
+jpm:chongzhenChars a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "崇禎本字數"@zh .
+jpm:chongzhenCommentCount a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "崇禎原刻批語數"@zh .
+jpm:heatScore a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "回目冷熱指數"@zh .
 
 ################################
 # 四、實例：版本（Edition）
@@ -535,3 +545,253 @@ jpm:gap2 a jpm:EditionGap ; rdfs:label "日本德山毛利家棲息堂藏萬曆�
 jpm:gap3 a jpm:EditionGap ; rdfs:label "明崇禎刊《新刻繡像批評金瓶梅》原刻二百幅繡像版畫"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "站內已接入崇禎原刻批評本百回全文與《崇禎本眉批旁批輯錄》，後續可再補充崇禎原刻二百幅繡像插圖關聯至百回回目。"@zh .
 jpm:gap4 a jpm:EditionGap ; rdfs:label "清康熙乙亥《皋鶴堂批評第一奇書金瓶梅》（張竹坡評本初刻）"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "張竹坡評本為清代最通行之《金瓶梅》定本，其評點體系媲美金聖歎評《水滸》、毛宗崗評《三國》，為後續最優先導入的古本評點。"@zh .
 jpm:gap5 a jpm:EditionGap ; rdfs:label "明萬曆寫本／早期抄本殘存文獻"@zh ; jpm:gapAvailability "存世稀見"@zh ; rdfs:comment "站內已收錄沈德符《萬曆野獲編・卷25》及魯迅《中國小說史略・明之人情小說》，後續可繼續增補袁宏道尺牘、謝肇淛跋文等明清筆記彙編。"@zh .
+
+################################
+# 十二、深度挖掘實例（SilverEntry / CulinaryItem / TuneTitle / Chapter Metrics）
+################################
+jpm:ch1 jpm:cihuaChars 11503 ; jpm:chongzhenChars 13518 ; jpm:chongzhenCommentCount 72 ; jpm:heatScore 5.7 .
+jpm:ch2 jpm:cihuaChars 6474 ; jpm:chongzhenChars 8889 ; jpm:chongzhenCommentCount 54 ; jpm:heatScore 12.0 .
+jpm:ch3 jpm:cihuaChars 7361 ; jpm:chongzhenChars 6738 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 9.9 .
+jpm:ch4 jpm:cihuaChars 4105 ; jpm:chongzhenChars 4358 ; jpm:chongzhenCommentCount 26 ; jpm:heatScore 7.5 .
+jpm:ch5 jpm:cihuaChars 5438 ; jpm:chongzhenChars 5216 ; jpm:chongzhenCommentCount 20 ; jpm:heatScore 6.3 .
+jpm:ch6 jpm:cihuaChars 4210 ; jpm:chongzhenChars 4052 ; jpm:chongzhenCommentCount 6 ; jpm:heatScore 16.2 .
+jpm:ch7 jpm:cihuaChars 7446 ; jpm:chongzhenChars 6451 ; jpm:chongzhenCommentCount 41 ; jpm:heatScore 16.2 .
+jpm:ch8 jpm:cihuaChars 7154 ; jpm:chongzhenChars 5906 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 19.8 .
+jpm:ch9 jpm:cihuaChars 5912 ; jpm:chongzhenChars 5842 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 32.1 .
+jpm:ch10 jpm:cihuaChars 4706 ; jpm:chongzhenChars 4443 ; jpm:chongzhenCommentCount 14 ; jpm:heatScore 26.4 .
+jpm:ch11 jpm:cihuaChars 6396 ; jpm:chongzhenChars 5714 ; jpm:chongzhenCommentCount 31 ; jpm:heatScore 35.4 .
+jpm:ch12 jpm:cihuaChars 10643 ; jpm:chongzhenChars 9916 ; jpm:chongzhenCommentCount 71 ; jpm:heatScore 42.9 .
+jpm:ch13 jpm:cihuaChars 7135 ; jpm:chongzhenChars 6719 ; jpm:chongzhenCommentCount 34 ; jpm:heatScore 38.1 .
+jpm:ch14 jpm:cihuaChars 8464 ; jpm:chongzhenChars 7549 ; jpm:chongzhenCommentCount 36 ; jpm:heatScore 35.7 .
+jpm:ch15 jpm:cihuaChars 5617 ; jpm:chongzhenChars 5013 ; jpm:chongzhenCommentCount 22 ; jpm:heatScore 50.1 .
+jpm:ch16 jpm:cihuaChars 7403 ; jpm:chongzhenChars 6850 ; jpm:chongzhenCommentCount 47 ; jpm:heatScore 48.6 .
+jpm:ch17 jpm:cihuaChars 6020 ; jpm:chongzhenChars 5930 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 22.5 .
+jpm:ch18 jpm:cihuaChars 7125 ; jpm:chongzhenChars 6759 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 37.5 .
+jpm:ch19 jpm:cihuaChars 9192 ; jpm:chongzhenChars 8612 ; jpm:chongzhenCommentCount 37 ; jpm:heatScore 43.2 .
+jpm:ch20 jpm:cihuaChars 9237 ; jpm:chongzhenChars 8215 ; jpm:chongzhenCommentCount 37 ; jpm:heatScore 40.8 .
+jpm:ch21 jpm:cihuaChars 10331 ; jpm:chongzhenChars 9376 ; jpm:chongzhenCommentCount 40 ; jpm:heatScore 49.5 .
+jpm:ch22 jpm:cihuaChars 4397 ; jpm:chongzhenChars 4094 ; jpm:chongzhenCommentCount 22 ; jpm:heatScore 25.8 .
+jpm:ch23 jpm:cihuaChars 7219 ; jpm:chongzhenChars 6869 ; jpm:chongzhenCommentCount 36 ; jpm:heatScore 45.3 .
+jpm:ch24 jpm:cihuaChars 6287 ; jpm:chongzhenChars 5846 ; jpm:chongzhenCommentCount 27 ; jpm:heatScore 30.3 .
+jpm:ch25 jpm:cihuaChars 7529 ; jpm:chongzhenChars 6440 ; jpm:chongzhenCommentCount 31 ; jpm:heatScore 27.9 .
+jpm:ch26 jpm:cihuaChars 10197 ; jpm:chongzhenChars 9444 ; jpm:chongzhenCommentCount 36 ; jpm:heatScore 37.2 .
+jpm:ch27 jpm:cihuaChars 7470 ; jpm:chongzhenChars 6536 ; jpm:chongzhenCommentCount 37 ; jpm:heatScore 20.7 .
+jpm:ch28 jpm:cihuaChars 5642 ; jpm:chongzhenChars 5529 ; jpm:chongzhenCommentCount 21 ; jpm:heatScore 11.1 .
+jpm:ch29 jpm:cihuaChars 8078 ; jpm:chongzhenChars 7571 ; jpm:chongzhenCommentCount 34 ; jpm:heatScore 15.0 .
+jpm:ch30 jpm:cihuaChars 6517 ; jpm:chongzhenChars 5980 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 36.3 .
+jpm:ch31 jpm:cihuaChars 9179 ; jpm:chongzhenChars 7560 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 52.5 .
+jpm:ch32 jpm:cihuaChars 7088 ; jpm:chongzhenChars 6896 ; jpm:chongzhenCommentCount 13 ; jpm:heatScore 34.5 .
+jpm:ch33 jpm:cihuaChars 7317 ; jpm:chongzhenChars 6754 ; jpm:chongzhenCommentCount 12 ; jpm:heatScore 46.2 .
+jpm:ch34 jpm:cihuaChars 10766 ; jpm:chongzhenChars 9088 ; jpm:chongzhenCommentCount 16 ; jpm:heatScore 60.6 .
+jpm:ch35 jpm:cihuaChars 13433 ; jpm:chongzhenChars 12419 ; jpm:chongzhenCommentCount 25 ; jpm:heatScore 55.2 .
+jpm:ch36 jpm:cihuaChars 4269 ; jpm:chongzhenChars 3771 ; jpm:chongzhenCommentCount 4 ; jpm:heatScore 16.5 .
+jpm:ch37 jpm:cihuaChars 7551 ; jpm:chongzhenChars 7191 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 24.9 .
+jpm:ch38 jpm:cihuaChars 7234 ; jpm:chongzhenChars 6475 ; jpm:chongzhenCommentCount 11 ; jpm:heatScore 42.9 .
+jpm:ch39 jpm:cihuaChars 11354 ; jpm:chongzhenChars 7547 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 30.0 .
+jpm:ch40 jpm:cihuaChars 5379 ; jpm:chongzhenChars 4801 ; jpm:chongzhenCommentCount 9 ; jpm:heatScore 38.4 .
+jpm:ch41 jpm:cihuaChars 6034 ; jpm:chongzhenChars 5211 ; jpm:chongzhenCommentCount 9 ; jpm:heatScore 37.8 .
+jpm:ch42 jpm:cihuaChars 7253 ; jpm:chongzhenChars 6016 ; jpm:chongzhenCommentCount 11 ; jpm:heatScore 51.3 .
+jpm:ch43 jpm:cihuaChars 8498 ; jpm:chongzhenChars 7216 ; jpm:chongzhenCommentCount 10 ; jpm:heatScore 41.1 .
+jpm:ch44 jpm:cihuaChars 4878 ; jpm:chongzhenChars 3559 ; jpm:chongzhenCommentCount 2 ; jpm:heatScore 17.4 .
+jpm:ch45 jpm:cihuaChars 5923 ; jpm:chongzhenChars 5301 ; jpm:chongzhenCommentCount 4 ; jpm:heatScore 43.2 .
+jpm:ch46 jpm:cihuaChars 10680 ; jpm:chongzhenChars 9200 ; jpm:chongzhenCommentCount 7 ; jpm:heatScore 47.7 .
+jpm:ch47 jpm:cihuaChars 5990 ; jpm:chongzhenChars 5658 ; jpm:chongzhenCommentCount 3 ; jpm:heatScore 29.4 .
+jpm:ch48 jpm:cihuaChars 8352 ; jpm:chongzhenChars 8113 ; jpm:chongzhenCommentCount 21 ; jpm:heatScore 33.6 .
+jpm:ch49 jpm:cihuaChars 9838 ; jpm:chongzhenChars 8617 ; jpm:chongzhenCommentCount 7 ; jpm:heatScore 32.1 .
+jpm:ch50 jpm:cihuaChars 6678 ; jpm:chongzhenChars 6029 ; jpm:chongzhenCommentCount 5 ; jpm:heatScore 41.7 .
+jpm:ch51 jpm:cihuaChars 13216 ; jpm:chongzhenChars 12402 ; jpm:chongzhenCommentCount 47 ; jpm:heatScore 54.3 .
+jpm:ch52 jpm:cihuaChars 12056 ; jpm:chongzhenChars 10274 ; jpm:chongzhenCommentCount 35 ; jpm:heatScore 40.8 .
+jpm:ch53 jpm:cihuaChars 10893 ; jpm:chongzhenChars 4190 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 39.3 .
+jpm:ch54 jpm:cihuaChars 8926 ; jpm:chongzhenChars 5701 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 21.9 .
+jpm:ch55 jpm:cihuaChars 8799 ; jpm:chongzhenChars 7442 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 30.3 .
+jpm:ch56 jpm:cihuaChars 6511 ; jpm:chongzhenChars 4886 ; jpm:chongzhenCommentCount 21 ; jpm:heatScore 19.2 .
+jpm:ch57 jpm:cihuaChars 7644 ; jpm:chongzhenChars 6041 ; jpm:chongzhenCommentCount 28 ; jpm:heatScore 18.3 .
+jpm:ch58 jpm:cihuaChars 13043 ; jpm:chongzhenChars 11755 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 57.3 .
+jpm:ch59 jpm:cihuaChars 12800 ; jpm:chongzhenChars 10548 ; jpm:chongzhenCommentCount 25 ; jpm:heatScore 49.5 .
+jpm:ch60 jpm:cihuaChars 4722 ; jpm:chongzhenChars 3926 ; jpm:chongzhenCommentCount 12 ; jpm:heatScore 47.1 .
+jpm:ch61 jpm:cihuaChars 15481 ; jpm:chongzhenChars 12436 ; jpm:chongzhenCommentCount 50 ; jpm:heatScore 54.9 .
+jpm:ch62 jpm:cihuaChars 15981 ; jpm:chongzhenChars 14944 ; jpm:chongzhenCommentCount 56 ; jpm:heatScore 31.2 .
+jpm:ch63 jpm:cihuaChars 7507 ; jpm:chongzhenChars 6966 ; jpm:chongzhenCommentCount 15 ; jpm:heatScore 30.0 .
+jpm:ch64 jpm:cihuaChars 5670 ; jpm:chongzhenChars 5085 ; jpm:chongzhenCommentCount 26 ; jpm:heatScore 20.1 .
+jpm:ch65 jpm:cihuaChars 9531 ; jpm:chongzhenChars 8317 ; jpm:chongzhenCommentCount 30 ; jpm:heatScore 48.3 .
+jpm:ch66 jpm:cihuaChars 5935 ; jpm:chongzhenChars 3700 ; jpm:chongzhenCommentCount 5 ; jpm:heatScore 20.7 .
+jpm:ch67 jpm:cihuaChars 14376 ; jpm:chongzhenChars 13333 ; jpm:chongzhenCommentCount 49 ; jpm:heatScore 36.0 .
+jpm:ch68 jpm:cihuaChars 12353 ; jpm:chongzhenChars 10731 ; jpm:chongzhenCommentCount 40 ; jpm:heatScore 37.8 .
+jpm:ch69 jpm:cihuaChars 11550 ; jpm:chongzhenChars 10766 ; jpm:chongzhenCommentCount 33 ; jpm:heatScore 26.7 .
+jpm:ch70 jpm:cihuaChars 8619 ; jpm:chongzhenChars 6802 ; jpm:chongzhenCommentCount 8 ; jpm:heatScore 16.8 .
+jpm:ch71 jpm:cihuaChars 10099 ; jpm:chongzhenChars 6919 ; jpm:chongzhenCommentCount 25 ; jpm:heatScore 18.9 .
+jpm:ch72 jpm:cihuaChars 14933 ; jpm:chongzhenChars 12416 ; jpm:chongzhenCommentCount 44 ; jpm:heatScore 43.2 .
+jpm:ch73 jpm:cihuaChars 12207 ; jpm:chongzhenChars 8047 ; jpm:chongzhenCommentCount 46 ; jpm:heatScore 27.3 .
+jpm:ch74 jpm:cihuaChars 10757 ; jpm:chongzhenChars 6382 ; jpm:chongzhenCommentCount 27 ; jpm:heatScore 28.5 .
+jpm:ch75 jpm:cihuaChars 19127 ; jpm:chongzhenChars 16649 ; jpm:chongzhenCommentCount 83 ; jpm:heatScore 74.1 .
+jpm:ch76 jpm:cihuaChars 15902 ; jpm:chongzhenChars 14632 ; jpm:chongzhenCommentCount 59 ; jpm:heatScore 69.3 .
+jpm:ch77 jpm:cihuaChars 12056 ; jpm:chongzhenChars 10105 ; jpm:chongzhenCommentCount 13 ; jpm:heatScore 64.5 .
+jpm:ch78 jpm:cihuaChars 18167 ; jpm:chongzhenChars 15361 ; jpm:chongzhenCommentCount 38 ; jpm:heatScore 102.9 .
+jpm:ch79 jpm:cihuaChars 15787 ; jpm:chongzhenChars 14664 ; jpm:chongzhenCommentCount 54 ; jpm:heatScore 74.4 .
+jpm:ch80 jpm:cihuaChars 6447 ; jpm:chongzhenChars 5715 ; jpm:chongzhenCommentCount 12 ; jpm:heatScore 33.3 .
+jpm:ch81 jpm:cihuaChars 5613 ; jpm:chongzhenChars 5413 ; jpm:chongzhenCommentCount 20 ; jpm:heatScore 36.3 .
+jpm:ch82 jpm:cihuaChars 5747 ; jpm:chongzhenChars 5200 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 15.3 .
+jpm:ch83 jpm:cihuaChars 6032 ; jpm:chongzhenChars 4856 ; jpm:chongzhenCommentCount 20 ; jpm:heatScore 15.6 .
+jpm:ch84 jpm:cihuaChars 5622 ; jpm:chongzhenChars 3782 ; jpm:chongzhenCommentCount 16 ; jpm:heatScore 11.4 .
+jpm:ch85 jpm:cihuaChars 6266 ; jpm:chongzhenChars 5533 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 27.3 .
+jpm:ch86 jpm:cihuaChars 8456 ; jpm:chongzhenChars 7999 ; jpm:chongzhenCommentCount 38 ; jpm:heatScore 45.3 .
+jpm:ch87 jpm:cihuaChars 6148 ; jpm:chongzhenChars 5958 ; jpm:chongzhenCommentCount 16 ; jpm:heatScore 38.4 .
+jpm:ch88 jpm:cihuaChars 6976 ; jpm:chongzhenChars 6791 ; jpm:chongzhenCommentCount 19 ; jpm:heatScore 34.8 .
+jpm:ch89 jpm:cihuaChars 7192 ; jpm:chongzhenChars 6164 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 24.0 .
+jpm:ch90 jpm:cihuaChars 6765 ; jpm:chongzhenChars 6203 ; jpm:chongzhenCommentCount 15 ; jpm:heatScore 23.1 .
+jpm:ch91 jpm:cihuaChars 8019 ; jpm:chongzhenChars 7245 ; jpm:chongzhenCommentCount 25 ; jpm:heatScore 20.7 .
+jpm:ch92 jpm:cihuaChars 9008 ; jpm:chongzhenChars 8642 ; jpm:chongzhenCommentCount 35 ; jpm:heatScore 25.8 .
+jpm:ch93 jpm:cihuaChars 7833 ; jpm:chongzhenChars 6120 ; jpm:chongzhenCommentCount 19 ; jpm:heatScore 18.9 .
+jpm:ch94 jpm:cihuaChars 7512 ; jpm:chongzhenChars 7180 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 28.5 .
+jpm:ch95 jpm:cihuaChars 8426 ; jpm:chongzhenChars 7714 ; jpm:chongzhenCommentCount 20 ; jpm:heatScore 44.7 .
+jpm:ch96 jpm:cihuaChars 6994 ; jpm:chongzhenChars 6566 ; jpm:chongzhenCommentCount 24 ; jpm:heatScore 21.3 .
+jpm:ch97 jpm:cihuaChars 6769 ; jpm:chongzhenChars 6548 ; jpm:chongzhenCommentCount 18 ; jpm:heatScore 21.0 .
+jpm:ch98 jpm:cihuaChars 7245 ; jpm:chongzhenChars 6800 ; jpm:chongzhenCommentCount 27 ; jpm:heatScore 33.9 .
+jpm:ch99 jpm:cihuaChars 6828 ; jpm:chongzhenChars 6133 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 18.0 .
+jpm:ch100 jpm:cihuaChars 9516 ; jpm:chongzhenChars 8840 ; jpm:chongzhenCommentCount 23 ; jpm:heatScore 26.4 .
+jpm:silver1 a jpm:SilverEntry ; rdfs:label "十萬兩銀子"@zh ; jpm:taelAmount 100000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch7 ; jpm:sourceExcerpt "兒，活著的也是侄兒，十個指頭咬著都痛。如今休說他男子漢手裏沒錢，他就是有十萬兩銀子，你只好看他一眼罷了。他身邊又無出，少女嫩婦的，你攔著不教他嫁人，留著他"@zh .
+jpm:silver2 a jpm:SilverEntry ; rdfs:label "千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch7 ; jpm:sourceExcerpt "之懦。我侄兒在時，做人掙了一分錢。不幸死了，如今都落在他手裏，說少也有上千兩銀子東西。官人做小做大，我不管你，只要與我侄兒念上個好經。老身便是他親姑娘，"@zh .
+jpm:silver3 a jpm:SilverEntry ; rdfs:label "七八百兩銀子"@zh ; jpm:taelAmount 800.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch7 ; jpm:sourceExcerpt "家看見門首那兩座布架子，當初楊大叔在時，街道上不知使了多少錢。這房子也値七八百兩銀子。到底五層，通後街。到明日，丟與小叔罷了。」 正說著，只見使了個丫頭來叫"@zh .
+jpm:silver4 a jpm:SilverEntry ; rdfs:label "三四百兩銀子"@zh ; jpm:taelAmount 400.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch7 ; jpm:sourceExcerpt "都使在這房子上。房兒我沒帶去，都留與小叔。家活等件，分毫不動。就是外邊有三四百兩銀子欠帳，文書合同已都交與你老人家，陸續討來家中盤纏。再有甚麼銀兩來？」張四"@zh .
+jpm:silver5 a jpm:SilverEntry ; rdfs:label "三千兩銀子"@zh ; jpm:taelAmount 3000.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch14 ; jpm:sourceExcerpt "細好來！囷頭兒上不算計，囷底兒下卻算計！千也說使多了，萬也說使多了。你那三千兩銀子，能到的那裏？蔡太師楊提督好小食腸兒？不是恁大情囑的話，平白拏了你一場，"@zh .
+jpm:silver6 a jpm:SilverEntry ; rdfs:label "二百五十兩銀子"@zh ; jpm:taelAmount 250.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch14 ; jpm:sourceExcerpt "性女嬌流。 子虛氣塞柔腸斷，他日冥司必報仇！ 話休饒舌。後來子虛只擯湊了二百五十兩銀子，買了獅子街一所房屋居住。得了這口重氣，剛搬到那裏，不幸害了一場傷寒。從"@zh .
+jpm:silver7 a jpm:SilverEntry ; rdfs:label "百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch14 ; jpm:sourceExcerpt "了兩個妓者，請西門慶來知謝，就找著問他銀兩下落。依著他西門慶這邊還找過幾百兩銀子與他湊買房子。李瓶兒不肯，暗地使過馮媽媽子過來，對西門慶說：「休要來吃酒"@zh .
+jpm:silver8 a jpm:SilverEntry ; rdfs:label "五百兩銀子"@zh ; jpm:taelAmount 500.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch16 ; jpm:sourceExcerpt "兩盤纏，其餘都付與西門慶收了，湊著蓋房。便教陰陽擇用二月初八日興工動土。五百兩銀子委付大家人來昭並主管賁四，卸磚瓦木石，管工計帳。這賁四名喚賁地傳，年少，"@zh .
+jpm:silver9 a jpm:SilverEntry ; rdfs:label "三百八十兩銀子"@zh ; jpm:taelAmount 380.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch16 ; jpm:sourceExcerpt "日西門慶會了經紀，把李瓶兒床後茶葉箱內堆放的香蠟等物，都秤了斤兩，共賣了三百八十兩銀子。李瓶兒只留下一百八十兩盤纏，其餘都付與西門慶收了，湊著蓋房。便教陰陽擇"@zh .
+jpm:silver10 a jpm:SilverEntry ; rdfs:label "百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch16 ; jpm:sourceExcerpt "空，晚夕害怕，一心要教我娶他。問幾時收拾這房子。他還有些香蠟細貨，也値幾百兩銀子；教我會經紀，替他打發；銀子教我收了，湊著蓋房子，上緊修蓋。他要和你一處"@zh .
+jpm:silver11 a jpm:SilverEntry ; rdfs:label "五百兩銀子"@zh ; jpm:taelAmount 500.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch17 ; jpm:sourceExcerpt "前東廂房三間，與他兩口兒居住。把箱籠細軟都收拾月娘上房來。陳經濟取出他那五百兩銀子，交與西門慶打點使用。西門慶叫了吳主管來，與了他五兩銀子，教他連夜往縣中"@zh .
+jpm:silver12 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "買僕月錢／日用"@zh ; jpm:inChapter jpm:ch17 ; jpm:sourceExcerpt "擇六月十八日大好日期，把蔣竹山倒踏門招進來，成其夫婦。過了三日，婦人湊了三百兩銀子與竹山，打開門面兩間，開店煥然一新。初時往人家看病只是走，後來買了一匹驢"@zh .
+jpm:silver13 a jpm:SilverEntry ; rdfs:label "二千兩銀子"@zh ; jpm:taelAmount 2000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch20 ; jpm:sourceExcerpt "香學胡琴。每日三茶六飯，管待李銘，一月與他五兩銀子。又打開門面二間，兌出二千兩銀子來，委傅夥計賁地傳開解當鋪。女婿陳經濟只掌管鑰匙，出入尋討，不拘藥材當物"@zh .
+jpm:silver14 a jpm:SilverEntry ; rdfs:label "千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch20 ; jpm:sourceExcerpt "。近日見西門慶不來，又接了杭州販紬絹的丁相公兒子丁二官人，號丁雙橋；販了千兩銀子紬絹，在客店裏安下，瞞著他父親來院中敲嫖。頭上拏十兩銀子、兩套杭州重絹衣"@zh .
+jpm:silver15 a jpm:SilverEntry ; rdfs:label "五百兩銀子"@zh ; jpm:taelAmount 500.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch22 ; jpm:sourceExcerpt "的長長的，在上邊遞茶遞水，被西門慶睃在眼裏。一日設了條計策，教來旺兒押了五百兩銀子，往杭州替蔡太師製造慶賀生辰錦綉蟒衣，並家中穿的四季衣服，往囬也有半年期"@zh .
+jpm:silver16 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch25 ; jpm:sourceExcerpt "不好又使他的，叫來保去罷。既你這說，我明日打發他去便了。囬來時，我教他領一千兩銀子，同主管往杭州販買紬絹絲線做買賣，你意下何如？」老婆心中大喜，說道：「爹"@zh .
+jpm:silver17 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch25 ; jpm:sourceExcerpt "銀子，拐的往那頭裏停停脫脫去了，看哥哥兩眼兒哩！你的白丟了罷了，難為人家一千兩銀子，不怕你不賠他。我說在你，心裏隨你。老婆無過只是為你。這奴才發言，不是一"@zh .
+jpm:silver18 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "買僕月錢／日用"@zh ; jpm:inChapter jpm:ch26 ; jpm:sourceExcerpt "把背厚刃薄扎尖刀，鋒霜般快。看見越怒，喝令左右：「與我押到他房中，取我那三百兩銀子來。」眾小廝隨即押到房中，惠蓮見了，放聲大哭，說道：「他去後邊捉賊，如何"@zh .
+jpm:silver19 a jpm:SilverEntry ; rdfs:label "六十兩銀子"@zh ; jpm:taelAmount 60.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch29 ; jpm:sourceExcerpt "張新買的螺鈿床上。原是因李瓶兒房中安著一張螺鈿廠廳床，婦人旋教西門慶使了六十兩銀子，也替他也買了這一張螺鈿有欄杆的床。兩邊隔扇，都是螺鈿攢造，樓臺殿閣，花"@zh .
+jpm:silver20 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch30 ; jpm:sourceExcerpt "麼話？」西門慶道：「張安前日來說，咱家墳隔壁趙寡婦家莊子兒連地要賣，價錢三百兩銀子，我只還他二百五十兩銀子，教張安和他講去。若成了，我教賁四和陳姐夫去兌銀"@zh .
+jpm:silver21 a jpm:SilverEntry ; rdfs:label "二百五十兩銀子"@zh ; jpm:taelAmount 250.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch30 ; jpm:sourceExcerpt "張安前日來說，咱家墳隔壁趙寡婦家莊子兒連地要賣，價錢三百兩銀子，我只還他二百五十兩銀子，教張安和他講去。若成了，我教賁四和陳姐夫去兌銀子。裏面一眼井，四個井圈"@zh .
+jpm:silver22 a jpm:SilverEntry ; rdfs:label "七百兩銀子"@zh ; jpm:taelAmount 700.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch31 ; jpm:sourceExcerpt "。果然西門慶到午後時分來家。家中安排一食盒酒菜，邀了應伯爵和陳經濟，擡了七百兩銀子，往對門喬大戶家成房子去了。 堂客正飲酒中間，只見玉簫拏下一銀執壺酒，並"@zh .
+jpm:silver23 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch31 ; jpm:sourceExcerpt "那符兒來與你大官人瞧。」這吳典恩連忙向懷中取出，遞與西門慶觀看。見上面借一百兩銀子，中人就是應伯爵，每月行利五分。西門慶取筆把利錢抹了，說道：「既是應二哥"@zh .
+jpm:silver24 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch31 ; jpm:sourceExcerpt "遞與伯爵，磕下頭去。伯爵道：「若不是我那等取巧說著，他會勝不肯借與你。這一百兩銀子與你，隨你上下還使不了這些，還落一半，家中盤纏。」那吳典恩酬謝了伯爵，治"@zh .
+jpm:silver25 a jpm:SilverEntry ; rdfs:label "七八十兩銀子"@zh ; jpm:taelAmount 80.0 ; jpm:ledgerCategory "宴飲勾欄／賞賜"@zh ; jpm:inChapter jpm:ch31 ; jpm:sourceExcerpt "家，一文錢也沒有。到明日上任，參官贄見之禮，連擺酒並治衣類鞍馬，少說也得七八十兩銀子，那裏區處？如今我寫了一紙文書在此，也沒敢下數兒。望老兄好歹扶持小人，在"@zh .
+jpm:silver26 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch35 ; jpm:sourceExcerpt "打官司使了好多銀子；又在院裏包著羅存兒。如今手裏弄的沒錢了。你若要，與他三百兩銀子，他也罷了。冷手撾不著熱饅頭，在那壇兒裏念佛麼！」西門慶吩咐賁四：「你明"@zh .
+jpm:silver27 a jpm:SilverEntry ; rdfs:label "一二百兩銀子"@zh ; jpm:taelAmount 200.0 ; jpm:ledgerCategory "房產營建／置地"@zh ; jpm:inChapter jpm:ch35 ; jpm:sourceExcerpt "到跟前拏銀子和他講，三百五十兩上也該拆他的。休說木植木料，光磚瓦連土也値一二百兩銀子。」應伯爵道：「我道是誰來，是向五的那莊子！向五被人告爭地土，告在屯田兵"@zh .
+jpm:silver28 a jpm:SilverEntry ; rdfs:label "一萬兩銀子"@zh ; jpm:taelAmount 10000.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch38 ; jpm:sourceExcerpt "去了。 原來應伯爵來說：「攬頭李智黃四，派了年例三萬香蠟等料錢糧下來，該一萬兩銀子，也有許多利息。上完了批，就在東平府現關銀子。來和你計較，做不做？」西門"@zh .
+jpm:silver29 a jpm:SilverEntry ; rdfs:label "二千兩銀子"@zh ; jpm:taelAmount 2000.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch38 ; jpm:sourceExcerpt "搭了事件還要動他。我做他怎的？」伯爵道：「哥若不做，教他另搭別人。在你借二千兩銀子與他，每月五分行利。教他關了銀子還你，你心下如何？計較定了，我對他說，教"@zh .
+jpm:silver30 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch42 ; jpm:sourceExcerpt "戴方巾的是王昭宣府裏王三官兒。今日和祝麻子到我家，央我問許不與先生那裏借三百兩銀子，央我和老孫祝麻子作保，——要幹前程，入武學肄業。我那裏管他這閒帳！剛纔"@zh .
+jpm:silver31 a jpm:SilverEntry ; rdfs:label "三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch42 ; jpm:sourceExcerpt "說：「我因尋了你一囬，尋不著，就同王三官到老孫家會了，往許不與先生那裏借三百兩銀子去。乞孫寡嘴老油嘴把借契寫差了。」希大道：「你們休寫上我，我不管。左右是"@zh .
+jpm:silver32 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch45 ; jpm:sourceExcerpt "不多兒了。」西門慶聽罷，道：「你也說的是。我明日再找三百五十兩與他罷，改一千兩銀子文書就是了。省的金子放在家也只是閒著。」 兩個正打雙陸，忽見玳安兒走來說"@zh .
+jpm:silver33 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch45 ; jpm:sourceExcerpt "謝希大近前觀看了半日，口裡只顧誇獎不已，說道：「哥，你這屏風，買的巧也得一百兩銀子，與他少了他不肯。」伯爵道：「你看，連這外邊兩架銅鑼銅鼓帶鐺鐺兒，通共與"@zh .
+jpm:silver34 a jpm:SilverEntry ; rdfs:label "二千兩銀"@zh ; jpm:taelAmount 2000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch47 ; jpm:sourceExcerpt "他。這一拏過去，穩定是個凌遲罪名。那兩個，都是眞犯斬罪。兩個船家現供他有二千兩銀貨在身上。拏這些銀子來做甚麼？還不快送與他去。」這王六兒一面到廚下使了丫"@zh .
+jpm:silver35 a jpm:SilverEntry ; rdfs:label "一千七百兩銀子"@zh ; jpm:taelAmount 1700.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch47 ; jpm:sourceExcerpt "青就托經紀樂三，連夜替他會了人，攛掇貨物出去。那消三日，都發盡了，共賣了一千七百兩銀子。把原與王六兒的不動，另加五十兩銀子，又另送他四套上色衣服。 且說十九日"@zh .
+jpm:silver36 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch47 ; jpm:sourceExcerpt "況我貨物未賣，那討銀子來？」因使過樂三嫂來和王六兒說：「老爹就要貨物，發一千兩銀子貨與老爹。如不要，伏望老爹再寬限兩三日，等我倒下價錢，將貨物賣了，親往老"@zh .
+jpm:silver37 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch47 ; jpm:sourceExcerpt "六兒的不動，另加五十兩銀子，又另送他四套上色衣服。 且說十九日，苗青打點一千兩銀子，裝在四個酒罈內，又宰一口豬，約掌燈巳後時分，擡送到西門慶門首。手下人都"@zh .
+jpm:silver38 a jpm:SilverEntry ; rdfs:label "二百兩銀子"@zh ; jpm:taelAmount 200.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch48 ; jpm:sourceExcerpt "我打點禮物，早差人上東京，央及老爺那裡去。」於是夏提刑急急作辭，到家拏了二百兩銀子，兩把銀壺。西門慶這裡是金鑲玉寶石鬧妝一條，三百兩銀子。夏家差了家人夏壽"@zh .
+jpm:silver39 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch48 ; jpm:sourceExcerpt "然號令風霆肅，夢裡輸贏總未眞。 話分兩頭，卻表王六兒自從得了苗青幹事的那一百兩銀子、四套衣服，與他漢子韓道國就白日不閒，一夜沒的睡，計較著要打頭面，治簪環"@zh .
+jpm:silver40 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "宴飲勾欄／賞賜"@zh ; jpm:inChapter jpm:ch51 ; jpm:sourceExcerpt "宣府裡第三的，原來是東京六黃太尉侄女兒女婿，從正月往東京拜年，老公公賞了一千兩銀子與他兩口兒過節。你還不知，六黃太尉這侄女兒生的怎麼標緻，上畫兒委的只畫半"@zh .
+jpm:silver41 a jpm:SilverEntry ; rdfs:label "一萬兩銀子"@zh ; jpm:taelAmount 10000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch58 ; jpm:sourceExcerpt "，磕頭見了，問他：「貨船在那裡？」這胡秀遞上書帳，悉把「韓大叔在杭州置了一萬兩銀子緞絹貨物，現今直抵臨清鈔關，缺少稅鈔銀兩。討了銀兩方纔納稅起腳，裝載進城"@zh .
+jpm:silver42 a jpm:SilverEntry ; rdfs:label "一千四百五六十兩銀子"@zh ; jpm:taelAmount 1460.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch60 ; jpm:sourceExcerpt "。一宿晚景不題。 卻說次日，應伯爵領了李智黃四來交銀子，說：「此遭只關了一千四百五六十兩銀子，不夠還人，只挪了這三百五十兩銀子與老爹。等下遭銀子關出來再找完，不敢遲"@zh .
+jpm:silver43 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch60 ; jpm:sourceExcerpt "來保南京貨船又到了，使了後生王顯上來取單稅銀兩。西門慶這裡寫書，差榮海拏一百兩銀子，又具羊酒金緞禮物謝錢主事，就說：「此船貨過稅，還望青目一二。」家中收拾"@zh .
+jpm:silver44 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch62 ; jpm:sourceExcerpt "衾纏帶，各房裡女人衫裙。外邊小廝伴當，每人都是白唐巾，一件白直裰。又兌了一百兩銀子，教賁四往門外店裡推了三十桶魁光麻布，二百疋黃絲孝絹。一面又教搭彩匠在大"@zh .
+jpm:silver45 a jpm:SilverEntry ; rdfs:label "一千二百兩銀子"@zh ; jpm:taelAmount 1200.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch72 ; jpm:sourceExcerpt "三央及我，凡事看顧教導他。我不送到衙門裡安頓他個住處，他知道什麼？他如今一千二百兩銀子，也是我作成他，要了夏龍溪那房子。如今且教他在衙門裡住著，待夏大人搬取了"@zh .
+jpm:silver46 a jpm:SilverEntry ; rdfs:label "二三百兩銀子"@zh ; jpm:taelAmount 300.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch76 ; jpm:sourceExcerpt "在年終就題本，有旨意下來。」月娘便道：「沒的說，他一個窮衛家官兒，那裡有二三百兩銀子使？」西門慶道：「誰問他要一白文錢兒？我就對宋御史說，是我妻兄。他親口既"@zh .
+jpm:silver47 a jpm:SilverEntry ; rdfs:label "萬兩銀子"@zh ; jpm:taelAmount 10000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch78 ; jpm:sourceExcerpt "甚麼買賣，你說來。」李三道：「今有朝廷東京行下文書，天下十三省，每省要幾萬兩銀子的古器。咱這東平府，坐派著二萬兩，批文在巡按處，還未下來。如今大街上張二"@zh .
+jpm:silver48 a jpm:SilverEntry ; rdfs:label "一萬兩銀子"@zh ; jpm:taelAmount 10000.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch78 ; jpm:sourceExcerpt "在巡按處，還未下來。如今大街上張二官府，破二百兩銀子幹這宗批要做，都看有一萬兩銀子尋。小人會了二叔，敬來對老爹說。老爹若做，張二官府拏出五千兩來，老爹拏出"@zh .
+jpm:silver49 a jpm:SilverEntry ; rdfs:label "百十兩銀子"@zh ; jpm:taelAmount 110.0 ; jpm:ledgerCategory "買僕月錢／日用"@zh ; jpm:inChapter jpm:ch78 ; jpm:sourceExcerpt "等秤上也夠咱們上下攪給。」吳大舅道：「不瞞姐夫說，若會管此屯，現一年也有百十兩銀子尋。到年終，人戶們還有些鷄鵝豚米面見相送。那個是各人取覓，不在數內的。只"@zh .
+jpm:silver50 a jpm:SilverEntry ; rdfs:label "六百五十兩銀子"@zh ; jpm:taelAmount 650.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch79 ; jpm:sourceExcerpt "夫沒了幾日，就這等壞心！」因把這件事對應伯爵說：「李智黃四借契上本利還欠六百五十兩銀子。趁著剛纔何大人吩咐，把這件寫紙狀子呈到衙門裡，教他替俺追追這銀子出來，"@zh .
+jpm:silver51 a jpm:SilverEntry ; rdfs:label "二百兩銀子"@zh ; jpm:taelAmount 200.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch79 ; jpm:sourceExcerpt "銀子，如何不應承？於是收了銀子。到次日，李智黃四備了一張插桌，豬首三牲，二百兩銀子，來與西門慶祭奠。吳大舅對月娘說了，拏出舊文書，從新另立了四百兩一紙欠帖"@zh .
+jpm:silver52 a jpm:SilverEntry ; rdfs:label "五千兩銀子"@zh ; jpm:taelAmount 5000.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch80 ; jpm:sourceExcerpt "舊領著王三官兒還來李家行走，與桂姐打熱，不在話下。伯爵李三黃四借了徐內相五千兩銀子，張二官出了五千兩，做了東平府古器這批錢糧，逐日寶鞍大馬，在院中搖擺。張"@zh .
+jpm:silver53 a jpm:SilverEntry ; rdfs:label "四千兩銀子"@zh ; jpm:taelAmount 4000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "， 堪歎西門成甚業，贏得奸徒富半生。 話說韓道國與來保兩個，自從西門慶將四千兩銀子，打發他在江南等處置買貨物，一路餐風宿水，夜住曉行，到於揚州去處，找尋苗"@zh .
+jpm:silver54 a jpm:SilverEntry ; rdfs:label "二千兩銀子"@zh ; jpm:taelAmount 2000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "月娘通不知道。這來保交卸了貨物，就一口把事情都推在韓道國身上，說他先賣了二千兩銀子來家。那月娘再三使他上東京，問韓道國銀子下落，被他一頓話說：「咱早休去！"@zh .
+jpm:silver55 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "。韓道國說：「雙橋，你和胡秀在舡上等著納稅。我打旱路，同小郎王漢，打著這一千兩銀子，裝成馱垜，先行一步，家去報老爹知道。」來保道：「你到家，好歹討老爹一封"@zh .
+jpm:silver56 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "」韓道國一面把馱垜打開，裡面是他江南置的衣裳細軟貨物；兩條搭褳內，倒出那一千兩銀子，一封一封倒在炕上，打開都是白光光雪花銀兩。對老婆說：「此是我路上賣了這"@zh .
+jpm:silver57 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "，一封一封倒在炕上，打開都是白光光雪花銀兩。對老婆說：「此是我路上賣了這一千兩銀子，先來了。又是兩包梯己銀子，一百兩。今日晚了，明日早送與他家去罷。」因問"@zh .
+jpm:silver58 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "商貿貨殖／鹽引"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "往河下尋舡去了。三日到臨清馬頭舡上，尋著來保舡隻。來保問：「韓夥計先打了一千兩銀子家去了？」經濟道：「誰見他來？張安看見他進城。次日墳上來家，大娘使我問他"@zh .
+jpm:silver59 a jpm:SilverEntry ; rdfs:label "一千兩銀子"@zh ; jpm:taelAmount 1000.0 ; jpm:ledgerCategory "其他日用往來"@zh ; jpm:inChapter jpm:ch81 ; jpm:sourceExcerpt "隻。」這來保口中不言，心內暗道：「這天殺，原來連我也瞞了！嗔道路上賣了這一千兩銀子，乾淨要起毛心。正是人面咫尺，心隔千里。」 當下這來保見西門慶已死，也安"@zh .
+jpm:silver60 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "買僕月錢／日用"@zh ; jpm:inChapter jpm:ch86 ; jpm:sourceExcerpt "話：你既要見這雌兒一面，與我五兩銀子；見兩面，與我十兩。你若娶他，便與我一百兩銀子，我的十兩媒人錢在外。我不管閒帳。你如今兩串錢兒，打水不渾的做甚麼？」經"@zh .
+jpm:silver61 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "衣飾珠寶／器用"@zh ; jpm:inChapter jpm:ch87 ; jpm:sourceExcerpt "內，只見點著燈，房內一人也沒有。一面打開王婆箱籠，就把他衣服撒了一地，那一百兩銀子，止交與吳月娘二十兩，還剩下八十五兩，並些釵環首飾，武松一股皆休，都包裹"@zh .
+jpm:silver62 a jpm:SilverEntry ; rdfs:label "一百兩銀子"@zh ; jpm:taelAmount 100.0 ; jpm:ledgerCategory "宴飲勾欄／賞賜"@zh ; jpm:inChapter jpm:ch88 ; jpm:sourceExcerpt "人跟尋，訪拏正犯武松，有人首告者，官給賞銀五十兩。 守備府中張勝李安打著一百兩銀子到王婆家，看見王婆婦人俱已被武松殺死，縣中差人檢屍，捉拏兇犯。二人囬報到"@zh .
+jpm:silver63 a jpm:SilverEntry ; rdfs:label "三百五十兩銀子"@zh ; jpm:taelAmount 350.0 ; jpm:ledgerCategory "官場賄賂／捐官"@zh ; jpm:inChapter jpm:ch98 ; jpm:sourceExcerpt "拏了，到於衙門中。兩位官府，據著陳經濟狀子審問，一頓夾打，監禁數日，追出三百五十兩銀子，一百桶生眼布，其餘酒店中家活，共算了五十兩。陳經濟狀上告著九百兩，還差"@zh .
+jpm:silver64 a jpm:SilverEntry ; rdfs:label "百十兩銀子"@zh ; jpm:taelAmount 110.0 ; jpm:ledgerCategory "放債典當／借貸"@zh ; jpm:inChapter jpm:ch98 ; jpm:sourceExcerpt "三哥掌櫃發賣。哥哥，你三五日下去走一遭，查算帳目，管情見一月你穩拍拍的有百十兩銀子利息，強如做別的生意！」看官聽說：當時不因這陸秉義說出這樁事，有分教數個"@zh .
+jpm:food1 a jpm:CulinaryItem ; rdfs:label "元宵"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 54 .
+jpm:food2 a jpm:CulinaryItem ; rdfs:label "金華酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 31 .
+jpm:food3 a jpm:CulinaryItem ; rdfs:label "炊餅"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 27 .
+jpm:food4 a jpm:CulinaryItem ; rdfs:label "燒鴨"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 24 .
+jpm:food5 a jpm:CulinaryItem ; rdfs:label "螃蟹"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 23 .
+jpm:food6 a jpm:CulinaryItem ; rdfs:label "燒酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 16 .
+jpm:food7 a jpm:CulinaryItem ; rdfs:label "豬頭"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 16 .
+jpm:food8 a jpm:CulinaryItem ; rdfs:label "石榴"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 13 .
+jpm:food9 a jpm:CulinaryItem ; rdfs:label "南酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 12 .
+jpm:food10 a jpm:CulinaryItem ; rdfs:label "羊肉"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 12 .
+jpm:food11 a jpm:CulinaryItem ; rdfs:label "燒鵝"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 11 .
+jpm:food12 a jpm:CulinaryItem ; rdfs:label "蹄子"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 11 .
+jpm:food13 a jpm:CulinaryItem ; rdfs:label "鰣魚"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 10 .
+jpm:food14 a jpm:CulinaryItem ; rdfs:label "臘肉"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 10 .
+jpm:food15 a jpm:CulinaryItem ; rdfs:label "葡萄酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 8 .
+jpm:food16 a jpm:CulinaryItem ; rdfs:label "包子"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 8 .
+jpm:food17 a jpm:CulinaryItem ; rdfs:label "核桃"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 7 .
+jpm:food18 a jpm:CulinaryItem ; rdfs:label "麻姑酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 6 .
+jpm:food19 a jpm:CulinaryItem ; rdfs:label "燒豬"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 6 .
+jpm:food20 a jpm:CulinaryItem ; rdfs:label "壽桃"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 6 .
+jpm:food21 a jpm:CulinaryItem ; rdfs:label "饅頭"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 6 .
+jpm:food22 a jpm:CulinaryItem ; rdfs:label "銀魚"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 5 .
+jpm:food23 a jpm:CulinaryItem ; rdfs:label "餛飩"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 5 .
+jpm:food24 a jpm:CulinaryItem ; rdfs:label "荔枝"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 5 .
+jpm:food25 a jpm:CulinaryItem ; rdfs:label "荷花酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 4 .
+jpm:food26 a jpm:CulinaryItem ; rdfs:label "菊花酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 4 .
+jpm:food27 a jpm:CulinaryItem ; rdfs:label "老酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 2 .
+jpm:food28 a jpm:CulinaryItem ; rdfs:label "村酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 2 .
+jpm:food29 a jpm:CulinaryItem ; rdfs:label "牛肉"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 2 .
+jpm:food30 a jpm:CulinaryItem ; rdfs:label "蛤蜊"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 2 .
+jpm:food31 a jpm:CulinaryItem ; rdfs:label "玫瑰餅"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 2 .
+jpm:food32 a jpm:CulinaryItem ; rdfs:label "松子"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 2 .
+jpm:food33 a jpm:CulinaryItem ; rdfs:label "龍眼"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 2 .
+jpm:food34 a jpm:CulinaryItem ; rdfs:label "竹葉青"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 1 .
+jpm:food35 a jpm:CulinaryItem ; rdfs:label "茉莉酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 1 .
+jpm:food36 a jpm:CulinaryItem ; rdfs:label "雄黃酒"@zh ; jpm:artifactType "名酒"@zh ; jpm:mentionCount 1 .
+jpm:food37 a jpm:CulinaryItem ; rdfs:label "木樨茶"@zh ; jpm:artifactType "茶飲"@zh ; jpm:mentionCount 1 .
+jpm:food38 a jpm:CulinaryItem ; rdfs:label "六安茶"@zh ; jpm:artifactType "茶飲"@zh ; jpm:mentionCount 1 .
+jpm:food39 a jpm:CulinaryItem ; rdfs:label "鯽魚"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 1 .
+jpm:food40 a jpm:CulinaryItem ; rdfs:label "鯉魚"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 1 .
+jpm:food41 a jpm:CulinaryItem ; rdfs:label "魚翅"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 1 .
+jpm:food42 a jpm:CulinaryItem ; rdfs:label "燕窩"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 1 .
+jpm:food43 a jpm:CulinaryItem ; rdfs:label "火腿"@zh ; jpm:artifactType "葷饌"@zh ; jpm:mentionCount 1 .
+jpm:food44 a jpm:CulinaryItem ; rdfs:label "粽子"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 1 .
+jpm:food45 a jpm:CulinaryItem ; rdfs:label "西瓜"@zh ; jpm:artifactType "點心果品"@zh ; jpm:mentionCount 1 .
+jpm:tune1 a jpm:TuneTitle ; rdfs:label "山坡羊"@zh ; jpm:artifactType "明代時調小令"@zh ; jpm:mentionCount 21 .
+jpm:tune2 a jpm:TuneTitle ; rdfs:label "海鹽"@zh ; jpm:artifactType "戲曲聲腔"@zh ; jpm:mentionCount 12 .
+jpm:tune3 a jpm:TuneTitle ; rdfs:label "鎖南枝"@zh ; jpm:artifactType "明代時調小令"@zh ; jpm:mentionCount 7 .
+jpm:tune4 a jpm:TuneTitle ; rdfs:label "水仙子"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 7 .
+jpm:tune5 a jpm:TuneTitle ; rdfs:label "玉交枝"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 6 .
+jpm:tune6 a jpm:TuneTitle ; rdfs:label "寶卷"@zh ; jpm:artifactType "宗教宣卷"@zh ; jpm:mentionCount 6 .
+jpm:tune7 a jpm:TuneTitle ; rdfs:label "耍孩兒"@zh ; jpm:artifactType "北曲"@zh ; jpm:mentionCount 5 .
+jpm:tune8 a jpm:TuneTitle ; rdfs:label "畫眉序"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 5 .
+jpm:tune9 a jpm:TuneTitle ; rdfs:label "傍妝臺"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 5 .
+jpm:tune10 a jpm:TuneTitle ; rdfs:label "寄生草"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 4 .
+jpm:tune11 a jpm:TuneTitle ; rdfs:label "折桂令"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 4 .
+jpm:tune12 a jpm:TuneTitle ; rdfs:label "江兒水"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 4 .
+jpm:tune13 a jpm:TuneTitle ; rdfs:label "朝天子"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 4 .
+jpm:tune14 a jpm:TuneTitle ; rdfs:label "新水令"@zh ; jpm:artifactType "北曲套首"@zh ; jpm:mentionCount 4 .
+jpm:tune15 a jpm:TuneTitle ; rdfs:label "駐雲飛"@zh ; jpm:artifactType "明代時調小令"@zh ; jpm:mentionCount 3 .
+jpm:tune16 a jpm:TuneTitle ; rdfs:label "步步嬌"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 3 .
+jpm:tune17 a jpm:TuneTitle ; rdfs:label "集賢賓"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 3 .
+jpm:tune18 a jpm:TuneTitle ; rdfs:label "普天樂"@zh ; jpm:artifactType "北曲"@zh ; jpm:mentionCount 3 .
+jpm:tune19 a jpm:TuneTitle ; rdfs:label "西江月"@zh ; jpm:artifactType "詞牌"@zh ; jpm:mentionCount 3 .
+jpm:tune20 a jpm:TuneTitle ; rdfs:label "桂枝香"@zh ; jpm:artifactType "南曲／小令"@zh ; jpm:mentionCount 2 .
+jpm:tune21 a jpm:TuneTitle ; rdfs:label "黃鶯兒"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 2 .
+jpm:tune22 a jpm:TuneTitle ; rdfs:label "一江風"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 2 .
+jpm:tune23 a jpm:TuneTitle ; rdfs:label "皂羅袍"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 2 .
+jpm:tune24 a jpm:TuneTitle ; rdfs:label "梁州序"@zh ; jpm:artifactType "南曲大套"@zh ; jpm:mentionCount 2 .
+jpm:tune25 a jpm:TuneTitle ; rdfs:label "玉芙蓉"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 2 .
+jpm:tune26 a jpm:TuneTitle ; rdfs:label "駐馬聽"@zh ; jpm:artifactType "北曲"@zh ; jpm:mentionCount 2 .
+jpm:tune27 a jpm:TuneTitle ; rdfs:label "鷓鴣天"@zh ; jpm:artifactType "詞牌"@zh ; jpm:mentionCount 2 .
+jpm:tune28 a jpm:TuneTitle ; rdfs:label "羅江怨"@zh ; jpm:artifactType "明代時調小令"@zh ; jpm:mentionCount 1 .
+jpm:tune29 a jpm:TuneTitle ; rdfs:label "落梅風"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 1 .
+jpm:tune30 a jpm:TuneTitle ; rdfs:label "紅衲襖"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 1 .
+jpm:tune31 a jpm:TuneTitle ; rdfs:label "清江引"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 1 .
+jpm:tune32 a jpm:TuneTitle ; rdfs:label "懶畫眉"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 1 .
+jpm:tune33 a jpm:TuneTitle ; rdfs:label "綿搭絮"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 1 .
+jpm:tune34 a jpm:TuneTitle ; rdfs:label "錦堂月"@zh ; jpm:artifactType "南曲"@zh ; jpm:mentionCount 1 .
+jpm:tune35 a jpm:TuneTitle ; rdfs:label "沉醉東風"@zh ; jpm:artifactType "北曲小令"@zh ; jpm:mentionCount 1 .
+jpm:tune36 a jpm:TuneTitle ; rdfs:label "滿庭芳"@zh ; jpm:artifactType "詞牌"@zh ; jpm:mentionCount 1 .
+jpm:tune37 a jpm:TuneTitle ; rdfs:label "臨江仙"@zh ; jpm:artifactType "詞牌"@zh ; jpm:mentionCount 1 .

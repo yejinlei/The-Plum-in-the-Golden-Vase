@@ -12,3 +12,4 @@ Thumbs.db
 # 构建/调试临时产物
 .build/
 tools/_extracted_meta.json
+tools/_deep_data.json
