@@ -1,0 +1,537 @@
+@prefix jpm:  <https://example.org/jpm#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+################################################################
+# 金瓶梅本體論 · The Plum in the Golden Vase Ontology (OWL 2 DL)
+# 由 data/jpm-data.js + data/jpm-topics.js + data/corpus-manifest.js 生成
+# 生成日期：2026-11-28
+################################################################
+
+<https://example.org/jpm>
+    a owl:Ontology ;
+    rdfs:label "金瓶梅本體論"@zh ;
+    rdfs:comment "以 OWL 2 DL 描述《金瓶梅》的人物圈層、宅第勢力、清河與運河空間、宴飲官司與銀兩交易、爭寵權謀、器物食貨、詞曲戲文、夢兆果報、版本譜系、異文與評點。"@zh .
+
+################################
+# 一、核心類（owl:Class）
+################################
+jpm:Person a owl:Class ; rdfs:label "人物"@zh .
+jpm:Master a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "宅主／大官人"@zh .
+jpm:WifeConcubine a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "妻妾"@zh .
+jpm:MaidServant a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "丫鬟僕從"@zh .
+jpm:Official a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "官宦權貴"@zh .
+jpm:SwornBrother a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "幫閒十弟兄"@zh .
+jpm:Merchant a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "商賈夥計"@zh .
+jpm:Courtesan a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "勾欄妓女／樂戶"@zh .
+jpm:Matchmaker a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "媒婆／三姑六婆"@zh .
+jpm:Cleric a owl:Class ; rdfs:subClassOf jpm:Person ; rdfs:label "僧道方士"@zh .
+jpm:Household a owl:Class ; rdfs:label "家族與社會圈層"@zh .
+jpm:Place a owl:Class ; rdfs:label "地理與空間"@zh .
+jpm:Prefecture a owl:Class ; rdfs:subClassOf jpm:Place ; rdfs:label "府州縣城"@zh .
+jpm:Residence a owl:Class ; rdfs:subClassOf jpm:Place ; rdfs:label "宅第園林"@zh .
+jpm:Shop a owl:Class ; rdfs:subClassOf jpm:Place ; rdfs:label "商鋪酒樓"@zh .
+jpm:Brothel a owl:Class ; rdfs:subClassOf jpm:Place ; rdfs:label "勾欄院落"@zh .
+jpm:Temple a owl:Class ; rdfs:subClassOf jpm:Place ; rdfs:label "寺觀庵院"@zh .
+jpm:Event a owl:Class ; rdfs:label "事件"@zh .
+jpm:Banquet a owl:Class ; rdfs:subClassOf jpm:Event ; rdfs:label "宴飲與喪儀"@zh .
+jpm:Transaction a owl:Class ; rdfs:subClassOf jpm:Event ; rdfs:label "銀兩貨殖與賄賂"@zh .
+jpm:Litigation a owl:Class ; rdfs:subClassOf jpm:Event ; rdfs:label "官司公案"@zh .
+jpm:Scheme a owl:Class ; rdfs:label "爭寵權謀"@zh .
+jpm:Artifact a owl:Class ; rdfs:label "器物食貨"@zh .
+jpm:SongCi a owl:Class ; rdfs:label "詞曲戲文"@zh .
+jpm:Omen a owl:Class ; rdfs:label "夢兆果報"@zh .
+jpm:Edition a owl:Class ; rdfs:label "版本"@zh .
+jpm:Chapter a owl:Class ; rdfs:label "回目"@zh .
+jpm:VariantReading a owl:Class ; rdfs:label "異文"@zh .
+jpm:Commentary a owl:Class ; rdfs:label "評點"@zh .
+jpm:EditionGap a owl:Class ; rdfs:label "古本版本缺口"@zh .
+
+################################
+# 二、對象屬性（owl:ObjectProperty）
+################################
+jpm:belongsToHousehold a owl:ObjectProperty ; rdfs:label "隸屬宅第／圈層"@zh .
+jpm:husbandOf a owl:ObjectProperty ; rdfs:label "為夫"@zh .
+jpm:wifeOf a owl:ObjectProperty ; owl:inverseOf jpm:husbandOf ; rdfs:label "為妻妾"@zh .
+jpm:servantOf a owl:ObjectProperty ; rdfs:label "服侍／僕從"@zh .
+jpm:masterOf a owl:ObjectProperty ; owl:inverseOf jpm:servantOf ; rdfs:label "為主"@zh .
+jpm:parentOf a owl:ObjectProperty ; rdfs:label "父母"@zh .
+jpm:childOf a owl:ObjectProperty ; owl:inverseOf jpm:parentOf ; rdfs:label "子女"@zh .
+jpm:siblingOf a owl:ObjectProperty ; a owl:SymmetricProperty ; rdfs:label "兄弟姊妹"@zh .
+jpm:swornBrotherOf a owl:ObjectProperty ; a owl:SymmetricProperty ; rdfs:label "結義弟兄"@zh .
+jpm:affairWith a owl:ObjectProperty ; a owl:SymmetricProperty ; rdfs:label "私通／情愛"@zh .
+jpm:patronOf a owl:ObjectProperty ; rdfs:label "靠山／提攜"@zh .
+jpm:bribes a owl:ObjectProperty ; rdfs:label "行賄／請託"@zh .
+jpm:businessPartnerOf a owl:ObjectProperty ; a owl:SymmetricProperty ; rdfs:label "合夥經商"@zh .
+jpm:rivalOf a owl:ObjectProperty ; a owl:SymmetricProperty ; rdfs:label "爭寵／宿怨"@zh .
+jpm:matchmakerFor a owl:ObjectProperty ; rdfs:label "作媒／牽線"@zh .
+jpm:harms a owl:ObjectProperty ; rdfs:label "加害"@zh .
+jpm:harmedBy a owl:ObjectProperty ; owl:inverseOf jpm:harms ; rdfs:label "被害"@zh .
+jpm:occursAt a owl:ObjectProperty ; rdfs:label "發生於空間"@zh .
+jpm:inChapter a owl:ObjectProperty ; rdfs:label "見於回目"@zh .
+jpm:involvesPerson a owl:ObjectProperty ; rdfs:label "涉及人物"@zh .
+jpm:usesScheme a owl:ObjectProperty ; rdfs:label "施用權謀"@zh .
+jpm:ownsArtifact a owl:ObjectProperty ; rdfs:label "持用器物"@zh .
+jpm:foretells a owl:ObjectProperty ; rdfs:label "預兆"@zh .
+jpm:derivedFrom a owl:ObjectProperty ; a owl:TransitiveProperty ; rdfs:label "版本衍生自"@zh .
+jpm:hasVariant a owl:ObjectProperty ; rdfs:label "存在異文"@zh .
+jpm:commentsOn a owl:ObjectProperty ; rdfs:label "評點回目"@zh .
+
+################################
+# 三、數據屬性（owl:DatatypeProperty）
+################################
+jpm:styleName a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "稱謂／字號"@zh .
+jpm:socialRole a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "身份職役"@zh .
+jpm:nativePlace a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "籍貫"@zh .
+jpm:mentionCount a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "詞話本全文提及次數"@zh .
+jpm:chapterNumber a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "回次"@zh .
+jpm:cihuaTitle a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "詞話本回目"@zh .
+jpm:chongzhenTitle a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "崇禎本回目"@zh .
+jpm:modernLocation a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "今地／空間位置"@zh .
+jpm:longitude a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "經度"@zh .
+jpm:latitude a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:label "緯度"@zh .
+jpm:silverScale a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "銀兩規模"@zh .
+jpm:eventOutcome a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "結果"@zh .
+jpm:eventYear a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "紀年"@zh .
+jpm:eventType a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "事件類型"@zh .
+jpm:schemeType a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "權謀類型"@zh .
+jpm:artifactType a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "器物類別"@zh .
+jpm:poemContent a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "詞曲全文"@zh .
+jpm:omenFulfilled a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "應驗結果"@zh .
+jpm:commenterName a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "評點家"@zh .
+jpm:commentText a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "評語正文"@zh .
+jpm:cihuaReading a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "詞話本異文"@zh .
+jpm:chongzhenReading a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "崇禎本異文"@zh .
+jpm:editionYear a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "刊刻年份"@zh .
+jpm:gapAvailability a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "古本可得性"@zh .
+
+################################
+# 四、實例：版本（Edition）
+################################
+jpm:ed_cihua a jpm:Edition ; rdfs:label "萬曆丁巳詞話本（新刻金瓶梅詞話）"@zh ; jpm:editionYear 1617 ; rdfs:comment "現存最早百回刊本系統，保留欣欣子序、廿公跋、入話詞曲與山東方言原貌"@zh .
+jpm:ed_chongzhen a jpm:Edition ; rdfs:label "明崇禎繡像本（新刻繡像批評金瓶梅）"@zh ; jpm:editionYear 1630 ; rdfs:comment "重寫第一回「熱結十弟兄」、整齊百回對偶回目、精簡詞曲並附二百幅繡像與眉批"@zh ; jpm:derivedFrom jpm:ed_cihua .
+jpm:ed_zhangzhupo a jpm:Edition ; rdfs:label "張竹坡評本（皋鶴堂批評第一奇書）"@zh ; jpm:editionYear 1695 ; rdfs:comment "據崇禎本修訂，附《金瓶梅讀法》百餘則與全書夾批回評，為清代最通行之定本（待導入古本）"@zh ; jpm:derivedFrom jpm:ed_chongzhen .
+jpm:ed_xujpm a jpm:Edition ; rdfs:label "續金瓶梅（清丁耀亢撰）"@zh ; jpm:editionYear 1660 ; rdfs:comment "清初最早續書，演靖康之變後西門家轉世果報，已入庫公版語料庫"@zh ; jpm:derivedFrom jpm:ed_cihua .
+
+################################
+# 五、實例：百回回目（Chapter）
+################################
+jpm:ch1 a jpm:Chapter ; jpm:chapterNumber 1 ; rdfs:label "第1回 景陽岡武松打虎　潘金蓮嫌夫賣風月"@zh ; jpm:cihuaTitle "景陽岡武松打虎　潘金蓮嫌夫賣風月"@zh ; jpm:chongzhenTitle "西門慶熱結十弟兄　武二郎冷遇親哥嫂"@zh .
+jpm:ch2 a jpm:Chapter ; jpm:chapterNumber 2 ; rdfs:label "第2回 西門慶簾下遇金蓮　王婆子貪賄說風情"@zh ; jpm:cihuaTitle "西門慶簾下遇金蓮　王婆子貪賄說風情"@zh ; jpm:chongzhenTitle "俏潘娘簾下勾情　老王婆茶坊說技"@zh .
+jpm:ch3 a jpm:Chapter ; jpm:chapterNumber 3 ; rdfs:label "第3回 王婆定十件挨光計　西門慶茶房戲金蓮"@zh ; jpm:cihuaTitle "王婆定十件挨光計　西門慶茶房戲金蓮"@zh ; jpm:chongzhenTitle "定挨光王婆受賄　設圈套浪子私挑"@zh .
+jpm:ch4 a jpm:Chapter ; jpm:chapterNumber 4 ; rdfs:label "第4回 淫婦背武大偷奸　鄆哥不憤鬧茶肆"@zh ; jpm:cihuaTitle "淫婦背武大偷奸　鄆哥不憤鬧茶肆"@zh ; jpm:chongzhenTitle "赴巫山潘氏幽歡　鬧茶坊鄆哥義憤"@zh .
+jpm:ch5 a jpm:Chapter ; jpm:chapterNumber 5 ; rdfs:label "第5回 鄆哥幫捉罵王婆　淫婦藥酖武大郎"@zh ; jpm:cihuaTitle "鄆哥幫捉罵王婆　淫婦藥酖武大郎"@zh ; jpm:chongzhenTitle "捉姦情鄆哥定計　飲鴆藥武大遭殃"@zh .
+jpm:ch6 a jpm:Chapter ; jpm:chapterNumber 6 ; rdfs:label "第6回 西門慶買囑何九　王婆打酒遇大雨"@zh ; jpm:cihuaTitle "西門慶買囑何九　王婆打酒遇大雨"@zh ; jpm:chongzhenTitle "何九受賄瞞天　王婆幫閑遇雨"@zh .
+jpm:ch7 a jpm:Chapter ; jpm:chapterNumber 7 ; rdfs:label "第7回 薛婆兒說娶孟玉樓　楊姑娘氣罵張四舅"@zh ; jpm:cihuaTitle "薛婆兒說娶孟玉樓　楊姑娘氣罵張四舅"@zh ; jpm:chongzhenTitle "薛媒婆說娶孟三兒　楊姑娘氣罵張四舅"@zh .
+jpm:ch8 a jpm:Chapter ; jpm:chapterNumber 8 ; rdfs:label "第8回 潘金蓮永夜盼西門慶　燒夫靈和尚聽淫聲"@zh ; jpm:cihuaTitle "潘金蓮永夜盼西門慶　燒夫靈和尚聽淫聲"@zh ; jpm:chongzhenTitle "盼情郎佳人占鬼卦　燒夫靈和尚聽淫聲"@zh .
+jpm:ch9 a jpm:Chapter ; jpm:chapterNumber 9 ; rdfs:label "第9回 西門慶計娶潘金蓮　武都頭誤打李外傳"@zh ; jpm:cihuaTitle "西門慶計娶潘金蓮　武都頭誤打李外傳"@zh ; jpm:chongzhenTitle "西門慶偷娶潘金蓮　武都頭誤打李皂隸"@zh .
+jpm:ch10 a jpm:Chapter ; jpm:chapterNumber 10 ; rdfs:label "第10回 武二充配孟州道　妻妾宴賞芙蓉亭"@zh ; jpm:cihuaTitle "武二充配孟州道　妻妾宴賞芙蓉亭"@zh ; jpm:chongzhenTitle "義士充配孟州道　妻妾玩賞芙蓉亭"@zh .
+jpm:ch11 a jpm:Chapter ; jpm:chapterNumber 11 ; rdfs:label "第11回 潘金蓮激打孫雪娥　西門慶梳籠李桂姐"@zh ; jpm:cihuaTitle "潘金蓮激打孫雪娥　西門慶梳籠李桂姐"@zh ; jpm:chongzhenTitle "潘金蓮激打孫雪娥　西門慶梳籠李桂姐"@zh .
+jpm:ch12 a jpm:Chapter ; jpm:chapterNumber 12 ; rdfs:label "第12回 潘金蓮私僕受辱　劉理星魘勝貪財"@zh ; jpm:cihuaTitle "潘金蓮私僕受辱　劉理星魘勝貪財"@zh ; jpm:chongzhenTitle "潘金蓮私僕受辱　劉理星魘勝求財"@zh .
+jpm:ch13 a jpm:Chapter ; jpm:chapterNumber 13 ; rdfs:label "第13回 李瓶兒隔牆密約　迎春女窺隙偷光"@zh ; jpm:cihuaTitle "李瓶兒隔牆密約　迎春女窺隙偷光"@zh ; jpm:chongzhenTitle "李瓶姐牆頭密約　迎春兒隙底私窺"@zh .
+jpm:ch14 a jpm:Chapter ; jpm:chapterNumber 14 ; rdfs:label "第14回 花子虛因氣喪身　李瓶兒送奸赴會"@zh ; jpm:cihuaTitle "花子虛因氣喪身　李瓶兒送奸赴會"@zh ; jpm:chongzhenTitle "花子虛因氣喪身　李瓶兒迎姦赴會"@zh .
+jpm:ch15 a jpm:Chapter ; jpm:chapterNumber 15 ; rdfs:label "第15回 佳人笑賞翫燈樓　狎客幫嫖麗春院"@zh ; jpm:cihuaTitle "佳人笑賞翫燈樓　狎客幫嫖麗春院"@zh ; jpm:chongzhenTitle "佳人笑賞玩燈樓　狎客幫嫖麗春院"@zh .
+jpm:ch16 a jpm:Chapter ; jpm:chapterNumber 16 ; rdfs:label "第16回 西門慶謀財娶婦　應伯爵慶喜追歡"@zh ; jpm:cihuaTitle "西門慶謀財娶婦　應伯爵慶喜追歡"@zh ; jpm:chongzhenTitle "西門慶擇吉佳期　應伯爵追歡喜慶"@zh .
+jpm:ch17 a jpm:Chapter ; jpm:chapterNumber 17 ; rdfs:label "第17回 宇給事劾倒楊提督　李瓶兒招贅蔣竹山"@zh ; jpm:cihuaTitle "宇給事劾倒楊提督　李瓶兒招贅蔣竹山"@zh ; jpm:chongzhenTitle "宇給事劾倒楊提督　李瓶兒許嫁蔣竹山"@zh .
+jpm:ch18 a jpm:Chapter ; jpm:chapterNumber 18 ; rdfs:label "第18回 來保上東京幹事　陳經濟花園管工"@zh ; jpm:cihuaTitle "來保上東京幹事　陳經濟花園管工"@zh ; jpm:chongzhenTitle "賂相府西門脫禍　見嬌娘敬濟銷魂"@zh .
+jpm:ch19 a jpm:Chapter ; jpm:chapterNumber 19 ; rdfs:label "第19回 草裏蛇邏打蔣竹山　李瓶兒情感西門慶"@zh ; jpm:cihuaTitle "草裏蛇邏打蔣竹山　李瓶兒情感西門慶"@zh ; jpm:chongzhenTitle "草里蛇邏打蔣竹山　李瓶兒情感西門慶"@zh .
+jpm:ch20 a jpm:Chapter ; jpm:chapterNumber 20 ; rdfs:label "第20回 孟玉樓義勸吳月娘　西門慶大鬧麗春院"@zh ; jpm:cihuaTitle "孟玉樓義勸吳月娘　西門慶大鬧麗春院"@zh ; jpm:chongzhenTitle "傻幫閑趨奉鬧華筵　痴子弟爭鋒毀花院"@zh .
+jpm:ch21 a jpm:Chapter ; jpm:chapterNumber 21 ; rdfs:label "第21回 吳月娘掃雪烹茶　應伯爵替花勾使"@zh ; jpm:cihuaTitle "吳月娘掃雪烹茶　應伯爵替花勾使"@zh ; jpm:chongzhenTitle "吳月娘掃雪烹茶　應伯爵替花邀酒"@zh .
+jpm:ch22 a jpm:Chapter ; jpm:chapterNumber 22 ; rdfs:label "第22回 西門慶私淫來旺婦　春梅正色罵李銘"@zh ; jpm:cihuaTitle "西門慶私淫來旺婦　春梅正色罵李銘"@zh ; jpm:chongzhenTitle "蕙蓮兒偷期蒙愛　春梅姐正色閑邪"@zh .
+jpm:ch23 a jpm:Chapter ; jpm:chapterNumber 23 ; rdfs:label "第23回 玉簫觀風賽月房　金蓮竊聽藏春塢"@zh ; jpm:cihuaTitle "玉簫觀風賽月房　金蓮竊聽藏春塢"@zh ; jpm:chongzhenTitle "賭棋枰瓶兒輸鈔　覷藏春潘氏潛蹤"@zh .
+jpm:ch24 a jpm:Chapter ; jpm:chapterNumber 24 ; rdfs:label "第24回 陳經濟元夜戲嬌姿　惠祥怒詈來旺婦"@zh ; jpm:cihuaTitle "陳經濟元夜戲嬌姿　惠祥怒詈來旺婦"@zh ; jpm:chongzhenTitle "敬濟元夜戲嬌姿　惠祥怒詈來旺婦"@zh .
+jpm:ch25 a jpm:Chapter ; jpm:chapterNumber 25 ; rdfs:label "第25回 雪娥透露蝶蜂情　來旺醉謗西門慶"@zh ; jpm:cihuaTitle "雪娥透露蝶蜂情　來旺醉謗西門慶"@zh ; jpm:chongzhenTitle "吳月娘春晝鞦韆　來旺兒醉中謗訕"@zh .
+jpm:ch26 a jpm:Chapter ; jpm:chapterNumber 26 ; rdfs:label "第26回 來旺兒遞解徐州　宋惠連含羞自縊"@zh ; jpm:cihuaTitle "來旺兒遞解徐州　宋惠連含羞自縊"@zh ; jpm:chongzhenTitle "來旺兒遞解徐州　宋蕙蓮含羞自縊"@zh .
+jpm:ch27 a jpm:Chapter ; jpm:chapterNumber 27 ; rdfs:label "第27回 李瓶兒私語翡翠軒　潘金蓮醉鬧葡萄架"@zh ; jpm:cihuaTitle "李瓶兒私語翡翠軒　潘金蓮醉鬧葡萄架"@zh ; jpm:chongzhenTitle "李瓶兒私語翡翠軒　潘金蓮醉鬧葡萄架"@zh .
+jpm:ch28 a jpm:Chapter ; jpm:chapterNumber 28 ; rdfs:label "第28回 陳經濟因鞋戲金蓮　西門慶怒打鐵棍兒"@zh ; jpm:cihuaTitle "陳經濟因鞋戲金蓮　西門慶怒打鐵棍兒"@zh ; jpm:chongzhenTitle "陳敬濟徼幸得金蓮　西門慶糊塗打鐵棍"@zh .
+jpm:ch29 a jpm:Chapter ; jpm:chapterNumber 29 ; rdfs:label "第29回 吳神仙貴賤相人　潘金蓮蘭湯午戰"@zh ; jpm:cihuaTitle "吳神仙貴賤相人　潘金蓮蘭湯午戰"@zh ; jpm:chongzhenTitle "吳神仙冰鑒定終身　潘金蓮蘭湯邀午戰"@zh .
+jpm:ch30 a jpm:Chapter ; jpm:chapterNumber 30 ; rdfs:label "第30回 來保押送生辰擔　西門慶生子喜加官"@zh ; jpm:cihuaTitle "來保押送生辰擔　西門慶生子喜加官"@zh ; jpm:chongzhenTitle "蔡太師擅恩錫爵　西門慶生子加官"@zh .
+jpm:ch31 a jpm:Chapter ; jpm:chapterNumber 31 ; rdfs:label "第31回 琴童藏壺覷玉簫　西門慶開宴吃喜酒"@zh ; jpm:cihuaTitle "琴童藏壺覷玉簫　西門慶開宴吃喜酒"@zh ; jpm:chongzhenTitle "琴童兒藏壺構釁　西門慶開宴為歡"@zh .
+jpm:ch32 a jpm:Chapter ; jpm:chapterNumber 32 ; rdfs:label "第32回 李桂姐拜娘認女　應伯爵打渾趨時"@zh ; jpm:cihuaTitle "李桂姐拜娘認女　應伯爵打渾趨時"@zh ; jpm:chongzhenTitle "李桂姐趨炎認女　潘金蓮懷妒驚兒"@zh .
+jpm:ch33 a jpm:Chapter ; jpm:chapterNumber 33 ; rdfs:label "第33回 陳經濟失鑰罰唱　韓道國縱婦爭鋒"@zh ; jpm:cihuaTitle "陳經濟失鑰罰唱　韓道國縱婦爭鋒"@zh ; jpm:chongzhenTitle "陳敬濟失鑰罰唱　韓道國縱婦爭鋒"@zh .
+jpm:ch34 a jpm:Chapter ; jpm:chapterNumber 34 ; rdfs:label "第34回 書僮兒因寵攬事　平安兒含恨戳舌"@zh ; jpm:cihuaTitle "書僮兒因寵攬事　平安兒含恨戳舌"@zh ; jpm:chongzhenTitle "獻芳樽內室乞恩　受私賄後庭說事"@zh .
+jpm:ch35 a jpm:Chapter ; jpm:chapterNumber 35 ; rdfs:label "第35回 西門慶挾恨責平安　書僮兒妝旦勸狎客"@zh ; jpm:cihuaTitle "西門慶挾恨責平安　書僮兒妝旦勸狎客"@zh ; jpm:chongzhenTitle "西門慶為男寵報仇　書童兒作女妝媚客"@zh .
+jpm:ch36 a jpm:Chapter ; jpm:chapterNumber 36 ; rdfs:label "第36回 翟謙寄書尋女子　西門慶結交蔡狀元"@zh ; jpm:cihuaTitle "翟謙寄書尋女子　西門慶結交蔡狀元"@zh ; jpm:chongzhenTitle "翟管家寄書尋女子　蔡狀元留飲借盤纏"@zh .
+jpm:ch37 a jpm:Chapter ; jpm:chapterNumber 37 ; rdfs:label "第37回 馮媽媽說嫁韓氏女　西門慶包占王六兒"@zh ; jpm:cihuaTitle "馮媽媽說嫁韓氏女　西門慶包占王六兒"@zh ; jpm:chongzhenTitle "馮媽媽說嫁韓愛姐　西門慶包占王六兒"@zh .
+jpm:ch38 a jpm:Chapter ; jpm:chapterNumber 38 ; rdfs:label "第38回 西門慶夾打二搗鬼　潘金蓮雪夜弄琵琶"@zh ; jpm:cihuaTitle "西門慶夾打二搗鬼　潘金蓮雪夜弄琵琶"@zh ; jpm:chongzhenTitle "王六兒棒槌打搗鬼　潘金蓮雪夜弄琵琶"@zh .
+jpm:ch39 a jpm:Chapter ; jpm:chapterNumber 39 ; rdfs:label "第39回 西門慶玉皇廟打醮　吳月娘聽尼僧說經"@zh ; jpm:cihuaTitle "西門慶玉皇廟打醮　吳月娘聽尼僧說經"@zh ; jpm:chongzhenTitle "寄法名官哥穿道服　散生日敬濟拜冤家"@zh .
+jpm:ch40 a jpm:Chapter ; jpm:chapterNumber 40 ; rdfs:label "第40回 抱孩童瓶兒希寵　妝丫鬟金蓮市愛"@zh ; jpm:cihuaTitle "抱孩童瓶兒希寵　妝丫鬟金蓮市愛"@zh ; jpm:chongzhenTitle "抱孩童瓶兒希寵　妝丫鬟金蓮市愛"@zh .
+jpm:ch41 a jpm:Chapter ; jpm:chapterNumber 41 ; rdfs:label "第41回 西門慶與喬大戶結親　潘金蓮共李瓶兒鬭氣"@zh ; jpm:cihuaTitle "西門慶與喬大戶結親　潘金蓮共李瓶兒鬭氣"@zh ; jpm:chongzhenTitle "兩孩兒聯姻共笑嬉　二佳人憤深同氣苦"@zh .
+jpm:ch42 a jpm:Chapter ; jpm:chapterNumber 42 ; rdfs:label "第42回 豪家攔門翫煙火　貴客高樓醉賞燈"@zh ; jpm:cihuaTitle "豪家攔門翫煙火　貴客高樓醉賞燈"@zh ; jpm:chongzhenTitle "逞豪華門前放煙火　賞元宵樓上醉花燈"@zh .
+jpm:ch43 a jpm:Chapter ; jpm:chapterNumber 43 ; rdfs:label "第43回 為失金西門慶罵金蓮　因結親月娘會喬太太"@zh ; jpm:cihuaTitle "為失金西門慶罵金蓮　因結親月娘會喬太太"@zh ; jpm:chongzhenTitle "爭寵愛金蓮惹氣　賣富貴吳月攀親"@zh .
+jpm:ch44 a jpm:Chapter ; jpm:chapterNumber 44 ; rdfs:label "第44回 吳月娘留宿李桂姐　西門慶醉拶夏花兒"@zh ; jpm:cihuaTitle "吳月娘留宿李桂姐　西門慶醉拶夏花兒"@zh ; jpm:chongzhenTitle "避馬房侍女偷金　下象棋佳人消夜"@zh .
+jpm:ch45 a jpm:Chapter ; jpm:chapterNumber 45 ; rdfs:label "第45回 桂姐央留夏花兒　月娘含怒罵玳安"@zh ; jpm:cihuaTitle "桂姐央留夏花兒　月娘含怒罵玳安"@zh ; jpm:chongzhenTitle "應伯爵勸當銅鑼　李瓶兒解衣銀姐"@zh .
+jpm:ch46 a jpm:Chapter ; jpm:chapterNumber 46 ; rdfs:label "第46回 元夜遊行遇雪雨　妻妾笑卜龜兒卦"@zh ; jpm:cihuaTitle "元夜遊行遇雪雨　妻妾笑卜龜兒卦"@zh ; jpm:chongzhenTitle "元夜游行遇雪雨　妻妾戲笑卜龜兒"@zh .
+jpm:ch47 a jpm:Chapter ; jpm:chapterNumber 47 ; rdfs:label "第47回 王六兒說事圖財　西門慶受贓枉法"@zh ; jpm:cihuaTitle "王六兒說事圖財　西門慶受贓枉法"@zh ; jpm:chongzhenTitle "苗青貪財害主　西門枉法受贓"@zh .
+jpm:ch48 a jpm:Chapter ; jpm:chapterNumber 48 ; rdfs:label "第48回 曾御史參劾提刑官　蔡太師奏行七件事"@zh ; jpm:cihuaTitle "曾御史參劾提刑官　蔡太師奏行七件事"@zh ; jpm:chongzhenTitle "弄私情戲贈一枝桃　走捷徑探歸七件事"@zh .
+jpm:ch49 a jpm:Chapter ; jpm:chapterNumber 49 ; rdfs:label "第49回 西門慶迎請宋巡按　永福寺餞行遇胡僧"@zh ; jpm:cihuaTitle "西門慶迎請宋巡按　永福寺餞行遇胡僧"@zh ; jpm:chongzhenTitle "請巡按屈體求榮　遇胡僧現身施藥"@zh .
+jpm:ch50 a jpm:Chapter ; jpm:chapterNumber 50 ; rdfs:label "第50回 琴童潛聽燕鶯歡　玳安嬉游蝴蝶巷"@zh ; jpm:cihuaTitle "琴童潛聽燕鶯歡　玳安嬉游蝴蝶巷"@zh ; jpm:chongzhenTitle "琴童潛聽燕鶯歡　玳安嬉游蝴蝶巷"@zh .
+jpm:ch51 a jpm:Chapter ; jpm:chapterNumber 51 ; rdfs:label "第51回 月娘聽演金剛科　桂姐躲在西門宅"@zh ; jpm:cihuaTitle "月娘聽演金剛科　桂姐躲在西門宅"@zh ; jpm:chongzhenTitle "打貓兒金蓮品玉　鬥葉子敬濟輸金"@zh .
+jpm:ch52 a jpm:Chapter ; jpm:chapterNumber 52 ; rdfs:label "第52回 應伯爵山洞戲春嬌　潘金蓮花園看蘑菇"@zh ; jpm:cihuaTitle "應伯爵山洞戲春嬌　潘金蓮花園看蘑菇"@zh ; jpm:chongzhenTitle "應伯爵山洞戲春嬌　潘金蓮花園調愛婿"@zh .
+jpm:ch53 a jpm:Chapter ; jpm:chapterNumber 53 ; rdfs:label "第53回 吳月娘承歡求子息　李瓶兒酬願保兒童"@zh ; jpm:cihuaTitle "吳月娘承歡求子息　李瓶兒酬願保兒童"@zh ; jpm:chongzhenTitle "潘金蓮驚散幽歡　吳月娘拜求子息"@zh .
+jpm:ch54 a jpm:Chapter ; jpm:chapterNumber 54 ; rdfs:label "第54回 應伯爵郊園會諸友　任醫官豪家看病症"@zh ; jpm:cihuaTitle "應伯爵郊園會諸友　任醫官豪家看病症"@zh ; jpm:chongzhenTitle "應伯爵隔花戲金釧　任醫官垂帳診瓶兒"@zh .
+jpm:ch55 a jpm:Chapter ; jpm:chapterNumber 55 ; rdfs:label "第55回 西門慶東京慶壽旦　苗員外揚州送歌童"@zh ; jpm:cihuaTitle "西門慶東京慶壽旦　苗員外揚州送歌童"@zh ; jpm:chongzhenTitle "西門慶兩番慶壽旦　苗員外一諾送歌童"@zh .
+jpm:ch56 a jpm:Chapter ; jpm:chapterNumber 56 ; rdfs:label "第56回 西門慶周濟常時節　應伯爵舉薦水秀才"@zh ; jpm:cihuaTitle "西門慶周濟常時節　應伯爵舉薦水秀才"@zh ; jpm:chongzhenTitle "西門慶捐金助朋友　常峙節得鈔傲妻兒"@zh .
+jpm:ch57 a jpm:Chapter ; jpm:chapterNumber 57 ; rdfs:label "第57回 道長老募修永福寺　薛姑子勸捨陀羅經"@zh ; jpm:cihuaTitle "道長老募修永福寺　薛姑子勸捨陀羅經"@zh ; jpm:chongzhenTitle "開緣簿千金喜舍　戲雕欄一笑回嗔"@zh .
+jpm:ch58 a jpm:Chapter ; jpm:chapterNumber 58 ; rdfs:label "第58回 懷妒忌金蓮打秋菊　乞臘肉磨鏡叟訴冤"@zh ; jpm:cihuaTitle "懷妒忌金蓮打秋菊　乞臘肉磨鏡叟訴冤"@zh ; jpm:chongzhenTitle "潘金蓮打狗傷人　孟玉樓周貧磨鏡"@zh .
+jpm:ch59 a jpm:Chapter ; jpm:chapterNumber 59 ; rdfs:label "第59回 西門慶摔死雪獅子　李瓶兒痛哭官哥兒"@zh ; jpm:cihuaTitle "西門慶摔死雪獅子　李瓶兒痛哭官哥兒"@zh ; jpm:chongzhenTitle "西門慶露陽驚愛月　李瓶兒睹物哭官哥"@zh .
+jpm:ch60 a jpm:Chapter ; jpm:chapterNumber 60 ; rdfs:label "第60回 李瓶兒因暗氣惹病　西門慶立緞鋪開張"@zh ; jpm:cihuaTitle "李瓶兒因暗氣惹病　西門慶立緞鋪開張"@zh ; jpm:chongzhenTitle "李瓶兒病纏死孽　西門慶官作生涯"@zh .
+jpm:ch61 a jpm:Chapter ; jpm:chapterNumber 61 ; rdfs:label "第61回 韓道國筵請西門慶　李瓶兒苦痛宴重陽"@zh ; jpm:cihuaTitle "韓道國筵請西門慶　李瓶兒苦痛宴重陽"@zh ; jpm:chongzhenTitle "西門慶乘醉燒陰戶　李瓶兒帶病宴重陽"@zh .
+jpm:ch62 a jpm:Chapter ; jpm:chapterNumber 62 ; rdfs:label "第62回 潘道士解禳祭燈壇　西門慶大哭李瓶兒"@zh ; jpm:cihuaTitle "潘道士解禳祭燈壇　西門慶大哭李瓶兒"@zh ; jpm:chongzhenTitle "潘道士法遣黃巾士　西門慶大哭李瓶兒"@zh .
+jpm:ch63 a jpm:Chapter ; jpm:chapterNumber 63 ; rdfs:label "第63回 親朋祭奠開筵宴　西門慶觀戲感李瓶"@zh ; jpm:cihuaTitle "親朋祭奠開筵宴　西門慶觀戲感李瓶"@zh ; jpm:chongzhenTitle "韓畫士傳真作遺愛　西門慶觀戲動深悲"@zh .
+jpm:ch64 a jpm:Chapter ; jpm:chapterNumber 64 ; rdfs:label "第64回 玉簫跪央潘金蓮　合衛官祭富室娘"@zh ; jpm:cihuaTitle "玉簫跪央潘金蓮　合衛官祭富室娘"@zh ; jpm:chongzhenTitle "玉簫跪受三章約　書童私掛一帆風"@zh .
+jpm:ch65 a jpm:Chapter ; jpm:chapterNumber 65 ; rdfs:label "第65回 吳道官迎殯頒眞容　宋御史結豪請六黃"@zh ; jpm:cihuaTitle "吳道官迎殯頒眞容　宋御史結豪請六黃"@zh ; jpm:chongzhenTitle "願同穴一時喪禮盛　守孤靈半夜口脂香"@zh .
+jpm:ch66 a jpm:Chapter ; jpm:chapterNumber 66 ; rdfs:label "第66回 翟管家寄書致賻　黃眞人煉度薦亡"@zh ; jpm:cihuaTitle "翟管家寄書致賻　黃眞人煉度薦亡"@zh ; jpm:chongzhenTitle "翟管家寄書致賻　黃真人發牒薦亡"@zh .
+jpm:ch67 a jpm:Chapter ; jpm:chapterNumber 67 ; rdfs:label "第67回 西門慶書房賞雪　李瓶兒夢訴幽情"@zh ; jpm:cihuaTitle "西門慶書房賞雪　李瓶兒夢訴幽情"@zh ; jpm:chongzhenTitle "西門慶書房賞雪　李瓶兒夢訴幽情"@zh .
+jpm:ch68 a jpm:Chapter ; jpm:chapterNumber 68 ; rdfs:label "第68回 鄭月兒賣俏透密意　玳安慇勤尋文嫂"@zh ; jpm:cihuaTitle "鄭月兒賣俏透密意　玳安慇勤尋文嫂"@zh ; jpm:chongzhenTitle "應伯爵戲銜玉臂　玳安兒密訪蜂媒"@zh .
+jpm:ch69 a jpm:Chapter ; jpm:chapterNumber 69 ; rdfs:label "第69回 文嫂通情林太太　王三官中詐求奸"@zh ; jpm:cihuaTitle "文嫂通情林太太　王三官中詐求奸"@zh ; jpm:chongzhenTitle "招宣府初調林太太　麗春院驚走王三官"@zh .
+jpm:ch70 a jpm:Chapter ; jpm:chapterNumber 70 ; rdfs:label "第70回 西門慶工完陞級　羣僚庭參朱太尉"@zh ; jpm:cihuaTitle "西門慶工完陞級　羣僚庭參朱太尉"@zh ; jpm:chongzhenTitle "老太監引酌朝房　二提刑庭參太尉"@zh .
+jpm:ch71 a jpm:Chapter ; jpm:chapterNumber 71 ; rdfs:label "第71回 李瓶兒何千戶家托夢　提刑官引奏朝儀"@zh ; jpm:cihuaTitle "李瓶兒何千戶家托夢　提刑官引奏朝儀"@zh ; jpm:chongzhenTitle "李瓶兒何家托夢　提刑官引奏朝儀"@zh .
+jpm:ch72 a jpm:Chapter ; jpm:chapterNumber 72 ; rdfs:label "第72回 王三官拜西門為義父　應伯爵替李銘釋冤"@zh ; jpm:cihuaTitle "王三官拜西門為義父　應伯爵替李銘釋冤"@zh ; jpm:chongzhenTitle "潘金蓮摳打如意兒　王三官義拜西門慶"@zh .
+jpm:ch73 a jpm:Chapter ; jpm:chapterNumber 73 ; rdfs:label "第73回 潘金蓮不憤憶吹簫　郁大姐夜唱鬧五更"@zh ; jpm:cihuaTitle "潘金蓮不憤憶吹簫　郁大姐夜唱鬧五更"@zh ; jpm:chongzhenTitle "潘金蓮不憤憶吹簫　西門慶新試白綾帶"@zh .
+jpm:ch74 a jpm:Chapter ; jpm:chapterNumber 74 ; rdfs:label "第74回 宋御史索求八仙鼎　吳月娘聽宣黃氏卷"@zh ; jpm:cihuaTitle "宋御史索求八仙鼎　吳月娘聽宣黃氏卷"@zh ; jpm:chongzhenTitle "潘金蓮香腮偎玉　薛姑子佛口談經"@zh .
+jpm:ch75 a jpm:Chapter ; jpm:chapterNumber 75 ; rdfs:label "第75回 春梅毀罵申二姐　玉簫愬言潘金蓮"@zh ; jpm:cihuaTitle "春梅毀罵申二姐　玉簫愬言潘金蓮"@zh ; jpm:chongzhenTitle "因抱恙玉姐含酸　為護短金蓮潑醋"@zh .
+jpm:ch76 a jpm:Chapter ; jpm:chapterNumber 76 ; rdfs:label "第76回 孟玉樓解慍吳月娘　西門慶斥逐溫葵軒"@zh ; jpm:cihuaTitle "孟玉樓解慍吳月娘　西門慶斥逐溫葵軒"@zh ; jpm:chongzhenTitle "春梅嬌撒西門慶　畫童哭躲溫葵軒"@zh .
+jpm:ch77 a jpm:Chapter ; jpm:chapterNumber 77 ; rdfs:label "第77回 西門慶踏雪訪愛月　賁四嫂倚牖盼佳期"@zh ; jpm:cihuaTitle "西門慶踏雪訪愛月　賁四嫂倚牖盼佳期"@zh ; jpm:chongzhenTitle "西門慶踏雪訪愛月　賁四嫂帶水戰情郎"@zh .
+jpm:ch78 a jpm:Chapter ; jpm:chapterNumber 78 ; rdfs:label "第78回 西門慶兩戰林太太　吳月娘翫燈請藍氏"@zh ; jpm:cihuaTitle "西門慶兩戰林太太　吳月娘翫燈請藍氏"@zh ; jpm:chongzhenTitle "林太太鴛幃再戰　如意兒莖露獨嘗"@zh .
+jpm:ch79 a jpm:Chapter ; jpm:chapterNumber 79 ; rdfs:label "第79回 西門慶貪慾得病　吳月娘墓生產子"@zh ; jpm:cihuaTitle "西門慶貪慾得病　吳月娘墓生產子"@zh ; jpm:chongzhenTitle "西門慶貪欲喪命　吳月娘失偶生兒"@zh .
+jpm:ch80 a jpm:Chapter ; jpm:chapterNumber 80 ; rdfs:label "第80回 陳經濟竊玉偷香　李嬌兒盜財歸院"@zh ; jpm:cihuaTitle "陳經濟竊玉偷香　李嬌兒盜財歸院"@zh ; jpm:chongzhenTitle "潘金蓮售色赴東床　李嬌兒盜財歸麗院"@zh .
+jpm:ch81 a jpm:Chapter ; jpm:chapterNumber 81 ; rdfs:label "第81回 韓道國拐財倚勢　湯來保欺主背恩"@zh ; jpm:cihuaTitle "韓道國拐財倚勢　湯來保欺主背恩"@zh ; jpm:chongzhenTitle "韓道國拐財遠遁　湯來保欺主背恩"@zh .
+jpm:ch82 a jpm:Chapter ; jpm:chapterNumber 82 ; rdfs:label "第82回 潘金蓮月夜偷期　陳經濟畫樓雙羙"@zh ; jpm:cihuaTitle "潘金蓮月夜偷期　陳經濟畫樓雙羙"@zh ; jpm:chongzhenTitle "陳敬濟弄一得雙　潘金蓮熱心冷面"@zh .
+jpm:ch83 a jpm:Chapter ; jpm:chapterNumber 83 ; rdfs:label "第83回 秋菊含恨洩幽情　春梅寄柬諧佳會"@zh ; jpm:cihuaTitle "秋菊含恨洩幽情　春梅寄柬諧佳會"@zh ; jpm:chongzhenTitle "秋菊含恨泄幽情　春梅寄柬諧佳會"@zh .
+jpm:ch84 a jpm:Chapter ; jpm:chapterNumber 84 ; rdfs:label "第84回 吳月娘大鬧碧霞宮　宋公明義釋清風寨"@zh ; jpm:cihuaTitle "吳月娘大鬧碧霞宮　宋公明義釋清風寨"@zh ; jpm:chongzhenTitle "吳月娘大鬧碧霞宮　曾靜師化緣雪澗洞"@zh .
+jpm:ch85 a jpm:Chapter ; jpm:chapterNumber 85 ; rdfs:label "第85回 月娘識破金蓮姦情　薛嫂月夜賣春梅"@zh ; jpm:cihuaTitle "月娘識破金蓮姦情　薛嫂月夜賣春梅"@zh ; jpm:chongzhenTitle "吳月娘識破姦情　春梅姐不垂別淚"@zh .
+jpm:ch86 a jpm:Chapter ; jpm:chapterNumber 86 ; rdfs:label "第86回 雪娥唆打陳經濟　王婆售利嫁金蓮"@zh ; jpm:cihuaTitle "雪娥唆打陳經濟　王婆售利嫁金蓮"@zh ; jpm:chongzhenTitle "雪娥唆打陳敬濟　金蓮解渴王潮兒"@zh .
+jpm:ch87 a jpm:Chapter ; jpm:chapterNumber 87 ; rdfs:label "第87回 王婆子貪財受報　武都頭殺嫂祭兄"@zh ; jpm:cihuaTitle "王婆子貪財受報　武都頭殺嫂祭兄"@zh ; jpm:chongzhenTitle "王婆子貪財忘禍　武都頭殺嫂祭兄"@zh .
+jpm:ch88 a jpm:Chapter ; jpm:chapterNumber 88 ; rdfs:label "第88回 潘金蓮托夢守禦府　吳月娘佈施募緣僧"@zh ; jpm:cihuaTitle "潘金蓮托夢守禦府　吳月娘佈施募緣僧"@zh ; jpm:chongzhenTitle "陳敬濟感舊祭金蓮　龐大姐埋屍托張勝"@zh .
+jpm:ch89 a jpm:Chapter ; jpm:chapterNumber 89 ; rdfs:label "第89回 清明節寡婦上新墳　吳月娘誤入永福寺"@zh ; jpm:cihuaTitle "清明節寡婦上新墳　吳月娘誤入永福寺"@zh ; jpm:chongzhenTitle "清明節寡婦上新墳　永福寺夫人逢故主"@zh .
+jpm:ch90 a jpm:Chapter ; jpm:chapterNumber 90 ; rdfs:label "第90回 來旺盜拐孫雪娥　雪娥官賣守備府"@zh ; jpm:cihuaTitle "來旺盜拐孫雪娥　雪娥官賣守備府"@zh ; jpm:chongzhenTitle "來旺偷拐孫雪娥　雪娥受辱守備府"@zh .
+jpm:ch91 a jpm:Chapter ; jpm:chapterNumber 91 ; rdfs:label "第91回 孟玉樓愛嫁李衙內　李衙內怒打玉簪兒"@zh ; jpm:cihuaTitle "孟玉樓愛嫁李衙內　李衙內怒打玉簪兒"@zh ; jpm:chongzhenTitle "孟玉樓愛嫁李衙內　李衙內怒打玉簪兒"@zh .
+jpm:ch92 a jpm:Chapter ; jpm:chapterNumber 92 ; rdfs:label "第92回 陳經濟被陷嚴州府　吳月娘大鬧授官廳"@zh ; jpm:cihuaTitle "陳經濟被陷嚴州府　吳月娘大鬧授官廳"@zh ; jpm:chongzhenTitle "陳敬濟被陷嚴州府　吳月娘大鬧授官廳"@zh .
+jpm:ch93 a jpm:Chapter ; jpm:chapterNumber 93 ; rdfs:label "第93回 王杏庵仗義賙貧　任道士因財惹禍"@zh ; jpm:cihuaTitle "王杏庵仗義賙貧　任道士因財惹禍"@zh ; jpm:chongzhenTitle "王杏庵義恤貧兒　金道士孌淫少弟"@zh .
+jpm:ch94 a jpm:Chapter ; jpm:chapterNumber 94 ; rdfs:label "第94回 劉二醉毆陳經濟　洒家店雪娥為娼"@zh ; jpm:cihuaTitle "劉二醉毆陳經濟　洒家店雪娥為娼"@zh ; jpm:chongzhenTitle "大酒樓劉二撒潑　灑家店雪娥為娼"@zh .
+jpm:ch95 a jpm:Chapter ; jpm:chapterNumber 95 ; rdfs:label "第95回 平安偷盜假當物　薛嫂喬計說人情"@zh ; jpm:cihuaTitle "平安偷盜假當物　薛嫂喬計說人情"@zh ; jpm:chongzhenTitle "玳安兒竊玉成婚　吳典恩負心被辱"@zh .
+jpm:ch96 a jpm:Chapter ; jpm:chapterNumber 96 ; rdfs:label "第96回 春梅遊玩舊家池館　守備使張勝尋經濟"@zh ; jpm:cihuaTitle "春梅遊玩舊家池館　守備使張勝尋經濟"@zh ; jpm:chongzhenTitle "春梅姐游舊家池館　楊光彥作當面豺狼"@zh .
+jpm:ch97 a jpm:Chapter ; jpm:chapterNumber 97 ; rdfs:label "第97回 經濟守禦府用事　薛嫂賣花說姻親"@zh ; jpm:cihuaTitle "經濟守禦府用事　薛嫂賣花說姻親"@zh ; jpm:chongzhenTitle "假弟妹暗續鸞膠　真夫婦明諧花燭"@zh .
+jpm:ch98 a jpm:Chapter ; jpm:chapterNumber 98 ; rdfs:label "第98回 陳經濟臨清開大店　韓愛姐翠館遇情郎"@zh ; jpm:cihuaTitle "陳經濟臨清開大店　韓愛姐翠館遇情郎"@zh ; jpm:chongzhenTitle "陳敬濟臨清逢舊識　韓愛姐翠館遇情郎"@zh .
+jpm:ch99 a jpm:Chapter ; jpm:chapterNumber 99 ; rdfs:label "第99回 劉二醉罵王六兒　張勝忿殺陳經濟"@zh ; jpm:cihuaTitle "劉二醉罵王六兒　張勝忿殺陳經濟"@zh ; jpm:chongzhenTitle "劉二醉罵王六兒　張勝竊聽陳敬濟"@zh .
+jpm:ch100 a jpm:Chapter ; jpm:chapterNumber 100 ; rdfs:label "第100回 韓愛姐湖州尋父　普靜師薦拔羣冤"@zh ; jpm:cihuaTitle "韓愛姐湖州尋父　普靜師薦拔羣冤"@zh ; jpm:chongzhenTitle "韓愛姐路遇二搗鬼　普靜師幻度孝哥兒"@zh .
+
+################################
+# 六、實例：家族與社會圈層（Household）
+################################
+jpm:h_ximen a jpm:Household ; rdfs:label "西門府內宅"@zh ; rdfs:comment "全書敘事中心。以西門慶為軸心，吳月娘居正室，李嬌兒、孟玉樓、孫雪娥、潘金蓮、李瓶兒分居諸院，丫鬟龐春梅等權勢堪比主子。內宅爭寵、生子、斂財、敗落構成全書主線。"@zh .
+jpm:h_cai a jpm:Household ; rdfs:label "蔡京相府與官場"@zh ; rdfs:comment "西門慶由市井藥鋪掌櫃躍升山東理刑副千戶、正千戶的權力靠山。西門慶藉翟謙獻壽禮拜蔡京為義父，結納朱勔、宋御史、安忱、蔡狀元等，展現晚明官商勾結之實景。"@zh .
+jpm:h_brothers a jpm:Household ; rdfs:label "十弟兄幫閒圈"@zh ; rdfs:comment "第一回於玉皇廟熱結十弟兄，為清河縣典型的市井幫閒網絡。應伯爵最善插科打諢、說合買賣，西門慶死後迅即轉投張二官，盡顯世態炎涼。"@zh .
+jpm:h_shops a jpm:Household ; rdfs:label "西門商鋪與夥計"@zh ; rdfs:comment "西門慶財富積累的商業網絡。傅自新管生藥鋪，韓道國、來保管緞子鋪與南貨採辦，賁四管絨線鋪，另有放官吏債、包攬鹽引、海運湖綢，呈現晚明運河商業繁華。"@zh .
+jpm:h_brothel a jpm:Household ; rdfs:label "勾欄院落與樂戶"@zh ; rdfs:comment "西門慶與幫閒日常宴飲聽曲之所。李桂姐乃李嬌兒姪女，憑親戚與拜認乾娘出入西門內宅；鄭愛月聰慧機敏，常成市井與官場消息中轉站。"@zh .
+jpm:h_servants a jpm:Household ; rdfs:label "府中僕從與家人"@zh ; rdfs:comment "西門府運轉的毛細血管。玳安最得寵信，最終繼承家業改名西門安；來旺兒因妻宋惠蓮受辱被陷害發配；平安兒、琴童、畫童、秋菊、小玉各司其職，亦常為洩密與爭鬥關鍵。"@zh .
+jpm:h_cleric a jpm:Household ; rdfs:label "僧道尼庵與三姑六婆"@zh ; rdfs:comment "貫穿內外宅的媒介力量。王婆以「十件挨光」撮合西門慶與潘金蓮；薛嫂、文嫂說合婚嫁與私情；薛姑子、王姑子講寶卷進內宅；卷末普淨禪師於永福寺超度亡魂、幻化孝哥，收束全書因果。"@zh .
+jpm:h_kin a jpm:Household ; rdfs:label "清河親戚與鄰里"@zh ; rdfs:comment "與西門府發生宿怨、姻親或競爭關係的清河社會網絡。武大與武松構成全書復仇伏線；花子虛夫婦帶來巨額財產與李瓶兒入府；張二官在西門慶歿後接手官職與姬妾，形成結構呼應。"@zh .
+
+################################
+# 七、實例：人物（Person）
+################################
+jpm:p1 a jpm:Master ; rdfs:label "西門慶"@zh ; jpm:styleName "四泉"@zh ; jpm:socialRole "宅主／理刑千戶"@zh ; jpm:nativePlace "山東清河縣"@zh ; jpm:mentionCount 5137 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p2 a jpm:WifeConcubine ; rdfs:label "吳月娘"@zh ; jpm:styleName "正室大娘"@zh ; jpm:socialRole "正妻"@zh ; jpm:nativePlace "清河左衛吳千戶家"@zh ; jpm:mentionCount 1964 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p3 a jpm:WifeConcubine ; rdfs:label "李嬌兒"@zh ; jpm:styleName "二娘"@zh ; jpm:socialRole "二房妾室（出身麗春院）"@zh ; jpm:nativePlace "清河縣麗春院"@zh ; jpm:mentionCount 286 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p4 a jpm:WifeConcubine ; rdfs:label "孟玉樓"@zh ; jpm:styleName "三娘"@zh ; jpm:socialRole "三房妾室（原楊家寡婦）"@zh ; jpm:nativePlace "清河縣南街"@zh ; jpm:mentionCount 638 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p5 a jpm:WifeConcubine ; rdfs:label "孫雪娥"@zh ; jpm:styleName "四娘"@zh ; jpm:socialRole "四房妾室（掌廚房）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 258 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p6 a jpm:WifeConcubine ; rdfs:label "潘金蓮"@zh ; jpm:styleName "五娘"@zh ; jpm:socialRole "五房妾室（原武大妻）"@zh ; jpm:nativePlace "清河縣南門外"@zh ; jpm:mentionCount 1409 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p7 a jpm:WifeConcubine ; rdfs:label "李瓶兒"@zh ; jpm:styleName "六娘"@zh ; jpm:socialRole "六房妾室（原花子虛妻）"@zh ; jpm:nativePlace "東京開封（原梁中書妾）"@zh ; jpm:mentionCount 964 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p8 a jpm:MaidServant ; rdfs:label "龐春梅"@zh ; jpm:styleName "周守備夫人"@zh ; jpm:socialRole "潘金蓮房大丫鬟→守備夫人"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 834 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p9 a jpm:Master ; rdfs:label "陳經濟"@zh ; jpm:styleName "姑爺"@zh ; jpm:socialRole "西門大姐夫婿（東京陳洪之子）"@zh ; jpm:nativePlace "東京開封"@zh ; jpm:mentionCount 960 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p10 a jpm:WifeConcubine ; rdfs:label "西門大姐"@zh ; jpm:styleName "長女"@zh ; jpm:socialRole "西門慶原配陳氏所生女"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 495 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p11 a jpm:Master ; rdfs:label "官哥"@zh ; jpm:styleName "長子"@zh ; jpm:socialRole "西門慶與李瓶兒之子（早夭）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 107 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p12 a jpm:Master ; rdfs:label "孝哥"@zh ; jpm:styleName "遺腹子"@zh ; jpm:socialRole "吳月娘所生子→永福寺出家"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 53 ; jpm:belongsToHousehold jpm:h_ximen .
+jpm:p13 a jpm:MaidServant ; rdfs:label "玳安"@zh ; jpm:styleName "小廝頭"@zh ; jpm:socialRole "西門慶貼身小廝→繼承家業"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 857 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p14 a jpm:MaidServant ; rdfs:label "來旺"@zh ; jpm:styleName "家人"@zh ; jpm:socialRole "西門府家人（宋惠蓮夫）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 174 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p15 a jpm:MaidServant ; rdfs:label "宋惠蓮"@zh ; jpm:styleName "來旺妻"@zh ; jpm:socialRole "廚娘（與西門慶私通後自縊）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 101 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p16 a jpm:MaidServant ; rdfs:label "平安"@zh ; jpm:styleName "小廝"@zh ; jpm:socialRole "看門小廝"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 250 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p17 a jpm:MaidServant ; rdfs:label "琴童"@zh ; jpm:styleName "小廝"@zh ; jpm:socialRole "西門府小廝"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 255 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p18 a jpm:MaidServant ; rdfs:label "畫童"@zh ; jpm:styleName "小廝"@zh ; jpm:socialRole "書房小廝"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 115 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p19 a jpm:MaidServant ; rdfs:label "書童"@zh ; jpm:styleName "小廝"@zh ; jpm:socialRole "書房小廝（原蘇州人）"@zh ; jpm:nativePlace "蘇州"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p20 a jpm:MaidServant ; rdfs:label "秋菊"@zh ; jpm:styleName "丫鬟"@zh ; jpm:socialRole "潘金蓮房粗使丫鬟"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 153 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p21 a jpm:MaidServant ; rdfs:label "小玉"@zh ; jpm:styleName "丫鬟"@zh ; jpm:socialRole "吳月娘貼身丫鬟（後嫁玳安）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 255 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p22 a jpm:MaidServant ; rdfs:label "迎春"@zh ; jpm:styleName "丫鬟"@zh ; jpm:socialRole "李瓶兒房大丫鬟"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 250 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p23 a jpm:MaidServant ; rdfs:label "繡春"@zh ; jpm:styleName "丫鬟"@zh ; jpm:socialRole "李瓶兒房丫鬟"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p24 a jpm:MaidServant ; rdfs:label "蘭香"@zh ; jpm:styleName "丫鬟"@zh ; jpm:socialRole "孟玉樓房丫鬟"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 62 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p25 a jpm:MaidServant ; rdfs:label "如意兒"@zh ; jpm:styleName "奶娘"@zh ; jpm:socialRole "官哥奶娘（瓶兒死後得寵）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 135 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p26 a jpm:MaidServant ; rdfs:label "來興"@zh ; jpm:styleName "家人"@zh ; jpm:socialRole "買辦家人"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 99 ; jpm:belongsToHousehold jpm:h_servants .
+jpm:p27 a jpm:SwornBrother ; rdfs:label "應伯爵"@zh ; jpm:styleName "光侯"@zh ; jpm:socialRole "幫閒頭領・綢緞鋪破落戶"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 1033 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p28 a jpm:SwornBrother ; rdfs:label "謝希大"@zh ; jpm:styleName "子純"@zh ; jpm:socialRole "幫閒弟兄（清河衛千戶後裔）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 172 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p29 a jpm:SwornBrother ; rdfs:label "花子虛"@zh ; jpm:styleName "花二哥"@zh ; jpm:socialRole "花太監姪兒・李瓶兒前夫"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 73 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p30 a jpm:SwornBrother ; rdfs:label "祝實念"@zh ; jpm:styleName "祝麻子"@zh ; jpm:socialRole "十弟兄之一"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p31 a jpm:SwornBrother ; rdfs:label "孫天化"@zh ; jpm:styleName "孫寡嘴"@zh ; jpm:socialRole "十弟兄之一"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 9 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p32 a jpm:SwornBrother ; rdfs:label "吳典恩"@zh ; jpm:styleName "吳二哥"@zh ; jpm:socialRole "陰陽生→驛丞"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 43 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p33 a jpm:SwornBrother ; rdfs:label "常峙節"@zh ; jpm:styleName "常二哥"@zh ; jpm:socialRole "十弟兄之一（居貧守分）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p34 a jpm:SwornBrother ; rdfs:label "白賚光"@zh ; jpm:styleName "白皇親"@zh ; jpm:socialRole "十弟兄之一"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p35 a jpm:SwornBrother ; rdfs:label "卜志道"@zh ; jpm:styleName "卜兄弟"@zh ; jpm:socialRole "十弟兄之一（早卒）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 3 ; jpm:belongsToHousehold jpm:h_brothers .
+jpm:p36 a jpm:Official ; rdfs:label "蔡京"@zh ; jpm:styleName "元長"@zh ; jpm:socialRole "當朝太師（西門慶義父）"@zh ; jpm:nativePlace "東京開封"@zh ; jpm:mentionCount 61 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p37 a jpm:Official ; rdfs:label "翟謙"@zh ; jpm:styleName "雲峰"@zh ; jpm:socialRole "蔡京相府管家（關鍵中間人）"@zh ; jpm:nativePlace "東京開封"@zh ; jpm:mentionCount 72 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p38 a jpm:Official ; rdfs:label "周秀"@zh ; jpm:styleName "南軒"@zh ; jpm:socialRole "濟南兵馬守備→統制（娶春梅）"@zh ; jpm:nativePlace "山東清河"@zh ; jpm:mentionCount 61 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p39 a jpm:Official ; rdfs:label "夏延齡"@zh ; jpm:styleName "龍溪"@zh ; jpm:socialRole "山東提刑所正千戶（西門慶同僚）"@zh ; jpm:nativePlace "山東"@zh ; jpm:mentionCount 125 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p40 a jpm:Official ; rdfs:label "何永壽"@zh ; jpm:styleName "藍溪"@zh ; jpm:socialRole "山東提刑所副千戶"@zh ; jpm:nativePlace "東京"@zh ; jpm:mentionCount 101 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p41 a jpm:Official ; rdfs:label "荊忠"@zh ; jpm:styleName "南崗"@zh ; jpm:socialRole "山東兵馬都監"@zh ; jpm:nativePlace "山東"@zh ; jpm:mentionCount 45 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p42 a jpm:Official ; rdfs:label "宋喬年"@zh ; jpm:styleName "松原"@zh ; jpm:socialRole "山東巡按御史"@zh ; jpm:nativePlace "東京"@zh ; jpm:mentionCount 69 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p43 a jpm:Official ; rdfs:label "蔡蘊"@zh ; jpm:styleName "一泉"@zh ; jpm:socialRole "兩淮巡鹽御史（新科狀元）"@zh ; jpm:nativePlace "東京"@zh ; jpm:mentionCount 28 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p44 a jpm:Official ; rdfs:label "安忱"@zh ; jpm:styleName "鳳山"@zh ; jpm:socialRole "工部主事"@zh ; jpm:nativePlace "東京"@zh ; jpm:mentionCount 23 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p45 a jpm:Official ; rdfs:label "林太太"@zh ; jpm:styleName "王招宣妻"@zh ; jpm:socialRole "王招宣府遺孀（與西門慶私通）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 12 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p46 a jpm:Official ; rdfs:label "陳文昭"@zh ; jpm:styleName "東平府尹"@zh ; jpm:socialRole "東平府清官知府"@zh ; jpm:nativePlace "東平府"@zh ; jpm:mentionCount 5 ; jpm:belongsToHousehold jpm:h_cai .
+jpm:p47 a jpm:Merchant ; rdfs:label "韓道國"@zh ; jpm:styleName "韓二"@zh ; jpm:socialRole "緞子鋪大夥計（王六兒夫）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 269 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p48 a jpm:Merchant ; rdfs:label "王六兒"@zh ; jpm:styleName "韓嫂子"@zh ; jpm:socialRole "韓道國妻（西門慶外室）"@zh ; jpm:nativePlace "清河縣獅子街"@zh ; jpm:mentionCount 135 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p49 a jpm:Merchant ; rdfs:label "傅自新"@zh ; jpm:styleName "傅之新"@zh ; jpm:socialRole "生藥鋪總管夥計"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 93 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p50 a jpm:Merchant ; rdfs:label "賁四"@zh ; jpm:styleName "賁地傳"@zh ; jpm:socialRole "絨線鋪掌櫃・匠作"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 200 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p51 a jpm:Merchant ; rdfs:label "來保"@zh ; jpm:styleName "大管家"@zh ; jpm:socialRole "西門府核心管家兼採辦"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 196 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p52 a jpm:Merchant ; rdfs:label "崔本"@zh ; jpm:styleName "崔大哥"@zh ; jpm:socialRole "湖州採辦夥計"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 34 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p53 a jpm:Merchant ; rdfs:label "喬大戶"@zh ; jpm:styleName "喬皇親"@zh ; jpm:socialRole "清河富商（與西門府結親）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 141 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p54 a jpm:Merchant ; rdfs:label "苗青"@zh ; jpm:styleName "揚州惡僕"@zh ; jpm:socialRole "謀財殺主行賄西門慶者"@zh ; jpm:nativePlace "揚州"@zh ; jpm:mentionCount 59 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p55 a jpm:Courtesan ; rdfs:label "韓愛姐"@zh ; jpm:styleName "韓道國女"@zh ; jpm:socialRole "入蔡府為妾→臨清愛慕陳經濟"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 97 ; jpm:belongsToHousehold jpm:h_shops .
+jpm:p56 a jpm:Courtesan ; rdfs:label "李桂姐"@zh ; jpm:styleName "三媽女"@zh ; jpm:socialRole "麗春院名妓（李嬌兒姪女）"@zh ; jpm:nativePlace "清河縣麗春院"@zh ; jpm:mentionCount 385 ; jpm:belongsToHousehold jpm:h_brothel .
+jpm:p57 a jpm:Courtesan ; rdfs:label "吳銀兒"@zh ; jpm:styleName "吳家院"@zh ; jpm:socialRole "吳家院名妓（認李瓶兒為乾娘）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 165 ; jpm:belongsToHousehold jpm:h_brothel .
+jpm:p58 a jpm:Courtesan ; rdfs:label "鄭愛月"@zh ; jpm:styleName "鄭家院"@zh ; jpm:socialRole "鄭家院名妓（機敏善交際）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 105 ; jpm:belongsToHousehold jpm:h_brothel .
+jpm:p59 a jpm:Courtesan ; rdfs:label "鄭愛香"@zh ; jpm:styleName "鄭家院"@zh ; jpm:socialRole "鄭愛月姊"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 43 ; jpm:belongsToHousehold jpm:h_brothel .
+jpm:p60 a jpm:Courtesan ; rdfs:label "李銘"@zh ; jpm:styleName "樂工"@zh ; jpm:socialRole "麗春院樂工・小優"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 154 ; jpm:belongsToHousehold jpm:h_brothel .
+jpm:p61 a jpm:Matchmaker ; rdfs:label "王婆"@zh ; jpm:styleName "王乾娘"@zh ; jpm:socialRole "紫石街茶坊媒婆"@zh ; jpm:nativePlace "清河縣紫石街"@zh ; jpm:mentionCount 298 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p62 a jpm:Matchmaker ; rdfs:label "薛嫂"@zh ; jpm:styleName "薛媒婆"@zh ; jpm:socialRole "牙婆・官媒（說合孟玉樓等）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 239 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p63 a jpm:Matchmaker ; rdfs:label "文嫂"@zh ; jpm:styleName "文媒婆"@zh ; jpm:socialRole "串門媒婆（牽線林太太）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 99 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p64 a jpm:Cleric ; rdfs:label "薛姑子"@zh ; jpm:styleName "尼姑"@zh ; jpm:socialRole "觀音庵尼姑・宣卷講經"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 81 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p65 a jpm:Cleric ; rdfs:label "王姑子"@zh ; jpm:styleName "尼姑"@zh ; jpm:socialRole "尼姑（與薛姑子爭寵內宅）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 81 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p66 a jpm:Cleric ; rdfs:label "吳道官"@zh ; jpm:styleName "道錄司"@zh ; jpm:socialRole "玉皇廟道士（西門慶結義場主）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 53 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p67 a jpm:Cleric ; rdfs:label "胡僧"@zh ; jpm:styleName "梵僧"@zh ; jpm:socialRole "永福寺異域僧人（贈房中藥）"@zh ; jpm:nativePlace "西域"@zh ; jpm:mentionCount 42 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p68 a jpm:Cleric ; rdfs:label "普淨禪師"@zh ; jpm:styleName "高僧"@zh ; jpm:socialRole "永福寺禪師（百回超度幻化孝哥）"@zh ; jpm:nativePlace "五臺山→永福寺"@zh ; jpm:mentionCount 0 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p69 a jpm:Cleric ; rdfs:label "吳神仙"@zh ; jpm:styleName "相士"@zh ; jpm:socialRole "雲遊相士（二十九回總預言）"@zh ; jpm:nativePlace "江湖"@zh ; jpm:mentionCount 15 ; jpm:belongsToHousehold jpm:h_cleric .
+jpm:p70 a jpm:Merchant ; rdfs:label "武大"@zh ; jpm:styleName "武植"@zh ; jpm:socialRole "炊餅小販（潘金蓮前夫）"@zh ; jpm:nativePlace "陽穀縣→清河縣"@zh ; jpm:mentionCount 218 ; jpm:belongsToHousehold jpm:h_kin .
+jpm:p71 a jpm:Official ; rdfs:label "武松"@zh ; jpm:styleName "行者"@zh ; jpm:socialRole "清河都頭→二龍山好漢（手刃金蓮）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 367 ; jpm:belongsToHousehold jpm:h_kin .
+jpm:p72 a jpm:Official ; rdfs:label "吳鎧"@zh ; jpm:styleName "大舅"@zh ; jpm:socialRole "吳月娘長兄・清河左衛指揮"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 224 ; jpm:belongsToHousehold jpm:h_kin .
+jpm:p73 a jpm:Master ; rdfs:label "張二官"@zh ; jpm:styleName "張官人"@zh ; jpm:socialRole "清河富豪（西門慶死後頂補官缺納嬌兒）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 25 ; jpm:belongsToHousehold jpm:h_kin .
+jpm:p74 a jpm:Merchant ; rdfs:label "蔣竹山"@zh ; jpm:styleName "太醫"@zh ; jpm:socialRole "清河醫生（曾贅婿李瓶兒）"@zh ; jpm:nativePlace "清河縣"@zh ; jpm:mentionCount 58 ; jpm:belongsToHousehold jpm:h_kin .
+jpm:p75 a jpm:Official ; rdfs:label "李衙內"@zh ; jpm:styleName "通判子"@zh ; jpm:socialRole "嚴州知縣之子（娶孟玉樓）"@zh ; jpm:nativePlace "嚴州"@zh ; jpm:mentionCount 19 ; jpm:belongsToHousehold jpm:h_kin .
+
+################################
+# 八、人物關係三元組
+################################
+jpm:p1 jpm:husbandOf jpm:p2 .
+jpm:p1 jpm:husbandOf jpm:p3 .
+jpm:p1 jpm:husbandOf jpm:p4 .
+jpm:p1 jpm:husbandOf jpm:p5 .
+jpm:p1 jpm:husbandOf jpm:p6 .
+jpm:p1 jpm:husbandOf jpm:p7 .
+jpm:p8 jpm:servantOf jpm:p6 .
+jpm:p20 jpm:servantOf jpm:p6 .
+jpm:p22 jpm:servantOf jpm:p7 .
+jpm:p21 jpm:servantOf jpm:p2 .
+jpm:p13 jpm:servantOf jpm:p1 .
+jpm:p14 jpm:servantOf jpm:p1 .
+jpm:p16 jpm:servantOf jpm:p1 .
+jpm:p1 jpm:parentOf jpm:p10 .
+jpm:p1 jpm:parentOf jpm:p11 .
+jpm:p1 jpm:parentOf jpm:p12 .
+jpm:p7 jpm:parentOf jpm:p11 .
+jpm:p2 jpm:parentOf jpm:p12 .
+jpm:p9 jpm:husbandOf jpm:p10 .
+jpm:p1 jpm:swornBrotherOf jpm:p27 .
+jpm:p1 jpm:swornBrotherOf jpm:p28 .
+jpm:p1 jpm:swornBrotherOf jpm:p29 .
+jpm:p1 jpm:swornBrotherOf jpm:p30 .
+jpm:p1 jpm:swornBrotherOf jpm:p31 .
+jpm:p1 jpm:swornBrotherOf jpm:p32 .
+jpm:p1 jpm:swornBrotherOf jpm:p33 .
+jpm:p1 jpm:swornBrotherOf jpm:p34 .
+jpm:p29 jpm:husbandOf jpm:p7 .
+jpm:p70 jpm:husbandOf jpm:p6 .
+jpm:p71 jpm:siblingOf jpm:p70 .
+jpm:p14 jpm:husbandOf jpm:p15 .
+jpm:p47 jpm:husbandOf jpm:p48 .
+jpm:p1 jpm:affairWith jpm:p15 .
+jpm:p1 jpm:affairWith jpm:p48 .
+jpm:p1 jpm:affairWith jpm:p8 .
+jpm:p1 jpm:affairWith jpm:p56 .
+jpm:p1 jpm:affairWith jpm:p58 .
+jpm:p1 jpm:affairWith jpm:p45 .
+jpm:p1 jpm:affairWith jpm:p25 .
+jpm:p6 jpm:affairWith jpm:p9 .
+jpm:p8 jpm:affairWith jpm:p9 .
+jpm:p38 jpm:husbandOf jpm:p8 .
+jpm:p1 jpm:bribes jpm:p36 .
+jpm:p1 jpm:bribes jpm:p37 .
+jpm:p1 jpm:businessPartnerOf jpm:p47 .
+jpm:p1 jpm:businessPartnerOf jpm:p49 .
+jpm:p1 jpm:businessPartnerOf jpm:p50 .
+jpm:p1 jpm:businessPartnerOf jpm:p53 .
+jpm:p6 jpm:rivalOf jpm:p7 .
+jpm:p6 jpm:rivalOf jpm:p15 .
+jpm:p6 jpm:rivalOf jpm:p2 .
+jpm:p6 jpm:rivalOf jpm:p5 .
+jpm:p61 jpm:matchmakerFor jpm:p6 .
+jpm:p62 jpm:matchmakerFor jpm:p4 .
+jpm:p71 jpm:harms jpm:p6 .
+jpm:p6 jpm:harms jpm:p70 .
+jpm:p6 jpm:harms jpm:p11 .
+jpm:p27 jpm:businessPartnerOf jpm:p73 .
+jpm:p4 jpm:husbandOf jpm:p75 .
+jpm:p72 jpm:siblingOf jpm:p2 .
+jpm:p68 jpm:patronOf jpm:p12 .
+
+################################
+# 九、地理與空間（Place）
+################################
+jpm:pl1 a jpm:Prefecture ; rdfs:label "清河縣"@zh ; jpm:modernLocation "河北清河／山東臨清一帶"@zh ; jpm:longitude 115.67 ; jpm:latitude 37.07 .
+jpm:pl2 a jpm:Prefecture ; rdfs:label "東京開封"@zh ; jpm:modernLocation "河南開封"@zh ; jpm:longitude 114.31 ; jpm:latitude 34.8 .
+jpm:pl3 a jpm:Prefecture ; rdfs:label "東平府"@zh ; jpm:modernLocation "山東東平"@zh ; jpm:longitude 116.47 ; jpm:latitude 35.93 .
+jpm:pl4 a jpm:Prefecture ; rdfs:label "臨清碼頭"@zh ; jpm:modernLocation "山東臨清"@zh ; jpm:longitude 115.71 ; jpm:latitude 36.84 .
+jpm:pl5 a jpm:Prefecture ; rdfs:label "陽穀縣"@zh ; jpm:modernLocation "山東陽穀"@zh ; jpm:longitude 115.79 ; jpm:latitude 36.11 .
+jpm:pl6 a jpm:Prefecture ; rdfs:label "景陽岡"@zh ; jpm:modernLocation "山東陽穀張秋鎮"@zh ; jpm:longitude 115.96 ; jpm:latitude 36.1 .
+jpm:pl7 a jpm:Prefecture ; rdfs:label "揚州"@zh ; jpm:modernLocation "江蘇揚州"@zh ; jpm:longitude 119.41 ; jpm:latitude 32.39 .
+jpm:pl8 a jpm:Prefecture ; rdfs:label "湖州"@zh ; jpm:modernLocation "浙江湖州"@zh ; jpm:longitude 120.09 ; jpm:latitude 30.89 .
+jpm:pl9 a jpm:Prefecture ; rdfs:label "蘇州"@zh ; jpm:modernLocation "江蘇蘇州"@zh ; jpm:longitude 120.58 ; jpm:latitude 31.3 .
+jpm:pl10 a jpm:Prefecture ; rdfs:label "杭州"@zh ; jpm:modernLocation "浙江杭州"@zh ; jpm:longitude 120.15 ; jpm:latitude 30.28 .
+jpm:pl11 a jpm:Prefecture ; rdfs:label "泰安州（岱嶽）"@zh ; jpm:modernLocation "山東泰安泰山"@zh ; jpm:longitude 117.09 ; jpm:latitude 36.2 .
+jpm:pl12 a jpm:Prefecture ; rdfs:label "徐州"@zh ; jpm:modernLocation "江蘇徐州"@zh ; jpm:longitude 117.28 ; jpm:latitude 34.2 .
+jpm:pl13 a jpm:Prefecture ; rdfs:label "孟州"@zh ; jpm:modernLocation "河南孟州"@zh ; jpm:longitude 112.79 ; jpm:latitude 34.91 .
+jpm:pl14 a jpm:Prefecture ; rdfs:label "濟南府"@zh ; jpm:modernLocation "山東濟南"@zh ; jpm:longitude 117.12 ; jpm:latitude 36.65 .
+jpm:pl15 a jpm:Prefecture ; rdfs:label "嚴州府"@zh ; jpm:modernLocation "浙江建德梅城"@zh ; jpm:longitude 119.5 ; jpm:latitude 29.54 .
+jpm:pl16 a jpm:Prefecture ; rdfs:label "滄州"@zh ; jpm:modernLocation "河北滄州"@zh ; jpm:longitude 116.84 ; jpm:latitude 38.3 .
+jpm:pl17 a jpm:Residence ; rdfs:label "西門府正廳與後院"@zh ; jpm:modernLocation "清河縣大街（小說空間）"@zh ; jpm:longitude 115.68 ; jpm:latitude 37.08 .
+jpm:pl18 a jpm:Residence ; rdfs:label "翡翠軒"@zh ; jpm:modernLocation "西門府花園內"@zh ; jpm:longitude 115.69 ; jpm:latitude 37.09 .
+jpm:pl19 a jpm:Residence ; rdfs:label "藏春塢"@zh ; jpm:modernLocation "西門府花園雪洞"@zh ; jpm:longitude 115.69 ; jpm:latitude 37.07 .
+jpm:pl20 a jpm:Residence ; rdfs:label "葡萄架"@zh ; jpm:modernLocation "西門府花園"@zh ; jpm:longitude 115.7 ; jpm:latitude 37.08 .
+jpm:pl21 a jpm:Residence ; rdfs:label "卷棚與荷花池"@zh ; jpm:modernLocation "西門府花園"@zh ; jpm:longitude 115.68 ; jpm:latitude 37.06 .
+jpm:pl22 a jpm:Residence ; rdfs:label "紫石街武大宅"@zh ; jpm:modernLocation "清河縣紫石街"@zh ; jpm:longitude 115.65 ; jpm:latitude 37.06 .
+jpm:pl23 a jpm:Residence ; rdfs:label "獅子街花家宅與燈市"@zh ; jpm:modernLocation "清河縣獅子街"@zh ; jpm:longitude 115.66 ; jpm:latitude 37.09 .
+jpm:pl24 a jpm:Residence ; rdfs:label "周守備府"@zh ; jpm:modernLocation "清河縣守備署"@zh ; jpm:longitude 115.72 ; jpm:latitude 37.1 .
+jpm:pl25 a jpm:Residence ; rdfs:label "王招宣府"@zh ; jpm:modernLocation "清河縣"@zh ; jpm:longitude 115.64 ; jpm:latitude 37.08 .
+jpm:pl26 a jpm:Residence ; rdfs:label "蔡京太師府"@zh ; jpm:modernLocation "東京開封"@zh ; jpm:longitude 114.32 ; jpm:latitude 34.81 .
+jpm:pl27 a jpm:Shop ; rdfs:label "西門生藥鋪"@zh ; jpm:modernLocation "清河縣大街西門府門面"@zh ; jpm:longitude 115.67 ; jpm:latitude 37.08 .
+jpm:pl28 a jpm:Shop ; rdfs:label "獅子街緞子鋪"@zh ; jpm:modernLocation "清河縣獅子街"@zh ; jpm:longitude 115.66 ; jpm:latitude 37.08 .
+jpm:pl29 a jpm:Shop ; rdfs:label "解當鋪與絨線鋪"@zh ; jpm:modernLocation "清河縣大街"@zh ; jpm:longitude 115.68 ; jpm:latitude 37.07 .
+jpm:pl30 a jpm:Shop ; rdfs:label "王婆茶坊"@zh ; jpm:modernLocation "清河縣紫石街"@zh ; jpm:longitude 115.65 ; jpm:latitude 37.06 .
+jpm:pl31 a jpm:Shop ; rdfs:label "獅子樓"@zh ; jpm:modernLocation "清河縣獅子街"@zh ; jpm:longitude 115.66 ; jpm:latitude 37.1 .
+jpm:pl32 a jpm:Brothel ; rdfs:label "麗春院"@zh ; jpm:modernLocation "清河縣勾欄巷"@zh ; jpm:longitude 115.64 ; jpm:latitude 37.05 .
+jpm:pl33 a jpm:Brothel ; rdfs:label "鄭家院・吳家院"@zh ; jpm:modernLocation "清河縣勾欄巷"@zh ; jpm:longitude 115.63 ; jpm:latitude 37.05 .
+jpm:pl34 a jpm:Temple ; rdfs:label "永福寺"@zh ; jpm:modernLocation "清河縣城外"@zh ; jpm:longitude 115.74 ; jpm:latitude 37.05 .
+jpm:pl35 a jpm:Temple ; rdfs:label "玉皇廟"@zh ; jpm:modernLocation "清河縣城外"@zh ; jpm:longitude 115.62 ; jpm:latitude 37.1 .
+jpm:pl36 a jpm:Temple ; rdfs:label "觀音庵與泰山碧霞宮"@zh ; jpm:modernLocation "清河縣／泰山"@zh ; jpm:longitude 117.1 ; jpm:latitude 36.25 .
+
+################################
+# 十、世情大事（Banquet / Transaction / Litigation）
+################################
+jpm:af1 a jpm:Banquet ; rdfs:label "玉皇廟熱結十弟兄"@zh ; jpm:inChapter jpm:ch1 ; jpm:silverScale "十人份子銀數兩"@zh ; jpm:eventOutcome "西門慶建立清河幫閒社交核心"@zh ; jpm:occursAt jpm:pl35 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p27 ; jpm:involvesPerson jpm:p28 ; jpm:involvesPerson jpm:p29 .
+jpm:af2 a jpm:Litigation ; rdfs:label "王婆茶坊十件挨光與鴆殺武大案"@zh ; jpm:inChapter jpm:ch5 ; jpm:silverScale "賄賂何九叔銀十兩、縣衙打點銀數十兩"@zh ; jpm:eventOutcome "武大被害，武松告狀被駁，埋下八十七回血債"@zh ; jpm:occursAt jpm:pl22 ; jpm:occursAt jpm:pl30 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p61 ; jpm:involvesPerson jpm:p70 ; jpm:involvesPerson jpm:p71 .
+jpm:af3 a jpm:Litigation ; rdfs:label "武松獅子樓誤殺李外傳案"@zh ; jpm:inChapter jpm:ch10 ; jpm:silverScale "西門慶疏通官府上下打點"@zh ; jpm:eventOutcome "武松刺配孟州，西門慶暫脫大禍"@zh ; jpm:occursAt jpm:pl31 ; jpm:occursAt jpm:pl3 ; jpm:involvesPerson jpm:p71 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p46 .
+jpm:af4 a jpm:Transaction ; rdfs:label "花子虛分家涉訟與李瓶兒過牆運財"@zh ; jpm:inChapter jpm:ch14 ; jpm:silverScale "暗渡白銀三千兩、珠寶器玩無算"@zh ; jpm:eventOutcome "花子虛氣死，資財成為西門慶擴建花園資本"@zh ; jpm:occursAt jpm:pl23 ; jpm:occursAt jpm:pl17 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p7 ; jpm:involvesPerson jpm:p29 .
+jpm:af5 a jpm:Banquet ; rdfs:label "元宵獅子街燈市宴飲"@zh ; jpm:inChapter jpm:ch15 ; jpm:silverScale "席面燈火果酒數十兩"@zh ; jpm:eventOutcome "西門妻妾與李瓶兒共賞燈市，世俗繁華之極致"@zh ; jpm:occursAt jpm:pl23 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p2 ; jpm:involvesPerson jpm:p4 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p7 .
+jpm:af6 a jpm:Transaction ; rdfs:label "東京行賄蔡京消弭楊戩案波及"@zh ; jpm:inChapter jpm:ch17 ; jpm:silverScale "白銀五百兩＋禮品"@zh ; jpm:eventOutcome "西門慶藉翟謙搭上蔡京相府政治門路"@zh ; jpm:occursAt jpm:pl2 ; jpm:occursAt jpm:pl26 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p51 ; jpm:involvesPerson jpm:p36 ; jpm:involvesPerson jpm:p37 ; jpm:involvesPerson jpm:p9 .
+jpm:af7 a jpm:Transaction ; rdfs:label "大興土木重修花園（翡翠軒・藏春塢）"@zh ; jpm:inChapter jpm:ch19 ; jpm:silverScale "耗銀逾數千兩"@zh ; jpm:eventOutcome "建成花園核心舞台，支撐中後段數十回敘事"@zh ; jpm:occursAt jpm:pl18 ; jpm:occursAt jpm:pl19 ; jpm:occursAt jpm:pl20 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p7 ; jpm:involvesPerson jpm:p9 .
+jpm:af8 a jpm:Banquet ; rdfs:label "雪夜賞梅・吳月娘燒夜香感夫"@zh ; jpm:inChapter jpm:ch21 ; jpm:silverScale "家宴金華酒果饌"@zh ; jpm:eventOutcome "夫妻冰釋前嫌，確立吳月娘內宅正室地位"@zh ; jpm:occursAt jpm:pl17 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p2 ; jpm:involvesPerson jpm:p4 ; jpm:involvesPerson jpm:p6 .
+jpm:af9 a jpm:Litigation ; rdfs:label "陷害來旺兒偷盜公案與宋惠蓮自縊"@zh ; jpm:inChapter jpm:ch26 ; jpm:silverScale "假銀作證＋提刑縣衙打點"@zh ; jpm:eventOutcome "來旺發配徐州，宋惠蓮含冤自縊，潘金蓮大勝"@zh ; jpm:occursAt jpm:pl17 ; jpm:occursAt jpm:pl1 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p14 ; jpm:involvesPerson jpm:p15 .
+jpm:af10 a jpm:Banquet ; rdfs:label "翡翠軒戲水與葡萄架避暑宴"@zh ; jpm:inChapter jpm:ch27 ; jpm:silverScale "冰鎮瓜果酒饌"@zh ; jpm:eventOutcome "李瓶兒懷孕得寵，潘金蓮借醉爭寵，矛盾激化"@zh ; jpm:occursAt jpm:pl18 ; jpm:occursAt jpm:pl20 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p7 ; jpm:involvesPerson jpm:p8 .
+jpm:af11 a jpm:Transaction ; rdfs:label "東京押送生辰綱・買授理刑副千戶"@zh ; jpm:inChapter jpm:ch30 ; jpm:silverScale "壽禮蟒衣玉帶＋數百兩打點"@zh ; jpm:eventOutcome "蔡京空名劄付授西門慶山東理刑副千戶"@zh ; jpm:occursAt jpm:pl2 ; jpm:occursAt jpm:pl26 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p36 ; jpm:involvesPerson jpm:p37 ; jpm:involvesPerson jpm:p51 .
+jpm:af12 a jpm:Banquet ; rdfs:label "官哥滿月慶宴與開張獅子街緞子鋪"@zh ; jpm:inChapter jpm:ch31 ; jpm:silverScale "開鋪資本數千兩・戲酒賀禮盈門"@zh ; jpm:eventOutcome "生子加官雙喜臨門，西門府達全書鼎盛頂點"@zh ; jpm:occursAt jpm:pl17 ; jpm:occursAt jpm:pl28 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p7 ; jpm:involvesPerson jpm:p11 ; jpm:involvesPerson jpm:p47 ; jpm:involvesPerson jpm:p27 .
+jpm:af13 a jpm:Transaction ; rdfs:label "包攬三萬引官鹽與臨清碼頭南貨採辦"@zh ; jpm:inChapter jpm:ch48 ; jpm:silverScale "投入本銀二萬餘兩"@zh ; jpm:eventOutcome "藉巡鹽御史蔡蘊提前支鹽，暴利翻倍"@zh ; jpm:occursAt jpm:pl4 ; jpm:occursAt jpm:pl7 ; jpm:occursAt jpm:pl8 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p43 ; jpm:involvesPerson jpm:p51 ; jpm:involvesPerson jpm:p47 ; jpm:involvesPerson jpm:p52 .
+jpm:af14 a jpm:Litigation ; rdfs:label "苗青殺主千兩行賄枉法案"@zh ; jpm:inChapter jpm:ch47 ; jpm:silverScale "受賄白銀一千兩"@zh ; jpm:eventOutcome "西門慶與夏提刑枉法開脫兇手，引來御史彈劾"@zh ; jpm:occursAt jpm:pl1 ; jpm:occursAt jpm:pl7 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p39 ; jpm:involvesPerson jpm:p54 ; jpm:involvesPerson jpm:p42 .
+jpm:af15 a jpm:Banquet ; rdfs:label "永福寺遇胡僧・獲贈房中秘藥"@zh ; jpm:inChapter jpm:ch49 ; jpm:silverScale "齋僧設宴數十兩"@zh ; jpm:eventOutcome "胡僧贈百粒春藥並戒勿多服，伏下死亡總因"@zh ; jpm:occursAt jpm:pl34 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p67 .
+jpm:af16 a jpm:Banquet ; rdfs:label "雪獅子撲殺官哥與李瓶兒豪華大喪"@zh ; jpm:inChapter jpm:ch62 ; jpm:silverScale "喪儀僧道祭席耗銀數千兩"@zh ; jpm:eventOutcome "官哥夭折、瓶兒病逝，全書由盛轉衰大關目"@zh ; jpm:occursAt jpm:pl17 ; jpm:occursAt jpm:pl34 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p7 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p11 ; jpm:involvesPerson jpm:p2 .
+jpm:af17 a jpm:Transaction ; rdfs:label "赴東京賀壽晉升理刑正千戶"@zh ; jpm:inChapter jpm:ch70 ; jpm:silverScale "進京送禮盤纏逾千兩"@zh ; jpm:eventOutcome "西門慶升任正千戶，結交朱勔何永壽，勢焰極盛"@zh ; jpm:occursAt jpm:pl2 ; jpm:occursAt jpm:pl26 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p36 ; jpm:involvesPerson jpm:p37 ; jpm:involvesPerson jpm:p40 .
+jpm:af18 a jpm:Banquet ; rdfs:label "七十九回元宵連日宴樂與脫陽暴亡"@zh ; jpm:inChapter jpm:ch79 ; jpm:silverScale "連日酒席與喪葬開支"@zh ; jpm:eventOutcome "西門慶三十三歲暴亡，同日遺腹子孝哥誕生"@zh ; jpm:occursAt jpm:pl17 ; jpm:occursAt jpm:pl23 ; jpm:involvesPerson jpm:p1 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p2 ; jpm:involvesPerson jpm:p12 .
+jpm:af19 a jpm:Transaction ; rdfs:label "張二官買補千戶缺・接盤西門舊業"@zh ; jpm:inChapter jpm:ch80 ; jpm:silverScale "花銀買補官缺並納李嬌兒"@zh ; jpm:eventOutcome "應伯爵轉投張二官，世態炎涼畢現"@zh ; jpm:occursAt jpm:pl1 ; jpm:involvesPerson jpm:p73 ; jpm:involvesPerson jpm:p27 ; jpm:involvesPerson jpm:p3 .
+jpm:af20 a jpm:Litigation ; rdfs:label "武松歸清河殺嫂祭兄案"@zh ; jpm:inChapter jpm:ch87 ; jpm:silverScale "詐稱一百兩銀買娶金蓮"@zh ; jpm:eventOutcome "潘金蓮、王婆伏誅，武松上二龍山，血債得報"@zh ; jpm:occursAt jpm:pl22 ; jpm:occursAt jpm:pl1 ; jpm:involvesPerson jpm:p71 ; jpm:involvesPerson jpm:p6 ; jpm:involvesPerson jpm:p61 .
+jpm:af21 a jpm:Litigation ; rdfs:label "陳經濟嚴州涉訟與臨清開大店"@zh ; jpm:inChapter jpm:ch92 ; jpm:silverScale "敗盡家資・借貸開張"@zh ; jpm:eventOutcome "陳經濟徹底淪落，終在守備府為張勝所殺"@zh ; jpm:occursAt jpm:pl15 ; jpm:occursAt jpm:pl4 ; jpm:involvesPerson jpm:p9 ; jpm:involvesPerson jpm:p4 ; jpm:involvesPerson jpm:p75 ; jpm:involvesPerson jpm:p8 .
+jpm:af22 a jpm:Banquet ; rdfs:label "靖康戰亂・永福寺普淨超度與孝哥出家"@zh ; jpm:inChapter jpm:ch100 ; jpm:silverScale "家產交與玳安（西門安）承襲"@zh ; jpm:eventOutcome "普淨幻化點醒吳月娘，孝哥出家，百回歸於空幻"@zh ; jpm:occursAt jpm:pl34 ; jpm:occursAt jpm:pl1 ; jpm:involvesPerson jpm:p2 ; jpm:involvesPerson jpm:p12 ; jpm:involvesPerson jpm:p68 ; jpm:involvesPerson jpm:p13 .
+
+################################
+# 十一、專題實例（Event / Scheme / Artifact / SongCi / Omen / Commentary / Variant / Gap）
+################################
+jpm:e1 a jpm:Event ; rdfs:label "景陽岡武松打虎・熱結十弟兄"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "開場"@zh ; jpm:inChapter jpm:ch1 ; rdfs:comment "詞話本以武松打虎、潘金蓮嫁武大開篇；崇禎本以西門慶玉皇廟熱結十弟兄起首，拉開清河縣世情大幕。"@zh .
+jpm:e2 a jpm:Event ; rdfs:label "簾下遇西門・王婆設茶坊計"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "私情"@zh ; jpm:inChapter jpm:ch2 ; rdfs:comment "潘金蓮叉簾墜竿打中西門慶，王婆提出「潘驢鄧小閒」與「十分光」計策，促成二人私通。"@zh .
+jpm:e3 a jpm:Event ; rdfs:label "鄆哥鬧茶坊・鴆殺武大郎"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "命案"@zh ; jpm:inChapter jpm:ch5 ; rdfs:comment "武大捉姦被西門慶踢傷，潘金蓮與王婆、西門慶合謀以砒霜毒殺武大，賄賂何九叔火化滅跡。"@zh .
+jpm:e4 a jpm:Event ; rdfs:label "薛嫂說親・娶孟玉樓入府"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "婚嫁"@zh ; jpm:inChapter jpm:ch7 ; rdfs:comment "西門慶經薛嫂說合，娶寡婦孟玉樓為三娘，得其帶入的財產與南床、四季衣裳。"@zh .
+jpm:e5 a jpm:Event ; rdfs:label "潘金蓮入門為五娘"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "婚嫁"@zh ; jpm:inChapter jpm:ch9 ; rdfs:comment "武大百日後，西門慶悄悄娶潘金蓮入門居第五房，丫鬟龐春梅撥與金蓮使喚。"@zh .
+jpm:e6 a jpm:Event ; rdfs:label "武松獅子樓誤殺李外傳"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "官司"@zh ; jpm:inChapter jpm:ch10 ; rdfs:comment "武松告官不准，奔獅子樓尋西門慶復仇，誤打死皂隸李外傳，被刺配孟州。"@zh .
+jpm:e7 a jpm:Event ; rdfs:label "西門慶梳攏李桂姐"@zh ; jpm:eventYear "政和二年"@zh ; jpm:eventType "宴飲"@zh ; jpm:inChapter jpm:ch11 ; rdfs:comment "西門慶於麗春院梳攏李嬌兒姪女李桂姐，連日宿院飲酒，引出內宅嫉妒風波。"@zh .
+jpm:e8 a jpm:Event ; rdfs:label "李瓶兒過牆密約・花子虛氣死"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "私情"@zh ; jpm:inChapter jpm:ch13 ; rdfs:comment "花子虛因分家官司入獄，李瓶兒託西門慶打點並私運銀兩物什過牆，子虛出獄後氣病身亡。"@zh .
+jpm:e9 a jpm:Event ; rdfs:label "元宵獅子街燈市・翡翠軒私會"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "宴飲"@zh ; jpm:inChapter jpm:ch15 ; rdfs:comment "元宵佳節燈市繁華，李瓶兒邀西門家諸婦觀燈，為其歸嫁西門慶鋪墊。"@zh .
+jpm:e10 a jpm:Event ; rdfs:label "楊戩事敗波及・東京行賄蔡京"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "賄賂"@zh ; jpm:inChapter jpm:ch17 ; rdfs:comment "親家陳洪受楊戩案牽連，西門慶派來保、來旺星夜赴東京，重金賄賂蔡京管家翟謙消災。"@zh .
+jpm:e11 a jpm:Event ; rdfs:label "李瓶兒招贅蔣竹山・復歸西門府"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "婚嫁"@zh ; jpm:inChapter jpm:ch19 ; rdfs:comment "李瓶兒久候西門慶不至，錯嫁庸醫蔣竹山；西門慶使人痛打竹山逐之，終納李瓶兒為六娘。"@zh .
+jpm:e12 a jpm:Event ; rdfs:label "花園大興土木・藏春塢落成"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "營建"@zh ; jpm:inChapter jpm:ch19 ; rdfs:comment "西門慶以李瓶兒所攜巨資重修大花園，建翡翠軒、藏春塢、葡萄架、卷棚，成為日後諸多情節核心舞台。"@zh .
+jpm:e13 a jpm:Event ; rdfs:label "燒夜香月娘感夫・妻妾重修舊好"@zh ; jpm:eventYear "政和三年"@zh ; jpm:eventType "內宅"@zh ; jpm:inChapter jpm:ch21 ; rdfs:comment "吳月娘因勸夫納瓶兒反遭冷落，雪夜後院燒香禱祝，西門慶聞之動容，夫妻重歸於好。"@zh .
+jpm:e14 a jpm:Event ; rdfs:label "宋惠蓮私通・來旺兒遭陷發配"@zh ; jpm:eventYear "政和四年"@zh ; jpm:eventType "爭寵"@zh ; jpm:inChapter jpm:ch25 ; rdfs:comment "來旺妻宋惠蓮得西門慶寵愛，觸怒潘金蓮；金蓮挑唆西門慶陷害來旺刺配徐州，惠蓮含恨自縊。"@zh .
+jpm:e15 a jpm:Event ; rdfs:label "翡翠軒戲水・葡萄架醉鬧"@zh ; jpm:eventYear "政和四年"@zh ; jpm:eventType "宴飲"@zh ; jpm:inChapter jpm:ch27 ; rdfs:comment "盛夏避暑花園，李瓶兒已有身孕，潘金蓮借機在葡萄架爭寵逞強，內宅權力天平開始傾斜。"@zh .
+jpm:e16 a jpm:Event ; rdfs:label "李瓶兒生子官哥・西門慶加官副千戶"@zh ; jpm:eventYear "政和四年"@zh ; jpm:eventType "加官"@zh ; jpm:inChapter jpm:ch30 ; rdfs:comment "來保押生辰綱赴東京獻蔡京，蔡京批委西門慶為山東理刑副千戶；同日李瓶兒生子官哥，雙喜臨門，西門家勢達至鼎盛。"@zh .
+jpm:e17 a jpm:Event ; rdfs:label "西門慶上任提刑所・納賄斷案"@zh ; jpm:eventYear "政和四年"@zh ; jpm:eventType "官司"@zh ; jpm:inChapter jpm:ch34 ; rdfs:comment "西門慶坐堂理刑，一面結交同僚夏提刑，一面受託徇私枉法，以權謀財。"@zh .
+jpm:e18 a jpm:Event ; rdfs:label "王六兒私通・韓道國掌緞子鋪"@zh ; jpm:eventYear "政和四年"@zh ; jpm:eventType "商業"@zh ; jpm:inChapter jpm:ch38 ; rdfs:comment "西門慶勾搭夥計韓道國之妻王六兒，資助韓道國夫婦置宅管鋪，商務與私情徹底合流。"@zh .
+jpm:e19 a jpm:Event ; rdfs:label "苗青殺主案・受賄枉法開脫"@zh ; jpm:eventYear "政和五年"@zh ; jpm:eventType "官司"@zh ; jpm:inChapter jpm:ch47 ; rdfs:comment "揚州僕人苗青謀財殺主苗天秀，賄賂西門慶與夏提刑千兩銀子得以開脫，引來清議與御史參劾。"@zh .
+jpm:e20 a jpm:Event ; rdfs:label "胡僧贈春藥・伏下殞命禍根"@zh ; jpm:eventYear "政和五年"@zh ; jpm:eventType "果報"@zh ; jpm:inChapter jpm:ch49 ; rdfs:comment "西門慶於永福寺遇異域胡僧，獲贈百粒房中秘藥，胡僧戒其「不可多服」，為七十九回縱慾暴亡埋下總伏筆。"@zh .
+jpm:e21 a jpm:Event ; rdfs:label "雪獅子撲殺官哥・李瓶兒染病"@zh ; jpm:eventYear "政和五年"@zh ; jpm:eventType "爭寵"@zh ; jpm:inChapter jpm:ch59 ; rdfs:comment "潘金蓮蓄養白貓「雪獅子」並以紅綃裹肉訓練，貓撲官哥致其驚風夭折，李瓶兒悲痛成疾。"@zh .
+jpm:e22 a jpm:Event ; rdfs:label "李瓶兒病逝・大辦豪華喪儀"@zh ; jpm:eventYear "政和五年"@zh ; jpm:eventType "喪葬"@zh ; jpm:inChapter jpm:ch62 ; rdfs:comment "李瓶兒臨終託孤囑咐西門慶，病逝後西門慶極盡奢華請僧道超度、官紳致祭，全書由盛轉衰的重大轉折點。"@zh .
+jpm:e23 a jpm:Event ; rdfs:label "結納林太太・私通王招宣府"@zh ; jpm:eventYear "政和六年"@zh ; jpm:eventType "私情"@zh ; jpm:inChapter jpm:ch69 ; rdfs:comment "西門慶藉文嫂牽線私通王招宣遺孀林太太，並收其子王三官為義子，進一步滲透勳貴舊族。"@zh .
+jpm:e24 a jpm:Event ; rdfs:label "西門慶晉升正千戶・赴東京謁蔡京"@zh ; jpm:eventYear "政和六年"@zh ; jpm:eventType "加官"@zh ; jpm:inChapter jpm:ch70 ; rdfs:comment "西門慶進京公幹兼拜謝太師，補任理刑正千戶，與何千戶搭檔，權勢達於頂峰。"@zh .
+jpm:e25 a jpm:Event ; rdfs:label "潘金蓮與如意兒爭寵・西門慶縱慾"@zh ; jpm:eventYear "政和六年"@zh ; jpm:eventType "爭寵"@zh ; jpm:inChapter jpm:ch75 ; rdfs:comment "李瓶兒死後，奶娘如意兒得寵，潘金蓮大鬧內宅並與吳月娘正面衝突，家宅秩序全面鬆動。"@zh .
+jpm:e26 a jpm:Event ; rdfs:label "西門慶貪慾服藥暴亡・遺生孝哥"@zh ; jpm:eventYear "政和七年"@zh ; jpm:eventType "敗亡"@zh ; jpm:inChapter jpm:ch79 ; rdfs:comment "西門慶連日赴宴行樂，潘金蓮誤投過量胡僧春藥，西門慶脫陽暴死（年三十三歲）；同日吳月娘生遺腹子孝哥。"@zh .
+jpm:e27 a jpm:Event ; rdfs:label "樹倒猢猻散・應伯爵改投張二官"@zh ; jpm:eventYear "政和七年"@zh ; jpm:eventType "世情"@zh ; jpm:inChapter jpm:ch80 ; rdfs:comment "西門慶屍骨未寒，李嬌兒捲財歸院轉嫁張二官，應伯爵極力撮合張二官頂補西門慶官缺。"@zh .
+jpm:e28 a jpm:Event ; rdfs:label "潘金蓮陳經濟私通敗露・賣逐春梅"@zh ; jpm:eventYear "政和七年"@zh ; jpm:eventType "內宅"@zh ; jpm:inChapter jpm:ch85 ; rdfs:comment "潘金蓮、龐春梅與女婿陳經濟私通事發，吳月娘發賣春梅入周守備府（後扶正為夫人），並將潘金蓮逐回王婆家發賣。"@zh .
+jpm:e29 a jpm:Event ; rdfs:label "武松報仇手刃潘金蓮王婆"@zh ; jpm:eventYear "政和七年"@zh ; jpm:eventType "復仇"@zh ; jpm:inChapter jpm:ch87 ; rdfs:comment "武松遇赦歸清河，詐稱買娶潘金蓮，設武大靈位剖心祭兄，並殺王婆，投奔二龍山落草。"@zh .
+jpm:e30 a jpm:Event ; rdfs:label "孟玉樓改嫁李衙內・孫雪娥遭賣"@zh ; jpm:eventYear "政和八年"@zh ; jpm:eventType "婚嫁"@zh ; jpm:inChapter jpm:ch91 ; rdfs:comment "孟玉樓審時度勢改嫁知縣之子李衙內得保晚景；孫雪娥被拐賣淪落倡門，終為周守備府所辱自縊。"@zh .
+jpm:e31 a jpm:Event ; rdfs:label "陳經濟落魄入守備府・被張勝所殺"@zh ; jpm:eventYear "宣和年間"@zh ; jpm:eventType "敗亡"@zh ; jpm:inChapter jpm:ch99 ; rdfs:comment "陳經濟敗盡家產，投靠已貴為夫人的龐春梅，復與春梅私通，終被府中張勝所殺；春梅亦縱慾暴卒。"@zh .
+jpm:e32 a jpm:Event ; rdfs:label "金兵南下・普淨超度・孝哥出家"@zh ; jpm:eventYear "靖康年間"@zh ; jpm:eventType "果報"@zh ; jpm:inChapter jpm:ch100 ; rdfs:comment "金兵南侵，吳月娘攜孝哥避亂永福寺；普淨禪師點化亡魂，顯出孝哥乃西門慶託生，月娘大悟捨子出家，家業交與玳安（西門安）承襲。"@zh .
+jpm:sc1 a jpm:Scheme ; rdfs:label "王婆十件挨光計"@zh ; jpm:schemeType "撮合私通"@zh ; jpm:inChapter jpm:ch3 ; rdfs:comment "王婆開列「做壽衣」十步挨光之計，以借房、買酒、反鎖房門步步設局，促成西門慶與潘金蓮成姦。"@zh ; jpm:eventOutcome "金蓮墮入圈套，開啟全書禍端。"@zh .
+jpm:sc2 a jpm:Scheme ; rdfs:label "砒霜鴆殺武大・賄賂何九叔"@zh ; jpm:schemeType "謀害滅口"@zh ; jpm:inChapter jpm:ch5 ; rdfs:comment "藉煎藥之機以砒霜毒殺武大，西門慶出銀十兩封口團頭何九叔，匆忙燒化屍骨。"@zh ; jpm:eventOutcome "何九叔暗留骨殖作證，伏下日後武松復仇。"@zh .
+jpm:sc3 a jpm:Scheme ; rdfs:label "賄通縣官推翻武松狀詞"@zh ; jpm:schemeType "官場關節"@zh ; jpm:inChapter jpm:ch9 ; rdfs:comment "西門慶遣來保送銀賄賂清河知縣及吏典，批駁武松告狀「無屍無證」，使冤案不得伸。"@zh ; jpm:eventOutcome "逼使武松鋌而走險，獅子樓誤殺李外傳被配孟州。"@zh .
+jpm:sc4 a jpm:Scheme ; rdfs:label "私運花家資財過牆"@zh ; jpm:schemeType "轉移財產"@zh ; jpm:inChapter jpm:ch14 ; rdfs:comment "乘花子虛涉訟入獄，李瓶兒將三千兩銀子與細軟珠寶自牆頭暗渡西門府。"@zh ; jpm:eventOutcome "花子虛家產掏空氣死，成為西門府擴建花園之巨資。"@zh .
+jpm:sc5 a jpm:Scheme ; rdfs:label "計打蔣竹山逐出獅子街"@zh ; jpm:schemeType "霸產奪妻"@zh ; jpm:inChapter jpm:ch19 ; rdfs:comment "西門慶指使地痞魯華等詐稱討債，於藥鋪砸店痛打蔣竹山並告官，迫使李瓶兒休夫。"@zh ; jpm:eventOutcome "蔣竹山狼狽出走，李瓶兒重歸西門府為六娘。"@zh .
+jpm:sc6 a jpm:Scheme ; rdfs:label "陷害來旺兒偷盜發配"@zh ; jpm:schemeType "內宅爭寵"@zh ; jpm:inChapter jpm:ch26 ; rdfs:comment "潘金蓮妒宋惠蓮得寵，挑唆西門慶以假銀假鉛陷害來旺兒行刺偷盜，賄通官府刺配徐州。"@zh ; jpm:eventOutcome "來旺被逐，宋惠蓮含恨自縊，金蓮剪除眼中釘。"@zh .
+jpm:sc7 a jpm:Scheme ; rdfs:label "生辰綱獻禮拜蔡京為義父"@zh ; jpm:schemeType "官場鑽營"@zh ; jpm:inChapter jpm:ch30 ; rdfs:comment "西門慶備極品壽禮、蟒衣玉帶遣來保進京送蔡京生辰綱，託翟謙引薦拜太師為乾父。"@zh ; jpm:eventOutcome "空名劄付填寫姓名，一躍授山東理刑副千戶。"@zh .
+jpm:sc8 a jpm:Scheme ; rdfs:label "馴貓「雪獅子」撲殺官哥"@zh ; jpm:schemeType "內宅爭寵"@zh ; jpm:inChapter jpm:ch59 ; rdfs:comment "潘金蓮蓄養白貓「雪獅子」，平日以紅綃裹生肉令貓撲食；伺官哥穿紅衫臥床時放貓撲抓。"@zh ; jpm:eventOutcome "官哥受驚發搐夭折，李瓶兒鬱結致死。"@zh .
+jpm:sc9 a jpm:Scheme ; rdfs:label "苗青千金行賄脫罪"@zh ; jpm:schemeType "貪贓枉法"@zh ; jpm:inChapter jpm:ch47 ; rdfs:comment "僕人苗青謀殺家主苗天秀，轉託樂三以千兩銀賄通西門慶與夏提刑，改判船家替死。"@zh ; jpm:eventOutcome "公理淪喪，引來山東巡按曾御史與宋御史風聞參劾。"@zh .
+jpm:sc10 a jpm:Scheme ; rdfs:label "買通宋御史與蔡府消弭彈劾"@zh ; jpm:schemeType "官場傾軋"@zh ; jpm:inChapter jpm:ch48 ; rdfs:comment "曾御史彈劾西門慶貪贓，西門慶速遣人赴京走蔡京門路，反將清官曾御史貶黜。"@zh ; jpm:eventOutcome "西門慶安然無恙，清河官場更無忌憚。"@zh .
+jpm:sc11 a jpm:Scheme ; rdfs:label "藏春塢偷藏金蓮・挑撥月娘"@zh ; jpm:schemeType "私情遮掩"@zh ; jpm:inChapter jpm:ch82 ; rdfs:comment "西門慶死後，金蓮與女婿陳經濟私通，以龐春梅望風遮掩，並藉機頂撞正室吳月娘。"@zh ; jpm:eventOutcome "終因秋菊告發敗露，春梅被賣、金蓮被逐。"@zh .
+jpm:sc12 a jpm:Scheme ; rdfs:label "張二官借應伯爵全面接盤"@zh ; jpm:schemeType "世態炎涼"@zh ; jpm:inChapter jpm:ch80 ; rdfs:comment "西門慶才卒，應伯爵即牽線張二官花銀買補理刑千戶缺、納李嬌兒為妾、接手舊人脈。"@zh ; jpm:eventOutcome "清河縣重演一個新的「西門府」，結構首尾相映。"@zh .
+jpm:a1 a jpm:Artifact ; rdfs:label "胡僧房中秘藥（紅丸與藥膏）"@zh ; jpm:artifactType "藥材"@zh ; jpm:inChapter jpm:ch49 ; rdfs:comment "永福寺胡僧所贈，百粒丸藥配以銀托子，戒不可多服。第七十九回潘金蓮求歡過量投藥，直接導致西門慶脫陽暴亡。"@zh .
+jpm:a2 a jpm:Artifact ; rdfs:label "銀兩・金錠・當票與鹽引"@zh ; jpm:artifactType "貨幣商票"@zh ; jpm:inChapter jpm:ch30 ; rdfs:comment "全書精確記錄明代白銀流通體系：自幾分碎銀買菜至數千兩買官、三萬引官鹽資本，構成「白銀帝國」的文學賬簿。"@zh .
+jpm:a3 a jpm:Artifact ; rdfs:label "金蓮繡花紅睡鞋"@zh ; jpm:artifactType "服飾"@zh ; jpm:inChapter jpm:ch28 ; rdfs:comment "貫穿第二十八回「陳經濟因鞋戲金蓮」的關鍵物件，既是情慾象徵，亦成為金蓮與陳經濟私通的導火索。"@zh .
+jpm:a4 a jpm:Artifact ; rdfs:label "紫金嵌寶簪與壽字簪"@zh ; jpm:artifactType "珠寶首飾"@zh ; jpm:inChapter jpm:ch16 ; rdfs:comment "花家舊藏宮中流出珍寶，李瓶兒贈與西門慶及諸妻妾，引發潘金蓮強烈嫉妒與攀比。"@zh .
+jpm:a5 a jpm:Artifact ; rdfs:label "蟒衣玉帶與理刑千戶印信"@zh ; jpm:artifactType "官服儀仗"@zh ; jpm:inChapter jpm:ch31 ; rdfs:comment "蔡京賜予與朝廷頒授的官服牌坊，標誌西門慶由商入官的身份躍升。"@zh .
+jpm:a6 a jpm:Artifact ; rdfs:label "雪獅子白貓"@zh ; jpm:artifactType "寵物異物"@zh ; jpm:inChapter jpm:ch59 ; rdfs:comment "波斯種白毛黑額貓，經潘金蓮以紅綃裹肉馴養，成為驚殺官哥的隱蔽兇器。"@zh .
+jpm:a7 a jpm:Artifact ; rdfs:label "金華酒・南酒・竹葉青・茉莉花茶"@zh ; jpm:artifactType "酒饌茶飲"@zh ; jpm:inChapter jpm:ch15 ; rdfs:comment "全書詳寫晚明飲食文化，如燒鴨、螃蟹、玫瑰餅、胡桃夾、金華酒與各色果茶，堪稱明代食貨百科。"@zh .
+jpm:a8 a jpm:Artifact ; rdfs:label "螺鈿大理石大床"@zh ; jpm:artifactType "家具器用"@zh ; jpm:inChapter jpm:ch7 ; rdfs:comment "價值六十兩白銀的蘇州工藝拔步床，展現晚明江南手工業品沿運河北上山東的奢華消費。"@zh .
+jpm:a9 a jpm:Artifact ; rdfs:label "《宣和遺事》・佛經與寶卷"@zh ; jpm:artifactType "典籍文書"@zh ; jpm:inChapter jpm:ch39 ; rdfs:comment "內宅女眷聽講《金剛科儀》《五祖黃梅寶卷》等民間宗教文本，折射晚明市民信仰。"@zh .
+jpm:a10 a jpm:Artifact ; rdfs:label "翡翠軒・葡萄架・藏春塢"@zh ; jpm:artifactType "園林建築"@zh ; jpm:inChapter jpm:ch19 ; rdfs:comment "李瓶兒出資擴建的私家園林空間，既是宴飲賞雪之處，也是全書隱秘衝突的物質載體。"@zh .
+jpm:a11 a jpm:Artifact ; rdfs:label "砒霜與何九叔所留骨殖"@zh ; jpm:artifactType "罪證物證"@zh ; jpm:inChapter jpm:ch5 ; rdfs:comment "鴆殺武大的毒藥與暗藏的酥黑骨頭、銀兩，構成武松復仇案的核心物證鏈。"@zh .
+jpm:a12 a jpm:Artifact ; rdfs:label "生辰綱百寶禮單"@zh ; jpm:artifactType "禮物契據"@zh ; jpm:inChapter jpm:ch55 ; rdfs:comment "含金壽字酒壺、玉桃杯、蟒緞、玉帶與古玩字畫，見證官商賄賂的禮制化運作。"@zh .
+jpm:poem1 a jpm:SongCi ; rdfs:label "開篇詞·四貪詞（酒色財氣）"@zh ; jpm:inChapter jpm:ch1 ; jpm:poemContent "酒色財氣四般物，世人誰不愛貪圖？\n丈夫隻手把吳鈎，欲斬萬人頭。\n如何鐵石打成心性，卻為花柔？\n請看項籍並劉季，一似使人愁。\n只因撞著虞姬戚氏，豪傑都休！"@zh .
+jpm:poem2 a jpm:SongCi ; rdfs:label "二八佳人體似酥（崇禎本開篇詩）"@zh ; jpm:inChapter jpm:ch1 ; jpm:poemContent "二八佳人體似酥，腰間仗劍斬愚夫。\n雖然不見人頭落，暗裡教君骨髓枯。"@zh .
+jpm:poem3 a jpm:SongCi ; rdfs:label "山坡羊·潘金蓮思春"@zh ; jpm:inChapter jpm:ch8 ; jpm:poemContent "想當初，結髮相守；到如今，恩愛成仇。\n恨只恨，當初錯配了這短命的囚。\n每日價，獨守空房淚暗流。"@zh .
+jpm:poem4 a jpm:SongCi ; rdfs:label "落梅風·賞雪飲酒"@zh ; jpm:inChapter jpm:ch21 ; jpm:poemContent "密飄飄彤雲布，冷颼颼朔風吹，\n半空中撒下瑤花碎。\n深院裡圍爐斟綠蟻，醉醺醺管甚人間世。"@zh .
+jpm:poem5 a jpm:SongCi ; rdfs:label "悼李瓶兒挽詩"@zh ; jpm:inChapter jpm:ch62 ; jpm:poemContent "堪嘆紅顏命不長，一朝雲散楚臺旁。\n香魂杳杳歸何處，空留遺恨滿高堂。"@zh .
+jpm:poem6 a jpm:SongCi ; rdfs:label "百回總結警世詩"@zh ; jpm:inChapter jpm:ch100 ; jpm:poemContent "閒閱遺書思惘然，誰知天道有循環。\n西門豪橫難存嗣，敬濟顛狂定被殲。\n樓月善良終有壽，瓶梅淫佚早歸泉。\n可憐數口無依托，唯有哀鴻哭野田。"@zh .
+jpm:omen1 a jpm:Omen ; rdfs:label "吳神仙冰鑑相面：西門慶「目下雖有奇遇，只恐三十三歲災星照命」"@zh ; jpm:inChapter jpm:ch29 ; jpm:omenFulfilled "第七十九回西門慶果於三十三歲正月縱慾暴亡"@zh .
+jpm:omen2 a jpm:Omen ; rdfs:label "吳神仙相潘金蓮：「月孛星臨，主生淫慾之禍，終遭血光」"@zh ; jpm:inChapter jpm:ch29 ; jpm:omenFulfilled "第八十七回被武松手刃於王婆家"@zh .
+jpm:omen3 a jpm:Omen ; rdfs:label "吳神仙相李瓶兒：「刑剋子息，壽數難長」"@zh ; jpm:inChapter jpm:ch29 ; jpm:omenFulfilled "官哥夭折、瓶兒六十二回病逝"@zh .
+jpm:omen4 a jpm:Omen ; rdfs:label "吳神仙相孟玉樓：「主有兩重夫君，晚景優游」"@zh ; jpm:inChapter jpm:ch29 ; jpm:omenFulfilled "第九十一回改嫁李衙內安享晚年"@zh .
+jpm:omen5 a jpm:Omen ; rdfs:label "吳神仙相龐春梅：「必配貴夫，生子封贈，然亦不長壽」"@zh ; jpm:inChapter jpm:ch29 ; jpm:omenFulfilled "入周守備府扶正生子，百回終以縱慾暴卒"@zh .
+jpm:omen6 a jpm:Omen ; rdfs:label "胡僧贈藥戒語：「切不可多服，恐傷元氣」"@zh ; jpm:inChapter jpm:ch49 ; jpm:omenFulfilled "第七十九回潘金蓮誤投三丸，西門慶脫陽而亡"@zh .
+jpm:omen7 a jpm:Omen ; rdfs:label "花子虛鬼魂索命託夢李瓶兒"@zh ; jpm:inChapter jpm:ch61 ; jpm:omenFulfilled "李瓶兒病勢沉重、六十二回撒手人寰"@zh .
+jpm:omen8 a jpm:Omen ; rdfs:label "普淨禪師永福寺幻化：孝哥乃西門慶託生"@zh ; jpm:inChapter jpm:ch100 ; jpm:omenFulfilled "吳月娘大悟，捨孝哥隨禪師出家，法名明悟"@zh .
+jpm:cmt1 a jpm:Commentary ; jpm:commenterName "欣欣子"@zh ; jpm:commentsOn jpm:ch1 ; jpm:commentText "竊謂蘭陵笑笑生作《金瓶梅傳》，寄意於時俗，蓋有謂也。人有七情，憂鬱為甚；上智之士，與化俱生，霧散而冰裂，是故不必言矣。"@zh .
+jpm:cmt2 a jpm:Commentary ; jpm:commenterName "東吳弄珠客"@zh ; jpm:commentsOn jpm:ch1 ; jpm:commentText "讀《金瓶梅》而生憐憫心者，菩薩也；生畏懼心者，君子也；生歡喜心者，小人也；生效法心者，乃禽獸耳。"@zh .
+jpm:cmt3 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch1 ; jpm:commentText "《金瓶梅》是一部《史記》也。然而《史記》有獨傳，有合傳，卻是分開做的；《金瓶梅》卻是一百回共成一傳，而千百人皆在其中。"@zh .
+jpm:cmt4 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch1 ; jpm:commentText "作《金瓶梅》者，必曾於患難窮愁、人情世故、一一經歷過，入世最深，方能為眾腳色摹神也。"@zh .
+jpm:cmt5 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch19 ; jpm:commentText "花園是《金瓶梅》一部大眼目，寫其盛則在花園，寫其淫則在花園，寫其敗落荒蕪亦在花園。"@zh .
+jpm:cmt6 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch29 ; jpm:commentText "第二十九回吳神仙相面，乃作者自下全部總批，把百回結局一時說破，偏令看官不覺其漏。"@zh .
+jpm:cmt7 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch59 ; jpm:commentText "金蓮害官哥，純用冷筆、暗筆，只寫其平日如何馴貓，至是日一撲而斃，毒極巧極，真化工之筆。"@zh .
+jpm:cmt8 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch62 ; jpm:commentText "瓶兒之死，是西門慶盛極而衰之大關目。此前寫熱鬧，此後漸入冷落，如秋氣已至，草木漸黃。"@zh .
+jpm:cmt9 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch79 ; jpm:commentText "西門慶死於七十九回，尚餘二十一回寫其家敗人亡，正是「炎涼」二字真精神；若至七十九回便住，則只是半部書耳。"@zh .
+jpm:cmt10 a jpm:Commentary ; jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch100 ; jpm:commentText "至百回幻化孝哥，乃作者無可奈何之慈悲，以空結色，令千古貪夫淫婦猛然回頭。"@zh .
+jpm:var1 a jpm:VariantReading ; rdfs:label "第一回開篇結構"@zh ; jpm:inChapter jpm:ch1 ; jpm:cihuaReading "《新刻金瓶梅詞話》以《四貪詞》、項羽虞姬與劉邦戚夫人入話，接景陽岡武松打虎、潘金蓮嫁武大，完全承接《水滸傳》敘事。"@zh ; jpm:chongzhenReading "《新刻繡像批評金瓶梅》刪去入話與武松打虎長段，改以呂純陽詩起首，首寫「西門慶熱結十弟兄，武二郎冷遇親哥嫂」。"@zh .
+jpm:var2 a jpm:VariantReading ; rdfs:label "回目句式與風格"@zh ; jpm:inChapter jpm:ch1 ; jpm:cihuaReading "詞話本回目往往長短不齊、不求工對（如「景陽岡武松打虎 潘金蓮嫌夫賣風月」），且多用山東方言與「囬」等俗體字。"@zh ; jpm:chongzhenReading "崇禎本全面整飭百回回目為工整對偶（如「西門慶熱結十弟兄 武二郎冷遇親哥嫂」），奠定清代張竹坡評本回目基礎。"@zh .
+jpm:var3 a jpm:VariantReading ; rdfs:label "第五十三至五十七回補配差異"@zh ; jpm:inChapter jpm:ch53 ; jpm:cihuaReading "萬曆詞話本第53–57回語言風格與前後略異，學界多認為萬曆刊刻時曾有補配，保留較多江南吳語與說唱套語。"@zh ; jpm:chongzhenReading "崇禎本對該五回文字有較多潤飾刪削，使前後文氣更趨統一。"@zh .
+jpm:var4 a jpm:VariantReading ; rdfs:label "詞曲韻文存刪"@zh ; jpm:inChapter jpm:ch79 ; jpm:cihuaReading "詞話本夾雜大量完整明代散曲套數、寶卷、說唱韻文與俚語，字數較多（約87萬字）。"@zh ; jpm:chongzhenReading "崇禎本刪削大量冗長詞曲與重複套話，精簡敘事節奏，同時補入部分人物心理與細節描寫（約78萬字）。"@zh .
+jpm:var5 a jpm:VariantReading ; rdfs:label "結尾與評語層次"@zh ; jpm:inChapter jpm:ch100 ; jpm:cihuaReading "詞話本無回評夾批，結尾樸直收束於永福寺超度與孝哥出家。"@zh ; jpm:chongzhenReading "崇禎本附精刻繡像二百幅及眉批回評，張竹坡本更在此基礎上增寫《讀法》百餘條與詳密夾批。"@zh .
+jpm:gap1 a jpm:EditionGap ; rdfs:label "萬曆丁巳刊《新刻金瓶梅詞話》（日本日光山慈眼堂／大安影印本）"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "《金瓶梅》現存最早完整刊本。站內已先收錄中文維基文庫轉錄純文本，後續可直接導入古本原刻影印頁做逐字校勘與異體字存真。"@zh .
+jpm:gap2 a jpm:EditionGap ; rdfs:label "日本德山毛利家棲息堂藏萬曆《金瓶梅詞話》"@zh ; jpm:gapAvailability "僅在線瀏覽"@zh ; rdfs:comment "海內外存世三部半萬曆詞話本之一，與大安本、慈眼堂本存在字句剜改異文，極具版本校勘價值。"@zh .
+jpm:gap3 a jpm:EditionGap ; rdfs:label "明崇禎刊《新刻繡像批評金瓶梅》（北大／首都圖書館／日本內閣文庫藏本）"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "崇禎本是從詞話本向文人案頭小說轉型的關鍵版本，原刻眉批與二百幅崇禎版畫對研究明末小說批評史與物質文化極為重要。"@zh .
+jpm:gap4 a jpm:EditionGap ; rdfs:label "清康熙乙亥《皋鶴堂批評第一奇書金瓶梅》（張竹坡評本初刻）"@zh ; jpm:gapAvailability "可獲影印"@zh ; rdfs:comment "張竹坡評本為清代最通行之《金瓶梅》定本，其評點體系媲美金聖歎評《水滸》、毛宗崗評《三國》，為本體論「評點彙」與「讀金瓶梅法」的核心文獻來源。"@zh .
+jpm:gap5 a jpm:EditionGap ; rdfs:label "明萬曆寫本／沈德符《萬曆野獲編》所記抄本殘存文獻"@zh ; jpm:gapAvailability "存世稀見"@zh ; rdfs:comment "萬曆中葉《金瓶梅》最初以抄本流傳於袁宏道、董其昌、謝肇淛、沈德符等文人圈中，相關筆記是考證成書年代與作者（蘭陵笑笑生）的一手史料。"@zh .

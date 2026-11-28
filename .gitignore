@@ -1,0 +1,14 @@
+# 中间态 OCR 原始识别结果（合并版入库 texts/*_OCR.txt）
+texts/ocr/
+
+# 日志与临时
+texts/_fetch.log
+books_manifest.json
+
+# 系统
+Thumbs.db
+.DS_Store
+
+# 构建/调试临时产物
+.build/
+tools/_extracted_meta.json

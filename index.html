@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金瓶梅本體論 | The Plum in the Golden Vase Ontology</title>
+<script src="./assets/tailwind.js"></script>
+<script src="./assets/echarts.min.js"></script>
+<script src="./data/jpm-data.js"></script>
+<script src="./data/jpm-topics.js"></script>
+<script src="./text.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+  body { font-family: 'Noto Serif SC', "Songti SC", "STSong", serif; background: #f7f3e9; color: #2b2b2b; }
+  .ancient-border { border: 1px solid #8b4513; background: #fffdf5; }
+  .ink-title { color: #3a1c00; border-bottom: 2px double #8b4513; }
+  .nav-item { transition: all 0.2s; }
+  .nav-item:hover { background: #f0e6d2; color: #8b0000; }
+  .nav-item.active { background: #8b0000; color: #fffdf5; }
+  .chapter-item:hover { background: #f5ead6; cursor: pointer; }
+  .comment-text { color: #8b0000; font-size: 0.9em; font-style: italic; }
+  .entity-tag { background: #e8d8b8; padding: 2px 6px; border-radius: 3px; cursor: pointer; margin: 0 2px; }
+  .entity-tag:hover { background: #d4b888; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #c9b896; padding: 8px; text-align: left; }
+  th { background: #f0e6d2; }
+  pre { white-space: pre-wrap; word-wrap: break-word; background: #f5f0e6; padding: 15px; border-radius: 4px; font-family: 'Noto Serif SC', serif; }
+  .scrollbar::-webkit-scrollbar { width: 8px; }
+  .scrollbar::-webkit-scrollbar-track { background: #f0e6d2; }
+  .scrollbar::-webkit-scrollbar-thumb { background: #8b4513; border-radius: 4px; }
+  .ancient-text p { text-indent: 2em; margin-bottom: 1em; line-height: 2; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex h-screen overflow-hidden">
+  <!-- 側欄導航 -->
+  <div class="w-64 bg-[#fffdf5] border-r border-[#8b4513] flex flex-col overflow-y-auto scrollbar">
+    <div class="p-4 border-b border-[#c9b896] text-center">
+      <h1 class="text-2xl font-bold ink-title pb-2">金瓶梅本體論</h1>
+      <p class="text-xs text-[#5a3a1a] mt-1">The Plum in the Golden Vase Ontology</p>
+      <p class="text-xs text-[#8b6914] mt-1">OWL 2 DL 知識圖譜 · 純靜態站</p>
+    </div>
+
+    <!-- 閱讀入門 -->
+    <div class="p-2">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">閱讀入門</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="home" onclick="showView('home')">卷首 · 總覽</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="reader" onclick="showView('reader')">版本閱讀</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" onclick="location.href='corpus.html'">多版本語料庫</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="cast" onclick="showView('cast')">人物群譜</div>
+    </div>
+
+    <!-- 實體八志 -->
+    <div class="p-2">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">實體八志</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="persons" onclick="showView('persons')">人物志</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="households" onclick="showView('households')">宅第勢力志</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="places" onclick="showView('places')">地理空間志</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="affairs" onclick="showView('affairs')">宴飲公案錄</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="events" onclick="showView('events')">事件譜</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="schemes" onclick="showView('schemes')">爭寵權謀譜</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="artifacts" onclick="showView('artifacts')">器物食貨譜</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="poems" onclick="showView('poems')">詞曲戲文鈔</div>
+    </div>
+
+    <!-- 版本與考據 -->
+    <div class="p-2">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">版本與考據</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="versions" onclick="showView('versions')">版本譜</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" onclick="location.href='gaps.html'">古本缺口清單</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="variants" onclick="showView('variants')">異文對勘</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="comments" onclick="showView('comments')">評點彙</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="historical" onclick="showView('historical')">借宋寫明辨</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="omens" onclick="showView('omens')">夢兆果報錄</div>
+    </div>
+
+    <!-- 研究與外延 -->
+    <div class="p-2">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">研究與外延</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="scholars" onclick="showView('scholars')">點評與學者</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="readmethod" onclick="showView('readmethod')">讀金瓶梅法</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="academic" onclick="showView('academic')">金學論索引</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="adaptations" onclick="showView('adaptations')">續書與譯本</div>
+    </div>
+
+    <!-- 可視化工具 -->
+    <div class="p-2">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">可視化工具</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="relation-graph" onclick="showView('relation-graph')">人物關係網</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="map" onclick="showView('map')">清河運河輿圖</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="query" onclick="showView('query')">本體查詢</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="statistics" onclick="showView('statistics')">統計譜</div>
+    </div>
+
+    <!-- 本體規範 -->
+    <div class="p-2 mb-4">
+      <h3 class="text-sm font-bold text-[#8b0000] px-2 py-1">本體規範</h3>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="ontology" onclick="showView('ontology')">OWL本體規範</div>
+      <div class="nav-item px-4 py-2 rounded cursor-pointer" data-view="about" onclick="showView('about')">關於項目</div>
+    </div>
+  </div>
+
+  <!-- 主內容區 -->
+  <div class="flex-1 overflow-y-auto scrollbar p-6" id="main-content"></div>
+</div>
+
+<script>
+const data = JPM_DATA;
+const TOP = (typeof JPM_TOPICS !== 'undefined') ? JPM_TOPICS : {};
+let currentView = 'home';
+let currentChapter = 1;
+let currentEdition = 'cihua';
+
+function personIdByName(name) {
+  const p = data.persons.find(x => x.name === name);
+  return p ? p.id : null;
+}
+
+const relations = [];
+if (TOP.relationsExtra) {
+  for (const r of TOP.relationsExtra) {
+    const s = personIdByName(r.subjectName), o = personIdByName(r.objectName);
+    if (s && o) relations.push({ subject: s, predicate: r.predicate, object: o });
+  }
+}
+
+const PRED_LABEL = {
+  husbandOf: '夫妻／妻妾',
+  servantOf: '服侍／主僕',
+  parentOf: '親子',
+  siblingOf: '兄弟姊妹',
+  swornBrotherOf: '結義十弟兄',
+  affairWith: '私通／情愛',
+  patronOf: '靠山／點化',
+  bribes: '行賄／依附',
+  businessPartnerOf: '合夥經商',
+  rivalOf: '爭寵／宿怨',
+  matchmakerFor: '作媒牽線',
+  harms: '加害／報仇'
+};
+
+const householdsData = TOP.households || [];
+const eventsData = TOP.events || [];
+const schemesData = TOP.schemes || [];
+const artifactsData = TOP.artifacts || [];
+const poemsData = TOP.poems || [];
+const omensData = TOP.omens || [];
+const commentsData = TOP.commentsExtra || [];
+const variantsData = TOP.variantsExtra || [];
+const historicalData = TOP.historical || [];
+const editionsExtra = TOP.editionsExtra || [];
+
+function showView(viewName) {
+  currentView = viewName;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === viewName);
+  });
+  const content = document.getElementById('main-content');
+  switch (viewName) {
+    case 'home': renderHome(content); break;
+    case 'reader': renderReader(content); break;
+    case 'cast': renderCast(content); break;
+    case 'persons': renderPersons(content); break;
+    case 'households': renderHouseholds(content); break;
+    case 'places': renderPlaces(content); break;
+    case 'affairs': renderAffairs(content); break;
+    case 'events': renderEvents(content); break;
+    case 'schemes': renderSchemes(content); break;
+    case 'artifacts': renderArtifacts(content); break;
+    case 'poems': renderPoems(content); break;
+    case 'versions': renderVersions(content); break;
+    case 'variants': renderVariants(content); break;
+    case 'comments': renderComments(content); break;
+    case 'historical': renderHistorical(content); break;
+    case 'omens': renderOmens(content); break;
+    case 'scholars': renderScholars(content); break;
+    case 'readmethod': renderReadMethod(content); break;
+    case 'academic': renderAcademic(content); break;
+    case 'adaptations': renderAdaptations(content); break;
+    case 'relation-graph': renderRelationGraph(content); break;
+    case 'map': renderMap(content); break;
+    case 'query': renderQuery(content); break;
+    case 'statistics': renderStatistics(content); break;
+    case 'ontology': renderOntology(content); break;
+    case 'about': renderAbout(content); break;
+    default: renderHome(content);
+  }
+  content.scrollTop = 0;
+}
+
+function renderHome(el) {
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold ink-title pb-4 mb-4">金瓶梅本體論</h1>
+        <p class="text-xl text-[#5a3a1a]">百回世情 · 雙本對讀 · ${data.persons.length}核心人物 · ${householdsData.length}社會圈層 · OWL 2 DL 知識圖譜</p>
+        <p class="text-sm text-[#8b6914] mt-2">基於《金瓶梅》專屬本體構建（前綴 jpm:） · 純前端靜態站 · 預留古本與評本擴充</p>
+      </div>
+
+      <div class="ancient-border p-6 rounded-lg mb-6">
+        <h2 class="text-xl font-bold text-[#8b0000] mb-4">📖 項目概述</h2>
+        <p class="mb-3">本項目以明代蘭陵笑笑生《金瓶梅》為核心，針對晚明市井、內宅、商貿與官場結構設計獨立的 <strong>OWL 2 DL 領域本體</strong>（<code>jpm:</code>），圍繞「酒、色、財、氣」與「宅第—市井—官場」雙軸，系統建模人物圈層、家族宅第、清河與大運河空間、宴飲公案、銀兩貨殖、爭寵權謀、器物食貨、詞曲戲文與夢兆果報。</p>
+        <p class="mb-3">首批已抓取並入庫公版全文近 <strong>199 萬字</strong>：包含明萬曆丁巳刊《新刻金瓶梅詞話》100 回、明崇禎刊《新刻繡像批評金瓶梅》100 回、清丁耀亢《續金瓶梅》64 回與卷首序跋；支持站內雙版本即時切換閱讀、語料庫並排對讀及 LCS 逐字異文比對，同時於「古本缺口清單」預留後續導入大安本、日光山慈眼堂本、崇禎原刻眉批與張竹坡皋鶴堂評本之架構。</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="ancient-border p-4 rounded">
+          <h3 class="font-bold text-[#8b0000] mb-2">📚 已入庫公版語料</h3>
+          <ul class="text-sm space-y-1">
+            <li>• 萬曆詞話本（100回 · 約 87.1 萬字）</li>
+            <li>• 崇禎繡像本（100回 · 約 76.0 萬字）</li>
+            <li>• 續金瓶梅（64回 · 約 35.9 萬字）</li>
+            <li>• 卷首序跋輯錄（東吳弄珠客序等）</li>
+            <li>• 預留接入：古本影印 OCR、張竹坡評本</li>
+          </ul>
+        </div>
+        <div class="ancient-border p-4 rounded">
+          <h3 class="font-bold text-[#8b0000] mb-2">🗂️ 專屬本體實體</h3>
+          <ul class="text-sm space-y-1">
+            <li>• 核心人物 ${data.persons.length} 人（分屬 9 大角色子類、實測詞話本提及頻次）</li>
+            <li>• 家族與社會圈層 ${householdsData.length} 類 · 關係網絡 ${relations.length} 條</li>
+            <li>• 地理與宅第空間 ${data.places.length} 處（府縣・園林・商鋪・勾欄・寺觀）</li>
+            <li>• 宴飲／交易／公案 ${data.affairs.length} 宗 · 大事年表 ${eventsData.length} 件</li>
+            <li>• 爭寵權謀 ${schemesData.length} 條 · 器物食貨 ${artifactsData.length} 件 · 詞曲 ${poemsData.length} 首 · 夢兆 ${omensData.length} 條</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ancient-border p-6 rounded-lg mb-6">
+        <h2 class="text-xl font-bold text-[#8b0000] mb-4">🎯 核心功能</h2>
+        <div class="grid grid-cols-3 gap-3 text-sm">
+          <div>• 詞話／崇禎雙版本閱讀</div><div>• 多版本語料庫並排對讀</div><div>• 人物群譜與關係力導向圖</div>
+          <div>• 清河與大運河輿地示意圖</div><div>• 宴飲／銀兩／公案實錄</div><div>• 本體實體多維過濾查詢</div>
+          <div>• 詞話 vs 崇禎 LCS 異文比對</div><div>• 借宋寫明社會史考辨</div><div>• 吳神仙相面與果報檢索</div>
+          <div>• 全文詞頻與圈層統計譜</div><div>• OWL 2 DL (.ttl) 本體下載</div><div>• 古本缺口與導入追蹤</div>
+        </div>
+      </div>
+
+      <div class="text-center text-sm text-[#8b6914]">
+        <p>東吳弄珠客序云：讀《金瓶梅》而生憐憫心者，菩薩也；生畏懼心者，君子也。</p>
+        <p class="mt-2">從左側導航欄開始探索 →</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderReader(el) {
+  const chapter = data.chapters.find(c => c.id === currentChapter) || data.chapters[0];
+  const isCz = currentEdition === 'chongzhen';
+  const textMap = isCz ? CHAPTER_TEXT_CZ : CHAPTER_TEXT;
+  const chapterText = textMap[currentChapter] || { title: chapter.title, text: '<p>本回暫無正文。</p>' };
+  const edLabel = isCz ? '崇禎繡像本' : '萬曆詞話本';
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-4">版本閱讀</h1>
+      <div class="flex flex-wrap gap-2 mb-4 items-center">
+        <label class="font-bold">選擇版本：</label>
+        <select id="edition-select" class="border border-[#c9b896] rounded px-2 py-1 bg-white" onchange="currentEdition=this.value;showView('reader')">
+          <option value="cihua" ${!isCz?'selected':''}>萬曆丁巳詞話本（100回全）</option>
+          <option value="chongzhen" ${isCz?'selected':''}>明崇禎繡像本（100回全）</option>
+        </select>
+        <span class="text-sm text-[#8b6914] ml-auto">第 ${currentChapter} 回 / 共 100 回</span>
+        <span class="text-sm text-[#006400] ml-2">✓ 公版完整正文（${edLabel}）</span>
+        <a href="corpus.html#ed=${currentEdition}&c=${currentChapter}" class="text-sm text-[#8b0000] underline ml-3">多版本並排對讀 →</a>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4">
+        <div class="col-span-1 ancient-border rounded p-2 overflow-y-auto scrollbar" style="max-height: 75vh">
+          <h3 class="font-bold text-[#8b0000] mb-2 text-center">百回回目（${edLabel}）</h3>
+          ${data.chapters.map(c => `
+            <div class="chapter-item px-2 py-1 text-xs rounded ${c.id===currentChapter?'bg-[#f0e6d2] font-bold':''}" onclick="currentChapter=${c.id};showView('reader')">
+              第${c.id}回 ${isCz ? c.czTitle : c.title}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="col-span-3 ancient-border rounded p-6" style="max-height:75vh; overflow-y:auto">
+          <h2 class="text-xl font-bold text-center mb-2">第${chapter.id}回 ${chapterText.title}</h2>
+          <div class="mb-4 p-2 bg-[#f5f0e6] rounded text-xs text-[#5a3a1a] border-l-4 border-[#8b0000]">
+            <strong>異本回目對照：</strong>
+            詞話本「${chapter.title}」 ｜ 崇禎本「${chapter.czTitle}」
+          </div>
+          <div class="text-lg leading-loose ancient-text">
+            ${chapterText.text}
+          </div>
+          <div class="flex justify-between mt-8 pt-4 border-t border-[#c9b896]">
+            <button class="px-4 py-2 bg-[#f0e6d2] rounded hover:bg-[#e8d8b8] disabled:opacity-50"
+                    ${currentChapter===1?'disabled':''} onclick="currentChapter--;showView('reader')">← 上一回</button>
+            <span class="text-sm text-[#8b6914] pt-2">${edLabel} · 蘭陵笑笑生原著</span>
+            <button class="px-4 py-2 bg-[#f0e6d2] rounded hover:bg-[#e8d8b8] disabled:opacity-50"
+                    ${currentChapter===100?'disabled':''} onclick="currentChapter++;showView('reader')">下一回 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCast(el) {
+  const groups = [
+    { name:"西門府一妻五妾", members:["吳月娘","李嬌兒","孟玉樓","孫雪娥","潘金蓮","李瓶兒"] },
+    { name:"金瓶梅三核心女子", members:["潘金蓮","李瓶兒","龐春梅"] },
+    { name:"玉皇廟十弟兄", members:["西門慶","應伯爵","謝希大","花子虛","祝實念","孫天化","吳典恩","常峙節","白賚光","卜志道"] },
+    { name:"府中核心丫鬟小廝", members:["龐春梅","玳安","秋菊","小玉","迎春","繡春","來旺","宋惠蓮","平安","琴童","畫童","書童"] },
+    { name:"東京與山東官場靠山", members:["蔡京","翟謙","周秀","夏延齡","何永壽","荊忠","宋喬年","蔡蘊","安忱"] },
+    { name:"商鋪夥計與外室", members:["韓道國","王六兒","傅自新","賁四","來保","崔本","喬大戶","苗青"] },
+    { name:"勾欄院落名妓", members:["李桂姐","吳銀兒","鄭愛月","鄭愛香","李銘"] },
+    { name:"三姑六婆與僧道方士", members:["王婆","薛嫂","文嫂","薛姑子","王姑子","吳道官","胡僧","吳神仙","普淨禪師"] }
+  ];
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-6">人物群譜</h1>
+      <div class="grid grid-cols-2 gap-4">
+        ${groups.map(g => `
+          <div class="ancient-border p-4 rounded">
+            <h3 class="text-lg font-bold text-[#8b0000] mb-3 text-center border-b border-[#c9b896] pb-2">${g.name}</h3>
+            <div class="flex flex-wrap gap-2 justify-center">
+              ${g.members.map(m => `<span class="entity-tag text-base">${m}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderPersons(el) {
+  const hhNames = [...new Set(data.persons.map(p => p.household))];
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-4">人物志</h1>
+      <div class="text-sm text-[#8b6914] mb-4">共收錄核心人物 ${data.persons.length} 人，按宅第與社會圈層分類；提及次數由萬曆詞話本 87 萬字全文實測統計。</div>
+      ${hhNames.map(h => `
+        <div class="mb-6">
+          <h3 class="text-lg font-bold text-[#8b0000] mb-3 border-b border-[#c9b896] pb-1">${h}</h3>
+          <table>
+            <thead><tr><th>姓名</th><th>稱謂／字號</th><th>本體類</th><th>身份職役</th><th>籍貫</th><th>詞話本提及</th></tr></thead>
+            <tbody>
+              ${data.persons.filter(p => p.household === h).map(p => `
+                <tr>
+                  <td class="font-bold">${p.name}</td>
+                  <td>${p.style || '-'}</td>
+                  <td><code class="text-xs">jpm:${p.owlClass}</code></td>
+                  <td>${p.role}</td>
+                  <td>${p.nativePlace}</td>
+                  <td>${p.mentionCount}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderHouseholds(el) {
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">宅第勢力志</h1>
+      <p class="text-sm text-[#8b6914] mb-5">共 ${householdsData.length} 大宅第與社會圈層，構成《金瓶梅》「內宅—市井—商貿—官場」四維網絡。</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${householdsData.map(h => `
+          <div class="ancient-border p-5 rounded" style="border-left:6px solid ${h.color}">
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="text-xl font-bold" style="color:${h.color}">${h.name}</h3>
+              <span class="text-xs text-[#8b6914]">${h.period}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-sm mb-3">
+              <div><span class="font-bold">核心人物：</span>${h.leader}</div>
+              <div><span class="font-bold">空間據點：</span>${h.location}</div>
+              <div><span class="font-bold">人員規模：</span>${h.scale}</div>
+              <div><span class="font-bold">經濟基礎：</span>${h.wealth}</div>
+            </div>
+            <p class="text-sm mb-3">${h.desc}</p>
+            <div class="flex flex-wrap gap-1">${(h.members||[]).map(n => `<span class="entity-tag text-xs">${n}</span>`).join('')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function renderPlaces(el) {
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-6">地理空間志</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">共收錄 ${data.places.length} 處空間節點，涵蓋宏觀大運河城鎮（清河、東京、臨清、揚州、湖州）與微觀宅第空間（翡翠軒、藏春塢、葡萄架、麗春院、永福寺）。</p>
+      <table>
+        <thead><tr><th>名稱</th><th>空間層級</th><th>OWL 子類</th><th>今地／小說位置</th><th>坐標</th></tr></thead>
+        <tbody>
+          ${data.places.map(p => `
+            <tr>
+              <td class="font-bold">${p.name}</td>
+              <td>${p.level}</td>
+              <td><code class="text-xs">jpm:${p.owlClass}</code></td>
+              <td>${p.modernLocation}</td>
+              <td>${p.coord.length ? p.coord.join(', ') : '-'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAffairs(el) {
+  const kinds = [...new Set(data.affairs.map(a => a.kind))];
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">宴飲公案錄</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">共收錄 ${data.affairs.length} 宗核心世情大事，對應本體三大事件子類：<code>jpm:Banquet</code>（宴飲喪儀）、<code>jpm:Transaction</code>（銀兩貨殖與賄賂）、<code>jpm:Litigation</code>（官司公案）。</p>
+      <div class="flex flex-wrap gap-2 mb-4 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterAffairs('')">全部</button>
+        ${kinds.map(k => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterAffairs('${k}')">${k}</button>`).join('')}
+      </div>
+      <div class="space-y-3" id="affairs-list">
+        ${data.affairs.map(a => {
+          const places = a.placeIds.map(pid => data.places.find(p => p.id === pid)?.name).filter(Boolean).join('、');
+          const people = a.keyPersonIds.map(pid => data.persons.find(p => p.id === pid)?.name).filter(Boolean);
+          return `
+          <div class="ancient-border p-4 rounded affair-item" data-kind="${a.kind}">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="text-lg font-bold text-[#8b0000]">${a.name}</h3>
+              <span class="text-xs px-2 py-0.5 bg-[#f0e6d2] text-[#5a3a1a] rounded">${a.kind} · 第 ${a.chapter} 回</span>
+            </div>
+            <div class="text-sm mb-1"><span class="font-bold">空間地點：</span>${places}</div>
+            <div class="text-sm mb-1"><span class="font-bold">銀兩規模：</span>${a.silver}</div>
+            <div class="text-sm mb-2"><span class="font-bold">結果影響：</span>${a.result}</div>
+            <div class="flex flex-wrap gap-1">${people.map(n => `<span class="entity-tag text-xs">${n}</span>`).join('')}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  window.filterAffairs = (k) => {
+    document.querySelectorAll('.affair-item').forEach(x => x.style.display = (!k || x.dataset.kind === k) ? '' : 'none');
+  };
+}
+
+function renderEvents(el) {
+  const list = eventsData.slice().sort((a, b) => a.chapter - b.chapter);
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">事件譜</h1>
+      <p class="text-sm text-[#8b6914] mb-4">共 ${list.length} 件關鍵情節，自第一回武松打虎、熱結十弟兄至第一百回永福寺幻化孝哥，按回次排列。</p>
+      <div class="flex flex-wrap gap-2 mb-4 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterEvents('')">全部</button>
+        ${[...new Set(list.map(e => e.type))].map(t => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterEvents('${t}')">${t}</button>`).join('')}
+      </div>
+      <div class="relative border-l-2 border-[#c9b896] ml-3 pl-6 space-y-4">
+        ${list.map(e => `
+          <div class="event-item" data-type="${e.type}">
+            <div class="flex items-baseline gap-3 flex-wrap">
+              <span class="text-[#8b0000] font-bold">第${e.chapter}回</span>
+              <span class="font-bold text-lg">${e.name}</span>
+              <span class="text-xs text-[#8b6914]">${e.year} · ${e.place}</span>
+              <span class="text-xs px-2 py-0.5 bg-[#f0e6d2] text-[#5a3a1a] rounded">${e.type}</span>
+            </div>
+            <p class="text-sm mt-1">${e.desc}</p>
+            <div class="flex flex-wrap gap-1 mt-1">${(e.persons||[]).map(n => `<span class="entity-tag text-xs">${n}</span>`).join('')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  window.filterEvents = (type) => {
+    document.querySelectorAll('.event-item').forEach(x => x.style.display = (!type || x.dataset.type === type) ? '' : 'none');
+  };
+}
+
+function renderSchemes(el) {
+  const types = [...new Set(schemesData.map(s => s.type || '其他'))];
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">爭寵權謀譜</h1>
+      <p class="text-sm text-[#8b6914] mb-4">共 ${schemesData.length} 條內宅爭寵、市井設局與官場鑽營權謀。</p>
+      <div class="flex flex-wrap gap-2 mb-4 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterScheme('')">全部</button>
+        ${types.map(t => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterScheme('${t}')">${t}</button>`).join('')}
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${schemesData.map(s => `
+          <div class="ancient-border p-4 rounded scheme-item" data-type="${s.type||'其他'}">
+            <div class="flex items-baseline justify-between mb-1">
+              <h3 class="font-bold text-[#8b0000] text-lg">${s.name}</h3>
+              <span class="text-xs text-[#8b6914]">第${s.chapter}回 · ${s.type}</span>
+            </div>
+            <p class="text-sm mb-1"><span class="font-bold">施計者：</span>${s.user}</p>
+            <p class="text-sm mb-1"><span class="font-bold">對象：</span>${s.target}</p>
+            <p class="text-sm">${s.desc}</p>
+            <p class="text-xs text-[#8b6914] mt-1">結果：${s.outcome}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  window.filterScheme = (t) => {
+    document.querySelectorAll('.scheme-item').forEach(x => x.style.display = (!t || x.dataset.type === t) ? '' : 'none');
+  };
+}
+
+function renderArtifacts(el) {
+  const types = [...new Set(artifactsData.map(a => a.type))];
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">器物食貨譜</h1>
+      <p class="text-sm text-[#8b6914] mb-4">共 ${artifactsData.length} 類代表性物質文化實物：白銀商票、藥材春藥、服飾珠寶、酒饌茶飲、園林家具與罪證物證。</p>
+      <div class="flex flex-wrap gap-2 mb-4 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterArtifact('')">全部</button>
+        ${types.map(t => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterArtifact('${t}')">${t}</button>`).join('')}
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${artifactsData.map(a => `
+          <div class="ancient-border p-4 rounded artifact-item" data-type="${a.type}">
+            <div class="flex items-baseline justify-between mb-1">
+              <h3 class="font-bold text-[#8b0000] text-lg">${a.name}</h3>
+              <span class="text-xs text-[#8b6914]">${a.type}</span>
+            </div>
+            <p class="text-sm mb-1"><span class="font-bold">關聯人物：</span>${a.owner} · 第${a.chapter}回</p>
+            <p class="text-sm">${a.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  window.filterArtifact = (t) => {
+    document.querySelectorAll('.artifact-item').forEach(x => x.style.display = (!t || x.dataset.type === t) ? '' : 'none');
+  };
+}
+
+function renderPoems(el) {
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">詞曲戲文鈔</h1>
+      <p class="text-sm text-[#8b6914] mb-4">共 ${poemsData.length} 篇精選：開篇詞、警世詩、明代流行散曲《山坡羊》《落梅風》與百回總結詩。</p>
+      <div class="space-y-4">
+        ${poemsData.map(p => `
+          <div class="ancient-border p-5 rounded">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <h3 class="font-bold text-[#8b0000] text-lg">${p.title} <span class="text-sm font-normal">—— ${p.author}</span></h3>
+              <span class="text-xs text-[#8b6914]">${p.type || ''} · 第${p.chapter}回</span>
+            </div>
+            <pre>${p.content}</pre>
+            ${p.note ? `<p class="text-xs text-[#8b6914] mt-2">${p.note}</p>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function renderVersions(el) {
+  const inLib = editionsExtra.filter(e => e.status.includes('已入庫'));
+  const gaps = editionsExtra.filter(e => e.status.startsWith('缺口'));
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">版本譜</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">《金瓶梅》版本分「詞話本系統」「崇禎繡像本系統」「張竹坡評本系統」三大支脈。已先抓取公版入庫，後續將接入古本影印與評本。</p>
+      <div class="grid grid-cols-3 gap-3 mb-5 text-center text-sm">
+        <div class="ancient-border p-3 rounded"><div class="text-2xl font-bold text-[#8b0000]">${inLib.length}</div>已入庫公版</div>
+        <div class="ancient-border p-3 rounded"><div class="text-2xl font-bold text-[#8b0000]">${gaps.length}</div>待導入古本／評本</div>
+        <div class="ancient-border p-3 rounded"><div class="text-2xl font-bold text-[#8b0000]">100</div>百回定數</div>
+      </div>
+      <div class="space-y-3 mb-6">
+        ${editionsExtra.map(ed => `
+          <div class="ancient-border p-4 rounded" style="border-left:5px solid ${ed.status.startsWith('缺口')?'#b0a08a':'#2f6b4f'}">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+              <h3 class="text-lg font-bold text-[#8b0000]">${ed.name}</h3>
+              <span class="text-xs px-2 py-0.5 rounded ${ed.status.startsWith('缺口')?'bg-[#eee7d8] text-[#6b5a3f]':'bg-[#e6f7e6] text-[#006400]'}">${ed.status}</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm my-2">
+              <div><span class="font-bold">年代：</span>${ed.era}</div>
+              <div><span class="font-bold">系統：</span>${ed.system}</div>
+              <div><span class="font-bold">規模：</span>${ed.units}</div>
+              <div><span class="font-bold">文本：</span>${ed.file ? `<a class="underline text-[#8b0000]" href="corpus.html">站內閱讀</a>` : '<a class="underline text-[#5a3a1a]" href="gaps.html">見缺口清單</a>'}</div>
+            </div>
+            <p class="text-sm">${ed.note}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="ancient-border p-4 rounded">
+        <h3 class="font-bold text-[#8b0000] mb-2">版本演化脈絡</h3>
+        <p class="text-sm leading-relaxed">明萬曆抄本（袁宏道、沈德符所見）→ 萬曆丁巳《新刻金瓶梅詞話》（1617，現存最早刻本）→ 崇禎《新刻繡像批評金瓶梅》（改寫第一回、整飭回目、加二百幅繡像與眉批）→ 清康熙乙亥張竹坡《皋鶴堂批評第一奇書金瓶梅》（1695，清代通行定本）→ 現代整理本與外譯本。</p>
+      </div>
+    </div>`;
+}
+
+function renderVariants(el) {
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">異文對勘</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">共 ${variantsData.length} 組萬曆詞話本與崇禎繡像本代表性異文；下方支持粘貼任意兩段文本做 LCS 逐字對勘。</p>
+      <div class="space-y-5">
+        ${variantsData.map(v => `
+          <div class="ancient-border p-4 rounded">
+            <h3 class="font-bold text-[#8b0000] mb-2">第${v.chapter}回 · ${v.item}</h3>
+            <div class="mb-2 p-3 bg-[#fff5f5] rounded">
+              <div class="text-sm font-bold text-[#8b0000] mb-1">【萬曆詞話本】</div>
+              <div>${v.cihua}</div>
+            </div>
+            <div class="mb-2 p-3 bg-[#f5fff5] rounded">
+              <div class="text-sm font-bold text-[#006400] mb-1">【崇禎繡像本】</div>
+              <div>${v.chongzhen}</div>
+            </div>
+            <div class="comment-text text-sm">【考證】${v.note}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="ancient-border p-4 rounded mt-6">
+        <h3 class="font-bold text-[#8b0000] mb-2">自助對勘（LCS 最長公共子序列）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <textarea id="textA" class="w-full border border-[#c9b896] rounded p-2 h-24 text-sm" placeholder="貼入詞話本段落"></textarea>
+          <textarea id="textB" class="w-full border border-[#c9b896] rounded p-2 h-24 text-sm" placeholder="貼入崇禎本或古本段落"></textarea>
+        </div>
+        <button class="px-4 py-2 bg-[#8b0000] text-white rounded hover:bg-[#6b0000]" onclick="lcsDiff()">開始對勘</button>
+        <div id="diff-result" class="mt-4 p-3 bg-[#f5f0e6] rounded hidden"></div>
+      </div>
+    </div>`;
+}
+
+function lcsDiff() {
+  const a = document.getElementById('textA').value;
+  const b = document.getElementById('textB').value;
+  if (!a || !b) return alert('請輸入兩段文本');
+  const m = a.length, n = b.length;
+  const dp = Array(m + 1).fill(0).map(() => Array(n + 1).fill(0));
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] + 1 : Math.max(dp[i-1][j], dp[i][j-1]);
+  let i = m, j = n; const common = [];
+  while (i > 0 && j > 0) { if (a[i-1] === b[j-1]) { common.push(a[i-1]); i--; j--; } else if (dp[i-1][j] > dp[i][j-1]) i--; else j--; }
+  const commonStr = common.reverse().join('');
+  const strip = (s) => { let out = '', k = 0; for (const ch of s) { if (k < commonStr.length && ch === commonStr[k]) { k++; continue; } out += ch; } return out; };
+  const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  document.getElementById('diff-result').classList.remove('hidden');
+  document.getElementById('diff-result').innerHTML = '<div class="mb-2"><span class="text-[#8b0000] font-bold">【A 獨有】</span><br>' + esc(strip(a)) + '</div><div><span class="text-[#006400] font-bold">【B 獨有】</span><br>' + esc(strip(b)) + '</div>';
+}
+
+function renderComments(el) {
+  const people = [...new Set(commentsData.map(c => c.commenter))];
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">評點彙</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">共 ${commentsData.length} 條精選序跋與評語（欣欣子、東吳弄珠客、張竹坡）；後續導入崇禎原刻眉批與張竹坡全本夾批後可擴充全輯。</p>
+      <div class="flex flex-wrap gap-2 mb-4 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterComment('')">全部</button>
+        ${people.map(p => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterComment('${p}')">${p}</button>`).join('')}
+      </div>
+      <div class="space-y-4">
+        ${commentsData.map(c => `
+          <div class="ancient-border p-4 rounded comment-item" data-person="${c.commenter}">
+            <div class="flex justify-between mb-2">
+              <span class="font-bold text-[#8b0000]">【${c.commenter}評】第${c.chapter}回</span>
+              <a class="text-xs underline text-[#8b6914]" href="corpus.html#ed=cihua&c=${c.chapter}">對讀正文 →</a>
+            </div>
+            <p class="text-[#3a1c00] italic">「${c.text}」</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  window.filterComment = (p) => { document.querySelectorAll('.comment-item').forEach(x => x.style.display = (!p || x.dataset.person === p) ? '' : 'none'); };
+}
+
+function renderHistorical(el) {
+  const list = historicalData.slice().sort((a, b) => a.chapter - b.chapter);
+  el.innerHTML = `
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">借宋寫明辨</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">《金瓶梅》表面託言北宋徽宗政和年間，實則細膩摹寫明嘉靖至萬曆年間的官制、運河商貿、白銀經濟與市民民俗。</p>
+      <table>
+        <thead><tr><th>回目</th><th>書中情節／制度</th><th>歷史考辨（宋明對照）</th><th>性質</th></tr></thead>
+        <tbody>${list.map(h => `<tr><td>第${h.chapter}回</td><td class="font-bold">${h.plot}</td><td>${h.history}</td><td><span class="px-2 py-1 rounded text-xs bg-[#f0e6d2] text-[#8b0000]">${h.level}</span></td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderOmens(el) {
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">夢兆果報錄</h1>
+      <p class="mb-4 text-sm text-[#8b6914]">共 ${omensData.length} 條全書核心預言、夢兆與果報照應（以第二十九回吳神仙相面與第一百回普淨幻化為總綱）。</p>
+      <div class="space-y-4">
+        ${omensData.map(p => `
+          <div class="ancient-border p-5 rounded">
+            <h3 class="font-bold text-[#8b0000] text-lg mb-2 text-center">「${p.content}」</h3>
+            <p class="text-center text-sm">—— ${p.prophet} · 第${p.chapter}回</p>
+            <p class="text-center text-sm mt-1"><strong>應驗：</strong>${p.fulfilled}</p>
+            ${p.note ? `<p class="text-xs text-[#8b6914] text-center mt-1">${p.note}</p>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function renderScholars(el) {
+  const scholars = [
+    { name:"蘭陵笑笑生", desc:"《金瓶梅》署名作者，生平至今未有定論，學界有王世貞、李開先、賈三近、屠隆、湯顯祖、丁惟寧等數十說。" },
+    { name:"欣欣子與廿公", desc:"萬曆丁巳詞話本《金瓶梅詞話序》與跋文作者，最早紀錄蘭陵笑笑生撰書本末與成書於山東語境之線索。" },
+    { name:"東吳弄珠客", desc:"萬曆末年《金瓶梅序》作者，名句「讀金瓶梅而生憐憫心者，菩薩也；生畏懼心者，君子也」奠定世情勸戒讀法。" },
+    { name:"張竹坡（道深）", desc:"清初彭城評點家（1670–1698），年二十六評點《第一奇書金瓶梅》，提出「冷熱金針」「一百回共成一傳」等精闢小說理論。" },
+    { name:"袁宏道・沈德符", desc:"晚明最早著錄與推崇《金瓶梅》抄本之文人，袁中郎譽之為「逸典」與《水滸》並列，沈德符《萬曆野獲編》詳記抄本流傳始末。" },
+    { name:"魯迅・鄭振鐸・吳晗", desc:"現代金學奠基者：魯迅《中國小說史略》定性《金瓶梅》為「世情書」代表；鄭振鐸搶救並影印萬曆詞話本；吳晗考證成書年代。" }
+  ];
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">點評與學者</h1><div class="space-y-4">${scholars.map(s=>`<div class="ancient-border p-4 rounded"><h3 class="font-bold text-[#8b0000] text-lg mb-2">${s.name}</h3><p>${s.desc}</p></div>`).join('')}</div></div>`;
+}
+
+function renderReadMethod(el) {
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">讀金瓶梅法</h1><div class="ancient-border p-6 rounded space-y-3"><h3 class="font-bold text-[#8b0000] text-lg">張竹坡《批評第一奇書金瓶梅讀法》（核心要義）</h3><p>一、《金瓶梅》是一部《史記》也。然而《史記》有獨傳，有合傳，卻是分開做的；《金瓶梅》卻是一百回共成一傳，而千百人皆在其中。</p><p>二、讀《金瓶梅》須看其「冷熱」二字。自第一回至七十九回寫其極熱，自八十回至百回寫其極冷；然熱中已伏冷根，冷中猶存餘燼，皆人情世態之真髓。</p><p>三、作者於財色二字下極深工夫：以銀兩出入紀人物之消長，以花園興廢映宅第之盛衰，無一筆虛設，無一人無照應。</p><p>四、切勿以淫書視之，當作一部晚明世情實錄與人性悲劇讀之。</p></div></div>`;
+}
+
+function renderAcademic(el) {
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">金學論索引</h1><div class="ancient-border p-5 rounded space-y-3"><p class="text-[#8b6914]">本模塊預留金學文獻與專題索引，可依《金瓶梅》本體六大方向持續擴充：</p><ul class="list-disc pl-6 text-sm space-y-1"><li>版本學研究：詞話本三大存世刻本對勘、第53–57回補配問題、崇禎本與張竹坡本修訂比較</li><li>作者與成書考證：蘭陵笑笑生身份考、山東方言與吳語層次分析</li><li>明代社會經濟史：白銀流通、運河鈔關、鹽引、典當與官商資本網絡</li><li>物質文化與民俗：飲食酒饌、服飾珠寶、家具園林、明代俗曲與宣卷寶卷</li><li>敘事學與評點史：張竹坡小說批評體系、與《水滸傳》《紅樓夢》之承繼關係</li></ul></div></div>`;
+}
+
+function renderAdaptations(el) {
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">續書與譯本</h1><div class="grid grid-cols-2 gap-4">
+    <div class="ancient-border p-4 rounded"><h3 class="font-bold text-[#8b0000] mb-2">《續金瓶梅》（已入庫）</h3><p class="text-sm">清初丁耀亢撰，六十四回，承接靖康之變演西門家果報，已收錄於本站 <a class="underline text-[#8b0000]" href="corpus.html#ed=xujpm&c=1">多版本語料庫</a>。</p></div>
+    <div class="ancient-border p-4 rounded"><h3 class="font-bold text-[#8b0000] mb-2">《隔簾花影》與《三續金瓶梅》</h3><p class="text-sm">清康熙間《隔簾花影》（四十八回）改寫《續金瓶梅》，後又有《金屋夢》等續書系統。</p></div>
+    <div class="ancient-border p-4 rounded"><h3 class="font-bold text-[#8b0000] mb-2">海外全譯本</h3><p class="text-sm">美國漢學家芮效衛（David Tod Roy）歷時三十年據萬曆詞話本全譯《The Plum in the Golden Vase》（五卷）；另有克萊門特·埃傑頓（Clement Egerton）英譯本、小野忍與千田九一日譯本、法國安德烈·萊維法譯本。</p></div>
+    <div class="ancient-border p-4 rounded"><h3 class="font-bold text-[#8b0000] mb-2">對《紅樓夢》的影響</h3><p class="text-sm">脂硯齋屢言《紅樓夢》「深得《金瓶》壺奧」，從大家族空間敘事、草蛇灰線伏筆到物價飲食細寫皆一脈相承。</p></div>
+  </div></div>`;
+}
+
+function renderRelationGraph(el) {
+  el.innerHTML = `<div class="max-w-6xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-2">人物關係網</h1><p class="text-sm text-[#8b6914] mb-2">共 ${data.persons.length} 人、${relations.length} 條語義關係（夫妻、主僕、結義、私通、行賄、合夥、爭寵、作媒、加害）。節點大小對應詞話本實測提及次數，顏色對應宅第圈層；可拖動、縮放。</p><div id="graph-container" class="ancient-border rounded w-full" style="height: 72vh"></div></div>`;
+  setTimeout(() => {
+    const chart = echarts.init(document.getElementById('graph-container'));
+    const idMap = {};
+    data.persons.forEach(p => idMap[p.id] = p.name);
+    const colorMap = {};
+    householdsData.forEach(h => colorMap[h.name] = h.color);
+    const catNames = householdsData.map(h => h.name);
+    const nodes = data.persons.map(p => ({
+      name: p.name,
+      symbolSize: Math.max(12, Math.min(44, Math.sqrt(p.mentionCount) * 0.65 + 8)),
+      itemStyle: { color: colorMap[p.household] || '#6b7280' },
+      category: Math.max(0, catNames.indexOf(p.household)),
+      value: `${p.household} · ${p.role}（提及 ${p.mentionCount} 次）`
+    }));
+    const links = relations.filter(r => idMap[r.subject] && idMap[r.object]).map(r => ({
+      source: idMap[r.subject],
+      target: idMap[r.object],
+      value: PRED_LABEL[r.predicate] || r.predicate
+    }));
+    chart.setOption({
+      tooltip: { formatter: p => p.dataType === 'edge' ? (p.data.source + ' — [' + p.data.value + '] → ' + p.data.target) : (p.name + '<br>' + p.data.value) },
+      legend: [{ data: catNames, bottom: 4, textStyle: { fontSize: 11 } }],
+      series: [{ type: 'graph', layout: 'force', roam: true, data: nodes, links: links, categories: catNames.map(n => ({ name: n })), force: { repulsion: 260, edgeLength: [50, 150] }, label: { show: true, position: 'right', fontSize: 11 }, lineStyle: { opacity: 0.45, curveness: 0.1 } }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+  }, 80);
+}
+
+function renderMap(el) {
+  el.innerHTML = `<div class="max-w-6xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-4">清河與大運河輿地圖</h1><p class="text-sm text-[#8b6914] mb-4">《金瓶梅》空間網絡：自京師東京開封、山東清河與臨清運河鈔關，南下揚州鹽場、湖州蘇杭絲綢產地之地理分佈示意。</p><div id="map-container" class="ancient-border rounded w-full" style="height: 70vh"></div></div>`;
+  setTimeout(() => {
+    const chart = echarts.init(document.getElementById('map-container'));
+    const points = data.places.filter(p => p.coord.length === 2).map(p => ({ name: p.name, value: [p.coord[0], p.coord[1], p.level + ' · ' + p.modernLocation] }));
+    chart.setOption({
+      tooltip: { formatter: p => p.name + '<br>' + p.value[2] },
+      xAxis: { min: 112, max: 121.5, name: '東經' },
+      yAxis: { min: 29, max: 39, name: '北緯' },
+      series: [{ type: 'scatter', coordinateSystem: 'cartesian2d', data: points, symbolSize: 10, label: { show: true, formatter: '{b}', position: 'right', fontSize: 10 }, itemStyle: { color: '#9e2b25' } }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+  }, 80);
+}
+
+function renderQuery(el) {
+  const hhNames = [...new Set(data.persons.map(p => p.household))];
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-4">本體查詢</h1><p class="text-sm text-[#8b6914] mb-4">按 OWL 實體類與所屬圈層／關鍵詞即時過濾查詢。</p>
+    <div class="ancient-border p-4 rounded mb-4 flex gap-3 items-center flex-wrap">
+      <label class="font-bold">查詢類：</label>
+      <select id="query-class" class="border border-[#c9b896] rounded px-2 py-1" onchange="runQuery()">
+        <option value="persons">人物 (jpm:Person)</option>
+        <option value="places">地理空間 (jpm:Place)</option>
+        <option value="affairs">宴飲公案 (jpm:Event子類)</option>
+      </select>
+      <label class="font-bold">按圈層：</label>
+      <select id="query-hh" class="border border-[#c9b896] rounded px-2 py-1" onchange="runQuery()">
+        <option value="">全部</option>
+        ${hhNames.map(h => `<option value="${h}">${h}</option>`).join('')}
+      </select>
+      <input id="query-kw" type="text" placeholder="關鍵詞篩選…" class="border border-[#c9b896] rounded px-2 py-1 text-sm" oninput="runQuery()">
+    </div>
+    <div id="query-result"></div>
+  </div>`;
+  setTimeout(runQuery, 50);
+}
+
+function runQuery() {
+  const cls = document.getElementById('query-class').value;
+  const hh = document.getElementById('query-hh').value;
+  const kw = (document.getElementById('query-kw').value || '').trim();
+  let items = data[cls] || [];
+  if (hh && cls === 'persons') items = items.filter(p => p.household === hh);
+  if (kw) items = items.filter(x => JSON.stringify(x).includes(kw));
+  document.getElementById('query-result').innerHTML = `<table><thead><tr><th>名稱</th><th>本體類</th><th>主要屬性</th><th>補充說明</th></tr></thead><tbody>${items.slice(0, 80).map(item => `<tr><td class="font-bold">${item.name}</td><td><code class="text-xs">jpm:${item.owlClass}</code></td><td>${item.household || item.level || item.kind || '-'}</td><td>${item.role || item.modernLocation || item.result || '-'}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function renderStatistics(el) {
+  el.innerHTML = `<div class="max-w-6xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-4">統計譜</h1><div class="grid grid-cols-2 gap-4">
+    <div class="ancient-border p-4 rounded"><div id="chart1" style="height:360px"></div></div>
+    <div class="ancient-border p-4 rounded"><div id="chart2" style="height:360px"></div></div>
+    <div class="ancient-border p-4 rounded col-span-2"><div id="chart3" style="height:300px"></div></div>
+  </div></div>`;
+  setTimeout(() => {
+    const hhCounts = {};
+    data.persons.forEach(p => { hhCounts[p.household] = (hhCounts[p.household] || 0) + 1; });
+    echarts.init(document.getElementById('chart1')).setOption({
+      title: { text: '人物宅第圈層分佈', left: 'center' },
+      series: [{ type: 'pie', radius: ['38%', '68%'], data: Object.entries(hhCounts).map(([k, v]) => ({ name: k, value: v })), label: { formatter: '{b}: {c}人' } }]
+    });
+    const topPersons = [...data.persons].sort((a, b) => b.mentionCount - a.mentionCount).slice(0, 12);
+    echarts.init(document.getElementById('chart2')).setOption({
+      title: { text: '萬曆詞話本全文人物提及 TOP12', left: 'center' },
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: topPersons.map(p => p.name), axisLabel: { rotate: 30 } },
+      yAxis: { type: 'value' },
+      series: [{ type: 'bar', data: topPersons.map(p => p.mentionCount), itemStyle: { color: '#9e2b25' } }]
+    });
+    const bins = ['1-10回','11-20回','21-30回','31-40回','41-50回','51-60回','61-70回','71-80回','81-90回','91-100回'];
+    const binCounts = Array(10).fill(0);
+    eventsData.forEach(e => { const idx = Math.min(9, Math.floor((e.chapter - 1) / 10)); binCounts[idx]++; });
+    echarts.init(document.getElementById('chart3')).setOption({
+      title: { text: '百回關鍵事件密度分佈', left: 'center' },
+      xAxis: { type: 'category', data: bins },
+      yAxis: { type: 'value', name: '事件數' },
+      series: [{ type: 'line', data: binCounts, smooth: true, itemStyle: { color: '#8b4513' }, areaStyle: { color: '#f0e6d2' } }]
+    });
+  }, 80);
+}
+
+function renderOntology(el) {
+  el.innerHTML = `<div class="max-w-4xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">OWL 2 DL 本體規範</h1>
+    <div class="ancient-border p-5 rounded mb-4">
+      <h3 class="font-bold text-[#8b0000] text-lg mb-3">《金瓶梅》專屬本體基本信息</h3>
+      <ul class="space-y-1 text-sm">
+        <li>• 前綴：<code>jpm:</code> · 命名空間：<code>https://example.org/jpm#</code></li>
+        <li>• 規模：約 2,224 條三元組；<strong>30 個核心類</strong>、<strong>26 個對象屬性</strong>、<strong>24 個數據屬性</strong></li>
+        <li>• 專屬類層次：人物九類（宅主、妻妾、丫鬟僕從、官宦權貴、幫閒十弟兄、商賈夥計、勾欄妓女、三姑六婆、僧道方士）、空間五類（府州縣城、宅第園林、商鋪酒樓、勾欄院落、寺觀庵院）、世情事件三類（宴飲喪儀 <code>Banquet</code>、銀兩貨殖 <code>Transaction</code>、官司公案 <code>Litigation</code>）</li>
+        <li>• 實例：人物 ${data.persons.length}、回目 100（雙版本回目）、空間 ${data.places.length}、宴飲公案 ${data.affairs.length}、事件 ${eventsData.length}、權謀 ${schemesData.length}、器物 ${artifactsData.length}、詞曲 ${poemsData.length}、夢兆 ${omensData.length}、評點 ${commentsData.length}、異文 ${variantsData.length}、版本與古本缺口</li>
+        <li>• 推理約束：<code>swornBrotherOf</code> / <code>affairWith</code> / <code>rivalOf</code> / <code>businessPartnerOf</code> 為對稱屬性；<code>husbandOf</code>↔<code>wifeOf</code>、<code>servantOf</code>↔<code>masterOf</code>、<code>harms</code>↔<code>harmedBy</code> 為互逆屬性；<code>derivedFrom</code> 為傳遞屬性</li>
+        <li>• 一致性：由 <code>tools/build_ontology_and_data.py</code> 自動從公版正文與結構化數據同源生成</li>
+      </ul>
+    </div>
+    <div class="ancient-border p-5 rounded">
+      <h3 class="font-bold text-[#8b0000] text-lg mb-3">下載本體與數據文件</h3>
+      <p class="mb-3 text-sm">完整本體文件（<code>jpm-ontology.ttl</code>）可直接導入 Protégé、Apache Jena 等語義網工具：</p>
+      <a href="./jpm-ontology.ttl" class="inline-block px-4 py-2 bg-[#8b0000] text-white rounded hover:bg-[#6b0000]">下載 OWL 本體文件 (.ttl)</a>
+      <a href="./data/jpm-data.js" class="inline-block ml-3 px-4 py-2 bg-[#8b4513] text-white rounded hover:bg-[#6b3510]">下載核心結構化數據 (.js)</a>
+      <a href="./data/jpm-topics.js" class="inline-block ml-3 px-4 py-2 bg-[#3f6b5e] text-white rounded hover:bg-[#2f5247]">下載專題本體數據 (.js)</a>
+    </div>
+  </div>`;
+}
+
+function renderAbout(el) {
+  el.innerHTML = `<div class="max-w-3xl mx-auto"><h1 class="text-2xl font-bold ink-title pb-2 mb-6">關於項目</h1>
+    <div class="ancient-border p-5 rounded leading-relaxed space-y-3">
+      <p>《金瓶梅本體論》復刻自《三國演義本體論》純靜態數位人文架構，並針對《金瓶梅》獨有的晚明世情、白銀商業、內宅倫理與多版本流變構建了獨立的 OWL 2 DL 知識圖譜。</p>
+      <p>首批已抓取中文維基文庫公版《金瓶梅詞話（萬曆本）》《金瓶梅（崇禎本）》《續金瓶梅》及序跋約 199 萬字入庫；項目已預留 <code>texts/</code>、<code>docs/pdf/</code>、<code>data/corpus-manifest.js</code> 與 <code>gaps.html</code> 擴展結構，後續可直接接入古本影印 OCR 與張竹坡評本。</p>
+      <p>技術棧：HTML + Tailwind CSS + Vanilla JS + ECharts + OWL 2 DL（Turtle），無後端依賴，可直接部署於 GitHub Pages。</p>
+    </div>
+  </div>`;
+}
+
+showView('home');
+</script>
+</body>
+</html>
