@@ -855,6 +855,22 @@ function renderOntology(el) {
         <li>• 一致性：由 <code>tools/mine_deep_ontology.py</code> 與 <code>tools/build_ontology_and_data.py</code> 自動從 372.5 萬字多版本語料同源生成</li>
       </ul>
     </div>
+    <div class="ancient-border p-5 rounded mb-4">
+      <h3 class="font-bold text-[#8b0000] text-lg mb-3">4 × 7 × N 《金瓶梅》本體論架構矩陣</h3>
+      <p class="text-xs text-[#8b6914] mb-3">四大研究維度（4） × 七層語義本體（7） × 動態擴展實例數（N，隨古本 VLM 轉錄持續增長）</p>
+      <table class="text-xs">
+        <thead><tr><th>層級（7層）</th><th>所屬維度（4維）</th><th>核心 OWL 類（jpm:）</th><th>當前實例規模（N）</th></tr></thead>
+        <tbody>
+          <tr><td class="font-bold">L1 文獻版本層</td><td>① 文獻與版本維度</td><td><code>Edition</code>・<code>Chapter</code>・<code>VariantReading</code>・<code>EditionGap</code></td><td>11 種語料（373萬字）・100 回雙題・5 項古本追蹤</td></tr>
+          <tr><td class="font-bold">L2 人物實體層</td><td>② 社會與人物維度</td><td><code>Person</code> 及 9 子類（宅主/妻妾/僕從/官宦/十弟兄/商賈/妓女/三姑六婆/僧道）</td><td>${data.persons.length} 核心人物（含詞話本實測提及頻次）</td></tr>
+          <tr><td class="font-bold">L3 關係與圈層層</td><td>② 社會與人物維度</td><td><code>Household</code> ＋ 12 種語義關係屬性（夫妻/主僕/私通/行賄/爭寵/加害等）</td><td>${householdsData.length} 大圈層・${relations.length} 條語義關係・60 組共現對</td></tr>
+          <tr><td class="font-bold">L4 空間與地理層</td><td>③ 物質與時空維度</td><td><code>Place</code> 及 5 子類（<code>Prefecture</code>/<code>Residence</code>/<code>Shop</code>/<code>Brothel</code>/<code>Temple</code>）</td><td>${data.places.length} 處空間（清河運河城鎮＋西門府園林）</td></tr>
+          <tr><td class="font-bold">L5 事件與世情層</td><td>④ 敘事與闡釋維度</td><td><code>Event</code>・<code>Banquet</code>・<code>Transaction</code>・<code>Litigation</code>・<code>Scheme</code></td><td>${data.affairs.length} 宗宴飲公案・${eventsData.length} 件大事・${schemesData.length} 條權謀</td></tr>
+          <tr><td class="font-bold">L6 物質與文藝層</td><td>③ 物質與時空維度</td><td><code>SilverEntry</code>・<code>Artifact</code>・<code>CulinaryItem</code>・<code>TuneTitle</code>・<code>SongCi</code></td><td>569 筆白銀（20.6萬兩）・45 種食貨・37 種曲牌・${artifactsData.length} 類器物</td></tr>
+          <tr><td class="font-bold">L7 思想與闡釋層</td><td>④ 敘事與闡釋維度</td><td><code>Omen</code>・<code>Commentary</code>・<code>heatScore</code>（冷熱指數）・借宋寫明辨</td><td>${omensData.length} 條夢兆・${s.totalChongzhenComments||2608} 條崇禎批＋張竹坡康熙古本 VLM 總評</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="ancient-border p-5 rounded">
       <h3 class="font-bold text-[#8b0000] text-lg mb-3">下載本體與數據文件</h3>
       <p class="mb-3 text-sm">完整本體文件（<code>jpm-ontology.ttl</code>）可直接導入 Protégé、Apache Jena 等語義網工具：</p>

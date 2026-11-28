@@ -2,7 +2,7 @@
 const JPM_CORPUS = {
   "updated": "2026-11-28",
   "note": "《金瓶梅》公版多版本語料庫。收錄萬曆詞話本、崇禎原刻眉批旁批本、崇禎白文本、漢籍庫KR4k0216對勘本、續金瓶梅、隔簾花影、水滸源頭回、崇禎評語輯錄、序跋全輯與明清金學史料。",
-  "totalChars": 3724739,
+  "totalChars": 3728879,
   "items": [
     {
       "id": "cihua",
@@ -55,6 +55,19 @@ const JPM_CORPUS = {
       "ocr": false,
       "units": 101,
       "chars": 635069
+    },
+    {
+      "id": "zhangzhupo-vlm",
+      "category": "body",
+      "file": "張竹坡第一奇書_VLM.txt",
+      "title": "張竹坡第一奇書（康熙乙亥古本 VLM）",
+      "note": "日本早稻田大學藏康熙乙亥（1695）刊《皐鶴堂批評第一奇書金瓶梅》全 20 冊古籍 PDF 多模態 VLM 視覺識讀本（已入庫謝頤序、張竹坡百回簡目批語及第二回回前總評，持續逐冊轉錄中）",
+      "source": "早稻田大學圖書館 WUL-he21 03765 / Wikimedia Commons（全 20 冊 614MB）",
+      "unitLabel": "篇回",
+      "kind": "marker",
+      "ocr": true,
+      "units": 3,
+      "chars": 4140
     },
     {
       "id": "xujpm",

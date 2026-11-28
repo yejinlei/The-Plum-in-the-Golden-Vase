@@ -145,6 +145,17 @@ CORPUS_SPECS = [
         "ocr": False,
     },
     {
+        "id": "zhangzhupo-vlm",
+        "category": "body",
+        "file": "張竹坡第一奇書_VLM.txt",
+        "title": "張竹坡第一奇書（康熙乙亥古本 VLM）",
+        "note": "日本早稻田大學藏康熙乙亥（1695）刊《皐鶴堂批評第一奇書金瓶梅》全 20 冊古籍 PDF 多模態 VLM 視覺識讀本（已入庫謝頤序、張竹坡百回簡目批語及第二回回前總評，持續逐冊轉錄中）",
+        "source": "早稻田大學圖書館 WUL-he21 03765 / Wikimedia Commons（全 20 冊 614MB）",
+        "unitLabel": "篇回",
+        "kind": "marker",
+        "ocr": True,
+    },
+    {
         "id": "xujpm",
         "category": "extra",
         "file": "續金瓶梅.txt",
