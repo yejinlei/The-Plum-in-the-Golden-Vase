@@ -13,3 +13,4 @@ Thumbs.db
 .build/
 tools/_extracted_meta.json
 tools/_deep_data.json
+scratch/

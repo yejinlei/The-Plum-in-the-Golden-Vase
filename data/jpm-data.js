@@ -15,6 +15,17 @@ const JPM_DATA = {
       "isMain": true
     },
     {
+      "id": "wanli_ncl",
+      "name": "明萬曆丁巳原刻本（臺灣國圖藏本 NCL-08629）",
+      "year": 1617,
+      "dynasty": "明萬曆四十五年丁巳",
+      "editor": "蘭陵笑笑生 著 / 欣欣子 序 / 廿公 跋 / 東吳弄珠客 序",
+      "chapters": 100,
+      "description": "現存世界最權威萬曆詞話祖本，全帙34卷PDF已批量下載入庫，原生多模態VLM深度識讀原刊書影、序跋與開卷詩詞",
+      "derivedFrom": "cihua",
+      "isMain": true
+    },
+    {
       "id": "chongzhen",
       "name": "明崇禎繡像本（新刻繡像批評金瓶梅）",
       "year": 1630,
@@ -29,10 +40,10 @@ const JPM_DATA = {
       "id": "zhangzhupo",
       "name": "張竹坡評本（皋鶴堂批評第一奇書）",
       "year": 1695,
-      "dynasty": "清康熙三十四年",
+      "dynasty": "清康熙三十四年乙亥",
       "editor": "張竹坡 評點",
       "chapters": 100,
-      "description": "據崇禎本修訂，附《金瓶梅讀法》百餘則與全書夾批回評，為清代最通行之定本（待導入古本）",
+      "description": "早稻田大學藏康熙乙亥原刊20冊全卷PDF已完全下載入庫（614MB），原生多模態VLM深度識讀謝頤序、百回目錄評、第二回總評及眉批夾批",
       "derivedFrom": "chongzhen",
       "isMain": false
     },
