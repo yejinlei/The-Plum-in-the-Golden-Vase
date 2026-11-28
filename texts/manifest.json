@@ -1,7 +1,7 @@
 {
   "updated": "2026-11-28",
   "note": "《金瓶梅》公版多版本語料庫。收錄萬曆詞話本、崇禎原刻眉批旁批本、崇禎白文本、漢籍庫KR4k0216對勘本、續金瓶梅、隔簾花影、水滸源頭回、崇禎評語輯錄、序跋全輯與明清金學史料。",
-  "totalChars": 3779226,
+  "totalChars": 3783792,
   "items": [
     {
       "id": "cihua",
@@ -65,8 +65,8 @@
       "unitLabel": "篇回",
       "kind": "marker",
       "ocr": true,
-      "units": 76,
-      "chars": 52745
+      "units": 81,
+      "chars": 57311
     },
     {
       "id": "wanli-vlm",
