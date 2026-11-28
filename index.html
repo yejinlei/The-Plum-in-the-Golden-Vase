@@ -157,6 +157,7 @@ const artifactsData = TOP.artifacts || [];
 const poemsData = TOP.poems || [];
 const omensData = TOP.omens || [];
 const commentsData = TOP.commentsExtra || [];
+const zzpComments = TOP.zhangzhupoCommentaries || [];
 const variantsData = TOP.variantsExtra || [];
 const historicalData = TOP.historical || [];
 const editionsExtra = TOP.editionsExtra || [];
@@ -651,13 +652,46 @@ function renderComments(el) {
   const people = [...new Set(commentsData.map(c => c.commenter))];
   el.innerHTML = `
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-2xl font-bold ink-title pb-2 mb-2">評點彙</h1>
-      <p class="mb-4 text-sm text-[#8b6914]">共 ${commentsData.length} 條精選序跋與評語（欣欣子、東吳弄珠客、張竹坡）；後續導入崇禎原刻眉批與張竹坡全本夾批後可擴充全輯。</p>
-      <div class="flex flex-wrap gap-2 mb-4 text-sm">
-        <button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterComment('')">全部</button>
+      <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#c9b896]">
+        <h1 class="text-2xl font-bold ink-title">評點彙與張竹坡回前總評</h1>
+        <span class="text-xs px-2 py-1 bg-[#8b0000] text-white rounded font-sans">清康熙皐鶴堂古本 VLM 實錄</span>
+      </div>
+      <p class="mb-4 text-sm text-[#8b6914]">匯輯萬曆詞話本序跋、東吳弄珠客評語，以及<strong>清康熙皐鶴堂古本由多模態 VLM 精確轉錄之張竹坡原刊回前總評、雙行夾批與頂部眉批</strong>，呈現《金瓶梅》「炎涼天理、噴壺注水、千絲萬縷」之結構批評藝術。</p>
+      
+      <div class="flex flex-wrap gap-2 mb-6 text-sm">
+        <button class="px-3 py-1 border border-[#c9b896] bg-[#f7f1e5] rounded font-bold" onclick="filterComment('')">全部 (${commentsData.length + zzpComments.length})</button>
+        <button class="px-3 py-1 border border-[#8b0000] text-[#8b0000] bg-[#fff5f5] rounded font-bold" onclick="filterComment('張竹坡-總評')">張竹坡（回前總評·古本VLM）(${zzpComments.length})</button>
         ${people.map(p => `<button class="px-3 py-1 border border-[#c9b896] rounded" onclick="filterComment('${p}')">${p}</button>`).join('')}
       </div>
-      <div class="space-y-4">
+
+      <!-- 張竹坡古本 VLM 回前總評專區 -->
+      <div id="zzp-vlm-section" class="mb-8 space-y-4">
+        <h2 class="text-lg font-bold text-[#8b0000] border-l-4 border-[#8b0000] pl-2">清康熙皐鶴堂《第一奇書》張竹坡回前總評（VLM 原刊轉錄）</h2>
+        ${zzpComments.map(z => `
+          <div class="ancient-border p-4 rounded comment-item bg-[#fffcf7]" data-person="張竹坡-總評">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1 border-b border-[#ece3d2]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs bg-[#8b0000] text-white rounded">第${z.chapter}回總評</span>
+                <span class="font-bold text-[#3a1c00]">${z.title}</span>
+              </div>
+              <div class="text-xs flex gap-2">
+                <a class="underline text-[#8b0000] font-bold" href="corpus.html#ed=chongzhen&c=${z.chapter}">對讀崇禎/康熙本 →</a>
+                <a class="underline text-[#8b6914]" href="${z.vlmFile}" target="_blank">檢視VLM轉錄全檔 ↗</a>
+              </div>
+            </div>
+            <div class="mb-2 text-sm text-[#5c3a21] leading-relaxed">
+              <span class="font-bold text-[#8b6914]">【批評綱領】：</span>${z.keyThesis}
+            </div>
+            <div class="p-3 bg-[#f5ede0] rounded text-sm text-[#2b180a] italic border-l-2 border-[#b89758]">
+              「${z.quote}」
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- 一般評點列表 -->
+      <div id="general-comments-section" class="space-y-4">
+        <h2 class="text-lg font-bold text-[#5c3a21] border-l-4 border-[#5c3a21] pl-2">歷代序跋與精選評語</h2>
         ${commentsData.map(c => `
           <div class="ancient-border p-4 rounded comment-item" data-person="${c.commenter}">
             <div class="flex justify-between mb-2">
@@ -669,7 +703,11 @@ function renderComments(el) {
         `).join('')}
       </div>
     </div>`;
-  window.filterComment = (p) => { document.querySelectorAll('.comment-item').forEach(x => x.style.display = (!p || x.dataset.person === p) ? '' : 'none'); };
+  window.filterComment = (p) => {
+    document.querySelectorAll('.comment-item').forEach(x => {
+      x.style.display = (!p || x.dataset.person === p) ? '' : 'none';
+    });
+  };
 }
 
 function renderHistorical(el) {

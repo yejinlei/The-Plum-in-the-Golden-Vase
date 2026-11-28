@@ -331,6 +331,7 @@ def main():
     poems = extract_array_objects(topics_raw, "poems")
     omens = extract_array_objects(topics_raw, "omens")
     comments = extract_array_objects(topics_raw, "commentsExtra")
+    zzp_cmts = extract_array_objects(topics_raw, "zhangzhupoCommentaries")
     variants = extract_array_objects(topics_raw, "variantsExtra")
     relations = extract_array_objects(topics_raw, "relationsExtra")
 
@@ -617,6 +618,16 @@ def main():
         ttl.append(
             f'jpm:cmt{idx} a jpm:Commentary ; jpm:commenterName {ttl_str(cm["commenter"])}@zh ; '
             f'jpm:commentsOn jpm:ch{ch} ; jpm:commentText {ttl_str(cm["text"])}@zh .'
+        )
+    for idx, zc in enumerate(zzp_cmts, 1):
+        ch = zc.get("chapter", 1)
+        t_label = zc.get("title", f"張竹坡第{ch}回總評")
+        quote = zc.get("quote", "")
+        thesis = zc.get("keyThesis", "")
+        ttl.append(
+            f'jpm:zzp_cmt{idx} a jpm:Commentary ; rdfs:label {ttl_str(t_label)}@zh ; '
+            f'jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch{ch} ; '
+            f'jpm:commentText {ttl_str(quote)}@zh ; rdfs:comment {ttl_str(thesis)}@zh .'
         )
     for idx, vr in enumerate(variants, 1):
         ch = vr.get("chapter", 1)
