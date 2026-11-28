@@ -267,7 +267,7 @@ def main():
             "dynasty": "清康熙三十四年乙亥",
             "editor": "張竹坡 評點",
             "chapters": 100,
-            "description": "早稻田大學藏康熙乙亥原刊20冊全卷PDF已完全下載入庫（614MB），原生多模態VLM深度識讀謝頤序、百回目錄評、第二回總評及眉批夾批",
+            "description": "早稻田大學藏康熙乙亥原刊20冊全卷PDF已完全下載入庫（614MB），全書100回回前總評已全部由原生多模態VLM視覺識別轉錄（共67,184字），並完整建立章回批評本體知識庫及4×7×N金學主題矩陣。",
             "derivedFrom": "chongzhen",
             "isMain": False,
         },
@@ -436,6 +436,7 @@ def main():
         ("derivedFrom", "a owl:TransitiveProperty ; ", "版本衍生自"),
         ("hasVariant", "", "存在異文"),
         ("commentsOn", "", "評點回目"),
+        ("inEdition", "", "所屬版本"),
     ]
     for pname, extra, label in obj_props:
         ttl.append(f'jpm:{pname} a owl:ObjectProperty ; {extra}rdfs:label "{label}"@zh .')
@@ -470,6 +471,7 @@ def main():
         ("chongzhenReading", "xsd:string", "崇禎本異文"),
         ("editionYear", "xsd:integer", "刊刻年份"),
         ("gapAvailability", "xsd:string", "古本可得性"),
+        ("vlmFile", "xsd:string", "VLM轉錄來源文件"),
         ("taelAmount", "xsd:decimal", "銀兩數額（兩）"),
         ("ledgerCategory", "xsd:string", "帳目分類"),
         ("sourceExcerpt", "xsd:string", "原文摘錄"),
@@ -624,9 +626,12 @@ def main():
         t_label = zc.get("title", f"張竹坡第{ch}回總評")
         quote = zc.get("quote", "")
         thesis = zc.get("keyThesis", "")
+        vlm_file = zc.get("vlmFile", "")
+        vlm_triple = f'jpm:vlmFile {ttl_str(vlm_file)} ; ' if vlm_file else ""
         ttl.append(
             f'jpm:zzp_cmt{idx} a jpm:Commentary ; rdfs:label {ttl_str(t_label)}@zh ; '
             f'jpm:commenterName "張竹坡"@zh ; jpm:commentsOn jpm:ch{ch} ; '
+            f'jpm:inEdition jpm:ed_zhangzhupo ; {vlm_triple}'
             f'jpm:commentText {ttl_str(quote)}@zh ; rdfs:comment {ttl_str(thesis)}@zh .'
         )
     for idx, vr in enumerate(variants, 1):

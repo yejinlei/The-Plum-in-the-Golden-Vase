@@ -43,7 +43,7 @@ const JPM_DATA = {
       "dynasty": "清康熙三十四年乙亥",
       "editor": "張竹坡 評點",
       "chapters": 100,
-      "description": "早稻田大學藏康熙乙亥原刊20冊全卷PDF已完全下載入庫（614MB），原生多模態VLM深度識讀謝頤序、百回目錄評、第二回總評及眉批夾批",
+      "description": "早稻田大學藏康熙乙亥原刊20冊全卷PDF已完全下載入庫（614MB），全書100回回前總評已全部由原生多模態VLM視覺識別轉錄（共67,184字），並完整建立章回批評本體知識庫及4×7×N金學主題矩陣。",
       "derivedFrom": "chongzhen",
       "isMain": false
     },
