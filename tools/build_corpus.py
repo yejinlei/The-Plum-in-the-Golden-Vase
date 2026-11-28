@@ -70,9 +70,39 @@ def js_escape_template(s: str) -> str:
     return s.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
 
 
-def build_text_js(cihua_units, cz_units):
+def load_zzp_commentaries():
+    num_map = {'一':1, '二':2, '三':3, '四':4, '五':5, '六':6, '七':7, '八':8, '九':9, '十':10}
+    def cn_to_int(s):
+        if s == '一百' or s.startswith('一百'): return 100
+        if '十' in s:
+            parts = s.split('十')
+            tens = num_map.get(parts[0], 1) if parts[0] else 1
+            units = num_map.get(parts[1], 0) if len(parts) > 1 and parts[1] else 0
+            return tens * 10 + units
+        return num_map.get(s, 0)
+
+    ocr_dir = ROOT / "texts" / "ocr" / "皐鶴堂第一奇書"
+    cmts = {}
+    for p in ocr_dir.glob("*.md"):
+        m = re.search(r'第([一二三四五六七八九十百]+)回', p.name)
+        if m:
+            ch = cn_to_int(m.group(1))
+            content = p.read_text(encoding="utf-8")
+            idx = content.find("## ")
+            if idx != -1:
+                body = content[idx:].split("\n", 1)[1].strip()
+                cmts[ch] = body
+            else:
+                lines = [l for l in content.splitlines() if not l.startswith("#") and not l.startswith(">") and not l.startswith("---")]
+                cmts[ch] = "\n".join(lines).strip()
+    return cmts
+
+
+def build_text_js(cihua_units, cz_units, zzp_cmts=None):
+    if zzp_cmts is None:
+        zzp_cmts = load_zzp_commentaries()
     lines = [
-        "// 金瓶梅百回完整正文數據（據中文維基文庫公版萬曆詞話本與崇禎繡像本整理）",
+        "// 金瓶梅百回完整正文數據（據中文維基文庫公版萬曆詞話本、崇禎繡像本與清康熙皋鶴堂張竹坡評本整理）",
         "// 自動生成，勿手工改段落",
         "const CHAPTER_TEXT = {",
     ]
@@ -94,6 +124,31 @@ def build_text_js(cihua_units, cz_units):
         lines.append(f"  {i}: {{")
         lines.append(f"    title: {json.dumps(title, ensure_ascii=False)},")
         lines.append(f"    text: `\n{html_body}\n    `")
+        lines.append("  },")
+    lines.append("};")
+    lines.append("")
+    lines.append("const CHAPTER_TEXT_ZZP = {")
+    for i in range(1, min(len(cz_units), 100) + 1):
+        zu = cz_units[i - 1]
+        title = strip_chapter_prefix(zu["title"])
+        cmt_text = zzp_cmts.get(i, "")
+        cmt_html = ""
+        if cmt_text:
+            cmt_paras = [f"<p>{p.strip()}</p>" for p in cmt_text.split("\n\n") if p.strip()]
+            cmt_inner = "".join(cmt_paras)
+            cmt_html = (
+                f'<div class="mb-6 p-4 bg-[#fbf7ee] border-2 border-[#8b0000] rounded text-[#3d2714]">'
+                f'<div class="flex items-center gap-2 mb-3 pb-2 border-b border-[#c9b896]">'
+                f'<span class="px-2 py-0.5 bg-[#8b0000] text-white text-xs rounded font-bold">康熙乙亥皋鶴堂古本 VLM</span>'
+                f'<h3 class="text-base font-bold text-[#8b0000] m-0">【張竹坡第{i}回回前總評】</h3>'
+                f'</div>'
+                f'<div class="text-sm leading-relaxed ancient-text space-y-2">{cmt_inner}</div>'
+                f'</div>\\n'
+            )
+        body_html = js_escape_template(cmt_html + paras_to_html(zu["lines"]))
+        lines.append(f"  {i}: {{")
+        lines.append(f"    title: {json.dumps(title, ensure_ascii=False)},")
+        lines.append(f"    text: `\n{body_html}\n    `")
         lines.append("  },")
     lines.append("};")
     (ROOT / "text.js").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -226,7 +226,7 @@ function renderHome(el) {
             <li>• 萬曆詞話本（100回 · 87.1 萬字）＋ 萬曆國圖本古籍 VLM 識讀</li>
             <li>• 崇禎原刻批評本（100回＋2,608 條眉批旁批 · 80.5 萬字）</li>
             <li>• 崇禎繡像白文本（100回 · 76.0 萬字）</li>
-            <li>• 康熙乙亥張竹坡第一奇書古籍 VLM（20冊全卷PDF · 謝頤序/百回評/第二回總評眉批夾批）</li>
+            <li>• 康熙乙亥張竹坡第一奇書古籍 VLM（20冊全卷PDF · 100回回前總評全文識讀完畢）</li>
             <li>• 漢籍庫 KR4k0216 古籍對勘本（序＋100回 · 63.5 萬字）</li>
             <li>• 續書雙璧：《續金瓶梅》64回 ＋ 《隔簾花影》48回</li>
             <li>• 源流與史料：水滸源頭回、四篇序跋、萬曆野獲編與魯迅論著</li>
@@ -247,7 +247,7 @@ function renderHome(el) {
       <div class="ancient-border p-6 rounded-lg mb-6">
         <h2 class="text-xl font-bold text-[#8b0000] mb-4">🎯 核心功能</h2>
         <div class="grid grid-cols-3 gap-3 text-sm">
-          <div>• 詞話／崇禎雙版本閱讀</div><div>• 多版本語料庫並排對讀</div><div>• 人物群譜與關係力導向圖</div>
+          <div>• 詞話／崇禎／皋鶴堂三版本閱讀</div><div>• 多版本語料庫並排對讀</div><div>• 人物群譜與關係力導向圖</div>
           <div>• 清河與大運河輿地示意圖</div><div>• 宴飲／銀兩／公案實錄</div><div>• 本體實體多維過濾查詢</div>
           <div>• 詞話 vs 崇禎 LCS 異文比對</div><div>• 借宋寫明社會史考辨</div><div>• 吳神仙相面與果報檢索</div>
           <div>• 全文詞頻與圈層統計譜</div><div>• OWL 2 DL (.ttl) 本體下載</div><div>• 古本缺口與導入追蹤</div>
@@ -265,21 +265,30 @@ function renderHome(el) {
 function renderReader(el) {
   const chapter = data.chapters.find(c => c.id === currentChapter) || data.chapters[0];
   const isCz = currentEdition === 'chongzhen';
-  const textMap = isCz ? CHAPTER_TEXT_CZ : CHAPTER_TEXT;
+  const isZzp = currentEdition === 'zhangzhupo';
+  let textMap = CHAPTER_TEXT;
+  let edLabel = '萬曆詞話本';
+  if (isCz) {
+    textMap = CHAPTER_TEXT_CZ;
+    edLabel = '崇禎繡像本';
+  } else if (isZzp) {
+    textMap = (typeof CHAPTER_TEXT_ZZP !== 'undefined') ? CHAPTER_TEXT_ZZP : CHAPTER_TEXT_CZ;
+    edLabel = '皋鶴堂張竹坡評本';
+  }
   const chapterText = textMap[currentChapter] || { title: chapter.title, text: '<p>本回暫無正文。</p>' };
-  const edLabel = isCz ? '崇禎繡像本' : '萬曆詞話本';
   el.innerHTML = `
     <div class="max-w-5xl mx-auto">
       <h1 class="text-2xl font-bold ink-title pb-2 mb-4">版本閱讀</h1>
       <div class="flex flex-wrap gap-2 mb-4 items-center">
         <label class="font-bold">選擇版本：</label>
         <select id="edition-select" class="border border-[#c9b896] rounded px-2 py-1 bg-white" onchange="currentEdition=this.value;showView('reader')">
-          <option value="cihua" ${!isCz?'selected':''}>萬曆丁巳詞話本（100回全）</option>
-          <option value="chongzhen" ${isCz?'selected':''}>明崇禎繡像本（100回全）</option>
+          <option value="cihua" ${currentEdition==='cihua'?'selected':''}>萬曆丁巳詞話本（100回全）</option>
+          <option value="chongzhen" ${currentEdition==='chongzhen'?'selected':''}>明崇禎繡像本（100回全）</option>
+          <option value="zhangzhupo" ${currentEdition==='zhangzhupo'?'selected':''}>清康熙皋鶴堂本（張竹坡評本・100回總評）</option>
         </select>
         <span class="text-sm text-[#8b6914] ml-auto">第 ${currentChapter} 回 / 共 100 回</span>
-        <span class="text-sm text-[#006400] ml-2">✓ 公版完整正文（${edLabel}）</span>
-        <a href="corpus.html#ed=${currentEdition}&c=${currentChapter}" class="text-sm text-[#8b0000] underline ml-3">多版本並排對讀 →</a>
+        <span class="text-sm text-[#006400] ml-2">✓ ${isZzp ? '皋鶴堂原刊 VLM 總評 + 繡像正文' : '公版完整正文（' + edLabel + '）'}</span>
+        <a href="corpus.html#ed=${isZzp ? 'zhangzhupo-vlm' : currentEdition}&c=${currentChapter}" class="text-sm text-[#8b0000] underline ml-3">多版本並排對讀 →</a>
       </div>
 
       <div class="grid grid-cols-4 gap-4">
@@ -287,7 +296,7 @@ function renderReader(el) {
           <h3 class="font-bold text-[#8b0000] mb-2 text-center">百回回目（${edLabel}）</h3>
           ${data.chapters.map(c => `
             <div class="chapter-item px-2 py-1 text-xs rounded ${c.id===currentChapter?'bg-[#f0e6d2] font-bold':''}" onclick="currentChapter=${c.id};showView('reader')">
-              第${c.id}回 ${isCz ? c.czTitle : c.title}
+              第${c.id}回 ${isCz || isZzp ? c.czTitle : c.title}
             </div>
           `).join('')}
         </div>
@@ -296,7 +305,7 @@ function renderReader(el) {
           <h2 class="text-xl font-bold text-center mb-2">第${chapter.id}回 ${chapterText.title}</h2>
           <div class="mb-4 p-2 bg-[#f5f0e6] rounded text-xs text-[#5a3a1a] border-l-4 border-[#8b0000]">
             <strong>異本回目對照：</strong>
-            詞話本「${chapter.title}」 ｜ 崇禎本「${chapter.czTitle}」
+            詞話本「${chapter.title}」 ｜ 崇禎本/皋鶴堂本「${chapter.czTitle}」
           </div>
           <div class="text-lg leading-loose ancient-text">
             ${chapterText.text}
@@ -304,7 +313,7 @@ function renderReader(el) {
           <div class="flex justify-between mt-8 pt-4 border-t border-[#c9b896]">
             <button class="px-4 py-2 bg-[#f0e6d2] rounded hover:bg-[#e8d8b8] disabled:opacity-50"
                     ${currentChapter===1?'disabled':''} onclick="currentChapter--;showView('reader')">← 上一回</button>
-            <span class="text-sm text-[#8b6914] pt-2">${edLabel} · 蘭陵笑笑生原著</span>
+            <span class="text-sm text-[#8b6914] pt-2">${edLabel} · ${isZzp ? '張竹坡評 · 蘭陵笑笑生原著' : '蘭陵笑笑生原著'}</span>
             <button class="px-4 py-2 bg-[#f0e6d2] rounded hover:bg-[#e8d8b8] disabled:opacity-50"
                     ${currentChapter===100?'disabled':''} onclick="currentChapter++;showView('reader')">下一回 →</button>
           </div>
