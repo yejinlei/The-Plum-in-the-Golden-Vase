@@ -2,7 +2,7 @@
 const JPM_CORPUS = {
   "updated": "2026-11-28",
   "note": "《金瓶梅》公版多版本語料庫。收錄萬曆詞話本、崇禎原刻眉批旁批本、崇禎白文本、漢籍庫KR4k0216對勘本、續金瓶梅、隔簾花影、水滸源頭回、崇禎評語輯錄、序跋全輯與明清金學史料。",
-  "totalChars": 3754366,
+  "totalChars": 3756557,
   "items": [
     {
       "id": "cihua",
@@ -66,8 +66,8 @@ const JPM_CORPUS = {
       "unitLabel": "篇回",
       "kind": "marker",
       "ocr": true,
-      "units": 32,
-      "chars": 27885
+      "units": 36,
+      "chars": 30076
     },
     {
       "id": "wanli-vlm",
